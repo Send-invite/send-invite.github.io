@@ -1,66 +1,51 @@
-# Send Invite — Setup Checklist
+# Send Invite — Owner Checklist
 
-Only the steps that need you personally. Check them off top to bottom;
-Supabase is the primary backend — demo mode is only a preview fallback until step 4 is done.
+Status of the production site at **https://send-invite.github.io/** and the
+few things that still need the owner personally.
 
-## 1. Brand / org
+## Done
 
 - [x] Brand: **Send Invite** — "Celebrate Every Moment. Invite Everyone."
-- [x] GitHub org created: **send-invite**
-- [ ] Create the repo **send-invite.github.io** inside that org (public,
-      empty — no README) if it doesn't exist yet. That exact repo name is
-      what makes the site serve at https://send-invite.github.io/
+- [x] GitHub org **send-invite** with repo **send-invite.github.io**
+      (public), GitHub Pages enabled (main / root, HTTPS enforced) —
+      site live at https://send-invite.github.io/
+- [x] Supabase free project **send-invite** created; database schema and
+      Row Level Security policies installed (`supabase-schema.sql`)
+- [x] Auth Site URL and Redirect URLs set to https://send-invite.github.io/
+      (plus http://localhost:8000/ for local development)
+- [x] Backend URL + anon key wired into `index.html` and deployed;
+      anonymous access verified (published invites readable by link;
+      guest lists, RSVPs, and profiles blocked)
+- [x] Production cleanup: no demo/sample content; events are visible only
+      after sign-in, and each host sees only their own events
 
-## 2. Publish on GitHub Pages
+## Remaining owner tasks
 
-- [ ] Push these files to **send-invite/send-invite.github.io**
-      (`main` branch, repo root):
-      `index.html`, `README.md`, `supabase-schema.sql`,
-      `SETUP-CHECKLIST.md`, `.env.example` — or ask Muse to do the push.
-- [ ] In the repo, go to **Settings → Pages** → Source: **Deploy from a
-      branch** → Branch: **`main`**, folder **`/ (root)`** → **Save**.
-- [ ] Wait 1–2 minutes, then open **https://send-invite.github.io/**
-      and confirm the page loads.
+- [ ] **End-to-end test as a customer**: sign up on the live site, create
+      and publish an invitation, open the share link on your phone while
+      logged out (like a guest), submit an RSVP, and confirm it appears in
+      your dashboard with the right party size.
+- [ ] Confirm a **draft** invitation's link does *not* load for a
+      logged-out visitor, and that My Events redirects to sign-in when
+      logged out.
+- [ ] Keep the Supabase database password somewhere safe (password
+      manager). It is not needed by the site, but Supabase may ask for it
+      for project administration.
+- [ ] Decide on a support/contact channel before promoting the site
+      publicly — the Privacy Policy and Terms currently say "contact us
+      through the site"; add a real contact email there when one exists.
 
-## 3. Test demo mode
+## Ongoing / optional
 
-- [ ] On the live site, create a test event, customize it, and publish it.
-- [ ] Open the invite link, submit a test RSVP, and confirm it shows in the
-      host view. (Remember: demo data is stored only in that browser —
-      this just proves the flow works.)
-
-## 4. Connect Supabase (primary backend: real accounts + shared RSVPs)
-
-- [ ] Create a free project at https://supabase.com/dashboard and save the
-      database password somewhere safe.
-- [ ] Open **SQL Editor → New query**, paste all of `supabase-schema.sql`,
-      and click **Run**. Confirm it finishes without errors.
-- [ ] Go to **Project Settings → API** and copy the **Project URL** and the
-      **anon public key**. (Not the `service_role` key — that one never goes
-      in the site or the repo.)
-- [ ] Paste both into the `CONFIG` block in `index.html`
-      (`SUPABASE_URL`, `SUPABASE_ANON_KEY`), then commit and push — or hand
-      the two values to Muse to wire in.
-- [ ] In Supabase, go to **Authentication → URL Configuration** and add
-      these **Redirect URLs**:
-  - [ ] `https://send-invite.github.io/`
-  - [ ] `http://localhost:8000/`
-
-## 5. Test the real thing from your phone
-
-- [ ] On the live site, sign up as a host, create an event, and publish it.
-- [ ] Copy the invite link and open it on your phone (ideally logged out /
-      private window, like a guest would).
-- [ ] Submit an RSVP from the phone.
-- [ ] Back in the host view, confirm the RSVP arrived with the right party
-      size and details.
-- [ ] Confirm a **draft** event's link does *not* load for a logged-out
-      visitor (only published events are public).
-
-## 6. Later, if you want
-
-- [ ] Custom domain (buy a domain, then Settings → Pages → Custom domain,
-      and add the new URL to Supabase Redirect URLs too).
-- [ ] Note the free-tier caveat: Supabase free projects pause after about a
-      week of inactivity — if invite links stop loading, unpause the
-      project in the Supabase dashboard.
+- [ ] Free Supabase projects pause after inactivity — if invite links stop
+      loading, unpause the project in the Supabase dashboard. Regular use
+      keeps it awake.
+- [ ] Export guest lists / RSVPs (CSV) for important events — the free
+      tier has no automatic backups.
+- [ ] Custom domain (optional): buy a domain, set it under repo
+      **Settings → Pages → Custom domain**, then add the new URL to
+      Supabase **Authentication → URL Configuration** redirect URLs and
+      update the canonical/OG URLs in `index.html`.
+- [ ] Future enhancements if wanted: invitation/reminder email via a
+      transactional provider, Google sign-in, custom RSVP questions,
+      photo gallery, admin view. None are required for customers today.
