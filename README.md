@@ -18,7 +18,9 @@ Live site: **https://send-invite.github.io/**
   photo; tapping one opens a full preview before you commit. Example
   details are never copied into your own event.
 - **Invitation studio** with live preview, accent colors, fonts, and an
-  optional event photo. The photo becomes the invite thumbnail (dashboard,
+  optional event photo with a built-in crop tool (drag, pinch, or zoom
+  slider in the exact 1200×630 invite frame; "Adjust crop" re-frames it
+  later). The photo becomes the invite thumbnail (dashboard,
   studio, invite page) and the **shared-link preview image** on WhatsApp,
   Facebook, iMessage, and X. A "Link preview" card in the studio and on the
   event page shows exactly how the shared link will look.
@@ -129,6 +131,18 @@ deploy it, set `SHARE_PREVIEW_BASE: ""` in `index.html` and shared links
 fall back to the direct invite URL (previews then show the generic
 `og-default.png` image). Events without a photo also use
 `og-default.png` as their preview image.
+
+> **Known limitation (verified Dec 21, 2026):** Supabase rewrites GET
+> `text/html` Edge Function responses to `text/plain` on
+> `*.supabase.co` (anti-phishing), so WhatsApp/Facebook crawlers don't
+> parse the OG tags from the function URL and previews are
+> blank/generic, even though the tags and photo are correct. Browsers
+> are unaffected (302). The fix is the free Cloudflare Worker in
+> [`preview-worker/`](./preview-worker/README.md), which serves the
+> same OG page as real `text/html`. Deploy it, then set
+> `CONFIG.SHARE_PREVIEW_BASE` to
+> `https://send-invite-preview.<subdomain>.workers.dev/invite` and push.
+> Until then, shared-link previews will not show the event photo.
 
 Event photos are uploaded to the public `invite-photos` storage bucket
 (`<user-id>/<event-slug>.jpg`) so preview crawlers can fetch them; hosts
