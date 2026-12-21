@@ -1170,7 +1170,7 @@ function authErrorInfo(error,context){
   if(has("user_already_exists","email_exists")||/already (been )?registered|already exists/i.test(msg))
     return{kind:"already-registered",message:"You already have an account with this email — sign in below, or reset your password if you've forgotten it."};
   if(has("email_not_confirmed")||/email not confirmed|confirm your email/i.test(msg))
-    return{kind:"not-confirmed",message:"Your email isn't confirmed yet. Tap the confirmation link we emailed you, then sign in — or resend the confirmation email below."};
+    return{kind:"not-confirmed",message:"Your email isn't confirmed yet. Tap the confirmation link in the email from Supabase Auth, then sign in — or resend the confirmation email below."};
   if(has("weak_password")||/password.*(weak|short|at least|too)/i.test(msg))
     return{kind:"weak-password",message:"That password is too weak — please use at least 6 characters, mixing letters and numbers."};
   if(has("email_address_invalid","validation_failed")||/invalid email|unable to validate email/i.test(msg))
@@ -1237,7 +1237,7 @@ async function resendConfirmation(email,btn){
         :info.message;}
     else{
       resendCooldownUntil=Date.now()+60000;
-      if(msgEl)msgEl.textContent=`Confirmation email sent to ${email} — tap the link in it, then sign in. Check spam/promotions if you don't see it.`;
+      if(msgEl)msgEl.textContent=`Confirmation email sent to ${email} — it will come from Supabase Auth. Tap the link in it, then sign in. Check spam/promotions if you don't see it.`;
     }
   }catch(e){if(msgEl)msgEl.textContent=authErrorInfo(e,"resend").message;}
   finally{setAuthBusy(false,btn);updateResendCooldown();}
@@ -1245,9 +1245,10 @@ async function resendConfirmation(email,btn){
 function renderConfirmEmail(){
   const el=$("#view-auth");
   el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
-    <div class="card center"><h2>Check your email</h2>
-    <p>We sent a confirmation link to <strong>${esc(confirmEmail)}</strong>.</p>
-    <p class="sub">Tap the link in that email to activate your account, then sign in.
+    <div class="card center"><h2>Confirmation email sent</h2>
+    <p>We've sent an email confirmation link to <strong>${esc(confirmEmail)}</strong>.</p>
+    <p class="sub">The email will come from <strong>Supabase Auth</strong> — look for that sender in your inbox,
+      tap the confirmation link in it to activate your account, then sign in.
       Don't see it? Check your spam or promotions folder — it can take a minute to arrive.</p>
     <div class="cta-row" id="confirmActions">
       <button class="btn" type="button" id="confirmedBtn">I've confirmed — sign in</button>
@@ -1330,7 +1331,7 @@ function renderAuth(){
       const{error}=await sb.auth.resetPasswordForEmail(email,
         {redirectTo:location.origin+location.pathname});
       if(error)showAuthMessage(authErrorInfo(error,"forgot").message,email,false);
-      else showAuthMessage(`If an account exists for ${email}, we've sent a password reset link — check your inbox and spam folder.`,email,false);
+      else showAuthMessage(`If an account exists for ${email}, we've sent a password reset link — the email will come from Supabase Auth. Check your inbox and spam folder.`,email,false);
     }catch(err){showAuthMessage(authErrorInfo(err,"forgot").message,email,false);}
     finally{setAuthBusy(false,e.currentTarget);}});
   $("#authForm").addEventListener("submit",async e=>{e.preventDefault();
