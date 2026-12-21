@@ -5,8 +5,12 @@
 // Chat/social crawlers (WhatsApp, Facebook, iMessage, X) don't run JS, so
 // the static GitHub Pages invite page can't give them per-event Open Graph
 // tags. This function returns a tiny HTML page with og:title /
-// og:description / og:image (the event photo) for the published event,
-// and instantly redirects humans to the real invite page.
+// og:description / og:image (the event photo) for the published event to
+// crawlers, HTTP-302-redirects regular browsers straight to the real
+// invite page (Supabase serves function HTML as text/plain on
+// *.supabase.co, so humans must not be left staring at markup), and
+// serves the OG page with a meta-refresh redirect to unknown agents so
+// previews still work for anything we don't recognise.
 //
 // Deploy with verify_jwt OFF: guests and crawlers are unauthenticated.
 //   supabase functions deploy invite --no-verify-jwt
@@ -126,6 +130,22 @@ async function fetchEvent(slug) {
   return Array.isArray(rows) && rows.length ? rows[0] : null;
 }
 
+// Link-preview / search crawlers that must receive the OG HTML (200).
+const CRAWLER_UA =
+  /whatsapp|facebookexternalhit|facebot|twitterbot|linkedinbot|slackbot|discordbot|telegrambot|applebot|googlebot|bingbot|pinterest|skypeuripreview|vkshare|redditbot|embedly|iframely/i;
+// Recognisable human browsers: send them straight to the invite (302).
+const BROWSER_UA =
+  /mozilla\/.*(chrome|chromium|safari|firefox|edg|opr|opera|samsungbrowser|vivaldi|duckduckgo)/i;
+
+export function isCrawler(userAgent) {
+  return CRAWLER_UA.test(userAgent || "");
+}
+
+export function isBrowser(userAgent) {
+  const ua = userAgent || "";
+  return !isCrawler(ua) && BROWSER_UA.test(ua);
+}
+
 export async function handle(req) {
   const url = new URL(req.url);
   const slug = url.searchParams.get("e") || "";
@@ -145,9 +165,25 @@ export async function handle(req) {
       };
     }
   }
+  const userAgent = req.headers.get("user-agent") || "";
+  if (isBrowser(userAgent)) {
+    // Human with a real browser: no markup flash, straight to the invite.
+    return new Response(null, {
+      status: 302,
+      headers: {
+        location: page.url,
+        "cache-control": "public, max-age=300",
+        vary: "User-Agent",
+      },
+    });
+  }
+  // Crawlers and unknown agents get the OG page; unknown agents also get
+  // the meta-refresh/JS redirect inside it, so previews and humans both
+  // end up in the right place.
   const headers = {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "public, max-age=300",
+    vary: "User-Agent",
   };
   if (req.method === "HEAD") return new Response(null, { headers });
   return new Response(buildOgHtml(page), { headers });

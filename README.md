@@ -77,8 +77,15 @@ their own phones and responses appear in the host's dashboard.
    `profiles`, `events`, `guests`, and `rsvps` tables with indexes,
    constraints, and all Row Level Security policies, plus the public
    `invite-photos` storage bucket for event photos.
-   (Existing projects: run the files in [`migrations/`](./migrations/)
-   instead — e.g. `2026-12-21-invite-photos.sql` for photo storage.)
+   (Existing projects — especially any created from an earlier schema
+   version, where `events`/`rsvps` may be missing current columns such
+   as `title`, `status`, `photo_url`, `party_size`, `adults_count` —
+   run [`migrations/2026-12-21-schema-reconcile.sql`](./migrations/2026-12-21-schema-reconcile.sql)
+   in the SQL Editor instead. It is idempotent and defensive: it adds
+   every missing column, backfills from old column names
+   (`guests_count`/`attending`, …), re-asserts constraints, RLS
+   policies, grants, triggers, and both storage buckets, and deletes
+   nothing. It supersedes `2026-12-21-adults-count.sql`.)
 4. In **Project Settings → API**, copy the **Project URL** and the
    **anon/public key**, and paste them into the `CONFIG` block at the top
    of `index.html` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`).
@@ -99,7 +106,10 @@ can't give them per-event preview tags. Shared links therefore go through
 a small Supabase Edge Function,
 [`supabase/functions/invite/index.ts`](./supabase/functions/invite/index.ts),
 which returns Open Graph tags (event title, host/date/venue, and the event
-photo) and instantly redirects humans to the real invite page.
+photo) to link-preview crawlers (WhatsApp, Facebook, X, Slack, …),
+HTTP-302-redirects regular browsers straight to the real invite page,
+and serves the Open Graph page with a meta-refresh redirect to unknown
+agents so previews keep working.
 
 Deploy it once:
 
@@ -167,8 +177,8 @@ site cannot read `.env` files, so the real values live in `CONFIG`.
 | `index.html` | The entire app (UI + backend client). |
 | `og-default.png` | Default 1200×630 shared-link preview image (events without a photo). |
 | `supabase-schema.sql` | Database schema, constraints, RLS policies, and photo bucket. Run once in the Supabase SQL Editor. |
-| `migrations/` | Incremental SQL for existing projects (adult/kid counts, photo storage). |
-| `supabase/functions/invite/index.ts` | Edge Function serving Open Graph link previews + redirect. Deploy with `--no-verify-jwt`. |
+| `migrations/` | Incremental SQL for existing projects. `2026-12-21-schema-reconcile.sql` brings any earlier schema version up to current (run this one); the others are the original incremental steps. |
+| `supabase/functions/invite/index.ts` | Edge Function serving Open Graph link previews to crawlers + 302 redirect for browsers. Deploy with `--no-verify-jwt`; tests in `index.test.ts` (`deno test`). |
 | `SETUP-CHECKLIST.md` | Owner checklist: what's live and what remains. |
 | `.env.example` | Reference for the two config values (not read by the site). |
 | `README.md` | This file. |
