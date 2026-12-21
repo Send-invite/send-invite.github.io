@@ -489,25 +489,96 @@ async function deleteEventPhoto(url){
   if(!sb||!path)return;
   try{await sb.storage.from(PHOTO_BUCKET).remove([path]);}catch(e){/* best effort */}
 }
+/* ---- Robust photo decoding ----
+   Some browsers/automation hand us a valid JPEG with an empty or generic
+   file.type, and object-URL <img> decoding fails in others, so try three
+   decoders in order and accept by extension when the type is missing. */
+function photoExt(file){const m=/\.([a-z0-9]+)$/i.exec((file&&file.name)||"");
+  return m?m[1].toLowerCase():"";}
+function isHeicPhoto(file){const t=((file&&file.type)||"").toLowerCase(),x=photoExt(file);
+  return t==="image/heic"||t==="image/heif"||x==="heic"||x==="heif";}
+function photoTypeOk(file){
+  const t=((file&&file.type)||"").toLowerCase(),x=photoExt(file);
+  if(/^image\/(jpeg|png|webp|gif|heic|heif)$/.test(t))return true;
+  /* Empty/generic type (common for downloads, shares, some Android
+     pickers): trust a known image extension; decode still has to pass. */
+  if((!t||t==="application/octet-stream"||t==="binary/octet-stream"||t==="image/*")
+     &&["jpg","jpeg","png","webp","gif","heic","heif"].includes(x))return true;
+  return false;}
+function loadImageSrc(src){return new Promise((resolve,reject)=>{
+  const img=new Image();let done=false;
+  const ok=()=>{if(!done){done=true;(img.naturalWidth||img.width)>0?resolve(img):reject(new Error("empty image"));}};
+  const bad=()=>{if(!done){done=true;reject(new Error("image decode failed"));}};
+  img.onload=ok;img.onerror=bad;img.src=src;
+  if(img.decode)img.decode().then(ok).catch(()=>{/* onload/onerror decides */});
+  setTimeout(bad,20000);});}
+async function decodePhotoFile(file){
+  /* 1) createImageBitmap — fastest, honors EXIF orientation where supported. */
+  if(typeof createImageBitmap==="function"){
+    try{const b=await createImageBitmap(file,{imageOrientation:"from-image"});
+      if(b.width>0&&b.height>0)return{source:b,width:b.width,height:b.height,close:()=>b.close&&b.close()};}
+    catch(e){try{const b=await createImageBitmap(file);
+      if(b.width>0&&b.height>0)return{source:b,width:b.width,height:b.height,close:()=>b.close&&b.close()};}
+      catch(e2){/* fall through */}}
+  }
+  /* 2) Object URL + <img>. */
+  let url="";
+  try{url=URL.createObjectURL(file);const img=await loadImageSrc(url);
+    return{source:img,width:img.naturalWidth||img.width,height:img.naturalHeight||img.height,
+      close:()=>URL.revokeObjectURL(url)};}
+  catch(e){if(url)URL.revokeObjectURL(url);}
+  /* 3) FileReader data URL + <img> — last resort (also covers pickers
+     that hand back a file object object-URLs can't read). */
+  const dataUrl=await new Promise((resolve,reject)=>{
+    const r=new FileReader();r.onload=()=>resolve(r.result);
+    r.onerror=()=>reject(r.error||new Error("read failed"));r.readAsDataURL(file);});
+  const img=await loadImageSrc(dataUrl);
+  return{source:img,width:img.naturalWidth||img.width,height:img.naturalHeight||img.height,close:()=>{}};}
+function canvasToBlob(canvas){return new Promise(resolve=>{
+  try{canvas.toBlob(b=>resolve(b||null),"image/jpeg",0.82);}
+  catch(e){resolve(null);}});}
 let lastSaveError="";
 function saveErrorMessage(error){
   const code=error&&error.code,msg=(error&&error.message)||"";
-  if(code==="23505")return "That invite link is already taken — please change the title slightly and try again.";
+  /* Short support reference (the database error code) so a host can quote
+     it and we can tell exactly which failure they hit. Sanitized: codes
+     are alphanumeric (e.g. 23502, PGRST204). */
+  const ref=/^[A-Za-z0-9]{3,12}$/.test(String(code||""))?" (ref "+code+")":"";
+  if(code==="23505")return "That invite link is already taken — please change the title slightly and try again."+ref;
   if(code==="42501"||/row-level security|permission denied/i.test(msg))
-    return "Your session may have expired — please sign in again, then re-open your invitation to publish it.";
-  if(code==="PGRST204"||code==="42703"||code==="42P01"||/column|schema cache|does not exist/i.test(msg))
-    return "We're having a technical problem saving invitations right now. Your details are still on this page — please try again in a few minutes.";
+    return "Your session may have expired — please sign in again, then re-open your invitation to publish it."+ref;
+  /* Schema/constraint problems on our side, not the host's input:
+     missing column/table, not-null, check, foreign-key, bad uuid. */
+  if(["PGRST204","42703","42P01","23502","23514","23503","22P02"].includes(code)
+     ||/column|schema cache|does not exist/i.test(msg))
+    return "We're having a technical problem saving invitations right now. Your details are still on this page — please try again in a few minutes."+ref;
   if(/fetch|network|offline|timeout/i.test(msg))
-    return "We couldn't reach the server — please check your connection and try again. Your details are still on this page.";
-  return "We couldn't save your invitation — please check your details and try again. Nothing was published yet.";
+    return "We couldn't reach the server — please check your connection and try again. Your details are still on this page."+ref;
+  /* Never claim "nothing was published": on an unknown failure we cannot
+     be certain the save did not land, and retrying is safe (same link). */
+  return "We couldn't save your invitation — please check your details and try again. Your details are still on this page."+ref;
 }
 async function sbSaveEvent(ev){
-  if(!sb){toast("We couldn’t connect — please check your connection and try again.");return false;}
-  if(DB.user)await sb.from("profiles").upsert({id:DB.user.id,display_name:DB.user.name},{onConflict:"id",ignoreDuplicates:true});
-  if(!DB.user){toast("Please sign in to save your invitation.");showView("auth");return false;}
+  if(!sb){lastSaveError="We couldn’t connect — please check your connection and try again. Your details are still on this page.";
+    toast(lastSaveError);return false;}
+  if(!DB.user){lastSaveError="Please sign in to save your invitation.";
+    toast(lastSaveError);showView("auth");return false;}
+  try{await sb.from("profiles").upsert({id:DB.user.id,display_name:DB.user.name},{onConflict:"id",ignoreDuplicates:true});}
+  catch(e){console.error(e);}
   const row=eventRow(ev,DB.user.id);let res;
-  if(ev._sb)res=await sb.from("events").update(row).eq("id",ev.id).select().single();
-  else res=await sb.from("events").insert(row).select().single();
+  try{
+    if(ev._sb)res=await sb.from("events").update(row).eq("id",ev.id).select().single();
+    else res=await sb.from("events").insert(row).select().single();
+    if(res.error&&!ev._sb&&res.error.code==="23505"){
+      /* A retry after a lost response re-inserts the same slug. If that
+         slug is already OURS, adopt/update that row instead of failing
+         or duplicating; if it belongs to someone else, fall through to
+         the "link taken" error. */
+      const mine=await sb.from("events").select("*").eq("slug",ev.slug)
+        .eq("owner_id",DB.user.id).maybeSingle();
+      if(mine.data)res=await sb.from("events").update(row).eq("id",mine.data.id).select().single();
+    }
+  }catch(e){console.error(e);lastSaveError=saveErrorMessage(e);toast(lastSaveError);return false;}
   if(res.error){console.error(res.error);lastSaveError=saveErrorMessage(res.error);toast(lastSaveError);return false;}
   lastSaveError="";
   const oldId=ev.id;Object.assign(ev,mapEvent(res.data));
@@ -545,6 +616,7 @@ async function sbInsertRsvp(r){if(!sb)return false;
 
 /* ================= Navigation ================= */
 let currentEventId=null, editingId=null, draftPhoto="", draftPhotoBlob=null, draftPhotoRemoved=false;
+let draftPhotoProcessing=null, draftPhotoToken=0;
 let currentView="home";
 /* Where to go after sign-in when a private page was requested logged out. */
 let pendingAfterAuth=null, pendingStudioEv=null;
@@ -679,7 +751,7 @@ function openStudio(ev){
   if(!DB.user){pendingAfterAuth="studio";pendingStudioEv=ev||null;
     toast("Sign in to create your invitation.");showView("auth");return;}
   editingId=ev&&ev.id;const e=ev||blankEvent();
-  draftPhoto=e.photo||"";draftPhotoBlob=null;draftPhotoRemoved=false;
+  draftPhoto=e.photo||"";draftPhotoBlob=null;draftPhotoRemoved=false;draftPhotoProcessing=null;draftPhotoToken++;
   const f=(id,label,val,type,extra)=>`<div class="field"><label for="f_${id}">${label}</label>
     <input id="f_${id}" type="${type||"text"}" value="${esc(val||"")}" ${extra||""}></div>`;
   $("#view-studio").innerHTML=`
@@ -714,7 +786,7 @@ function openStudio(ev){
           <input id="f_accent" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(e.accent||"")?esc(e.accent):esc(tplById(e.templateId).c1)}"></div>
         <div class="field"><label for="f_photo">Event photo <span class="hint">(optional)</span></label>
           <label class="photo-upload" for="f_photo" id="photoBox"></label>
-          <input id="f_photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+          <input id="f_photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif" hidden>
           <div class="photo-actions" id="photoActions"></div></div></div>
       <div class="cta-row" style="justify-content:flex-start">
         <button class="btn secondary" type="submit" data-save="draft">Save draft</button>
@@ -748,7 +820,8 @@ function openStudio(ev){
         <button class="btn small danger" type="button" id="photoRemove">Remove photo</button>`:"";
     const rm=$("#photoRemove");
     if(rm)rm.addEventListener("click",()=>{draftPhoto="";draftPhotoBlob=null;
-      draftPhotoRemoved=true;$("#f_photo").value="";renderPhotoBox();preview();});
+      draftPhotoRemoved=true;draftPhotoToken++;draftPhotoProcessing=null;
+      $("#f_photo").value="";renderPhotoBox();preview();});
     const rp=$("#photoReplace");
     if(rp)rp.addEventListener("click",()=>$("#f_photo").click());};
   const preview=()=>{const d=read();if(!accentDirty)d.accent="";
@@ -757,29 +830,44 @@ function openStudio(ev){
   $("#studioForm").addEventListener("input",preview);preview();renderPhotoBox();
   $("#f_photo").addEventListener("change",ev2=>{
     const file=ev2.target.files[0];if(!file)return;
-    if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)){
-      toast("Please choose a JPG, PNG, WebP, or GIF photo.");ev2.target.value="";return;}
+    ev2.target.value=""; /* allow re-picking the same file after a failure */
+    if(!photoTypeOk(file)){
+      toast("Please choose a JPG, PNG, WebP, or GIF photo.");return;}
+    if(!file.size){toast("That photo file looks empty — please choose another one.");return;}
     if(file.size>15*1024*1024){
-      toast("That photo is over 15 MB — please choose a smaller one.");ev2.target.value="";return;}
-    const img=new Image(),url=URL.createObjectURL(file);
-    img.onload=()=>{
-      /* Center-crop to the 1200x630 link-preview shape, never upscale. */
-      const targetRatio=1200/630;let sw=img.width,sh=img.height,sx=0,sy=0;
-      if(img.width/img.height>targetRatio){sw=Math.round(img.height*targetRatio);sx=Math.round((img.width-sw)/2);}
-      else{sh=Math.round(img.width/targetRatio);sy=Math.round((img.height-sh)/2);}
-      const scale=Math.min(1,1200/sw);
-      const c=document.createElement("canvas");
-      c.width=Math.max(1,Math.round(sw*scale));c.height=Math.max(1,Math.round(sh*scale));
-      c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
-      URL.revokeObjectURL(url);
-      draftPhoto=c.toDataURL("image/jpeg",0.82);
-      draftPhotoRemoved=false;
-      c.toBlob(b=>{draftPhotoBlob=b;},"image/jpeg",0.82);
-      renderPhotoBox();preview();
-      toast("Photo added — it will be your link preview image.");};
-    img.onerror=()=>{URL.revokeObjectURL(url);
-      toast("We couldn't read that photo — please try another one.");};
-    img.src=url;});
+      toast("That photo is over 15 MB — please choose a smaller one.");return;}
+    const token=++draftPhotoToken;
+    toast("Reading your photo…");
+    draftPhotoProcessing=(async()=>{
+      let decoded=null;
+      try{
+        decoded=await decodePhotoFile(file);
+        /* Center-crop to the 1200x630 link-preview shape, never upscale. */
+        const targetRatio=1200/630;let sw=decoded.width,sh=decoded.height,sx=0,sy=0;
+        if(decoded.width/decoded.height>targetRatio){sw=Math.round(decoded.height*targetRatio);sx=Math.round((decoded.width-sw)/2);}
+        else{sh=Math.round(decoded.width/targetRatio);sy=Math.round((decoded.height-sh)/2);}
+        const scale=Math.min(1,1200/sw);
+        const c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round(sw*scale));c.height=Math.max(1,Math.round(sh*scale));
+        c.getContext("2d").drawImage(decoded.source,sx,sy,sw,sh,0,0,c.width,c.height);
+        const dataUrl=c.toDataURL("image/jpeg",0.82);
+        /* Await the blob so Publish never races an unfinished encode;
+           submit also awaits draftPhotoProcessing before reading it. */
+        const blob=await canvasToBlob(c);
+        if(token!==draftPhotoToken)return; /* a newer photo superseded this one */
+        draftPhoto=dataUrl;draftPhotoBlob=blob;draftPhotoRemoved=false;
+        renderPhotoBox();preview();
+        toast("Photo added — it will be your link preview image.");
+      }catch(e){
+        console.error(e);
+        if(token!==draftPhotoToken)return;
+        /* Keep any previous photo; a bad pick must not lose it. */
+        toast(isHeicPhoto(file)
+          ?"iPhone HEIC photos aren't supported yet — please choose a JPG/PNG or a screenshot of the photo."
+          :"We couldn't read that photo — please try another one (JPG or PNG works best).");
+      }finally{if(decoded&&decoded.close)decoded.close();
+        if(token===draftPhotoToken)draftPhotoProcessing=null;}
+    })();});
   let saveAs="draft";
   $$("#studioForm [data-save]").forEach(b=>b.addEventListener("click",()=>saveAs=b.dataset.save));
   $("#studioForm").addEventListener("submit",async ev2=>{
@@ -791,12 +879,18 @@ function openStudio(ev){
     if(data.maps&&!safeUrl(data.maps)){err.textContent="Maps link must be a valid https:// URL.";return;}
     if(data.virtual&&!safeUrl(data.virtual)){err.textContent="Virtual link must be a valid https:// URL.";return;}
     err.textContent="";data.status=saveAs;
-    if(!data.slug)data.slug=slugify(data.title)+"-"+slugSuffix();
-    const previousPhoto=e.photo||"";
+    /* Stable identity across retries: generate the slug once and keep it
+       on the studio object, so a failed save retried by the host reuses
+       the same id + slug instead of minting duplicates. */
+    if(!data.slug){data.slug=slugify(data.title)+"-"+slugSuffix();e.slug=data.slug;}
+    const previousPhoto=e.photo||"", originalId=data.id;
     const submitBtns=$$("#studioForm [data-save]");
     submitBtns.forEach(b=>b.disabled=true);
     let photoWarning="";
     try{
+      /* Never publish ahead of a photo that is still decoding/encoding. */
+      if(draftPhotoProcessing)await draftPhotoProcessing.catch(()=>{});
+      data.photo=draftPhoto;
       const blob=draftPhotoBlob||
         (draftPhoto&&draftPhoto.startsWith("data:")?dataUrlToBlob(draftPhoto):null);
       if(blob&&draftPhoto){
@@ -804,24 +898,32 @@ function openStudio(ev){
         if(publicUrl){data.photo=publicUrl;draftPhoto=publicUrl;draftPhotoBlob=null;}
         else photoWarning="Your photo couldn't be uploaded for link previews, so shared links may not show it — you can replace the photo later from Edit.";
       }
-      const existing=evById(data.id);
-      if(existing)Object.assign(existing,data);else DB.events.unshift(data);
-      const saved=evById(data.id);
-      if(!(await sbSaveEvent(saved))){
-        /* A photo must never block publishing: if the save failed while
-           carrying an inline (data URL) photo, retry once without it. */
-        if(saved.photo&&saved.photo.startsWith("data:")){
-          saved.photo="";draftPhoto="";draftPhotoBlob=null;
-          if(await sbSaveEvent(saved)){
-            photoWarning="We published your invitation without the photo because it couldn't be saved — you can add it again from Edit.";
-          }else{err.textContent=lastSaveError;return;}
-        }else{err.textContent=lastSaveError;return;}
+      /* Save the detached copy first. DB.events (My Events) is touched
+         ONLY after the database confirms — a failed save must not leave
+         a phantom "published" event whose link 404s, and a failed edit
+         must not overwrite the saved version on the dashboard. */
+      let savedOk=await sbSaveEvent(data);
+      if(!savedOk&&data.photo&&data.photo.startsWith("data:")){
+        /* A photo must never block publishing: retry once without the
+           inline photo, but keep the host's photo in the studio until
+           that retry actually succeeds. */
+        const photoBackup=data.photo;data.photo="";
+        savedOk=await sbSaveEvent(data);
+        if(savedOk){draftPhoto="";draftPhotoBlob=null;
+          photoWarning="We saved your invitation without the photo because it couldn't be saved — you can add it again from Edit.";}
+        else data.photo=photoBackup;
       }
+      if(!savedOk){err.textContent=lastSaveError;return;} /* stay in studio, data intact */
+      const idx=DB.events.findIndex(x=>x.id===originalId||x.id===data.id);
+      if(idx>=0)DB.events[idx]=data;else DB.events.unshift(data);
+      Object.assign(e,data);
       if(draftPhotoRemoved&&previousPhoto)await deleteEventPhoto(previousPhoto);
-      editingId=saved.id;
+      editingId=data.id;
       toast((saveAs==="published"?"Published! Your invite link is ready.":"Draft saved.")
         +(photoWarning?" "+photoWarning:""));
-      openEvent(saved.id);showView("event");
+      openEvent(data.id);showView("event");
+    }catch(ex){console.error(ex);
+      err.textContent="We couldn't save your invitation — please try again. Your details are still on this page.";
     }finally{submitBtns.forEach(b=>b.disabled=false);}
   });
   showView("studio");
@@ -868,8 +970,8 @@ async function duplicateEvent(id){const ev=evById(id);if(!ev)return;
   const copy=JSON.parse(JSON.stringify(ev));copy.id=uid();copy._sb=false;
   copy.title=ev.title+" (copy)";copy.status="draft";
   copy.slug=slugify(copy.title)+"-"+slugSuffix();copy.created=Date.now();
+  if(!(await sbSaveEvent(copy)))return; /* no phantom copy on failure */
   DB.events.unshift(copy);
-  if(!(await sbSaveEvent(copy))){DB.events=DB.events.filter(e=>e.id!==copy.id);renderDashboard();return;}
   renderDashboard();toast("Duplicated as a draft.");}
 async function deleteEvent(id){const ev=evById(id);if(!ev)return;
   if(!confirm(`Delete "${ev.title}" and its guests/RSVPs? This can't be undone.`))return;
@@ -954,7 +1056,10 @@ function renderEvent(){
   const cancelBtn=$("#cancelEv");
   if(cancelBtn)cancelBtn.addEventListener("click",async()=>{
     if(!confirm("Cancel this event? Guests will see a cancelled notice."))return;
-    ev.status="cancelled";if(await sbSaveEvent(ev)){renderEvent();toast("Event cancelled.");}});
+    const btn=cancelBtn;btn.disabled=true;
+    const copy={...ev,status:"cancelled"};
+    if(await sbSaveEvent(copy)){Object.assign(ev,copy);renderEvent();toast("Event cancelled.");}
+    else{btn.disabled=false;renderEvent();}});
   $("#guestForm").addEventListener("submit",async e=>{e.preventDefault();
     await addGuest(ev,{name:$("#g_name").value.trim(),email:$("#g_email").value.trim(),
       phone:$("#g_phone").value.trim(),group:$("#g_group").value.trim()});});
