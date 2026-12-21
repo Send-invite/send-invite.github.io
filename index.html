@@ -44,6 +44,12 @@ main{max-width:1120px;margin:auto;padding:0 16px 64px}
 .btn.small{padding:8px 16px;font-size:.92rem}.btn.ghost{background:#f3e8ff;color:var(--brand);box-shadow:none}
 .btn.danger{background:#fee2e2;color:var(--no);box-shadow:none}.btn:disabled{opacity:.55;cursor:not-allowed}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+[hidden]{display:none!important}
+.auth-tabs{display:flex;gap:4px;background:#f3eafd;border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 18px}
+.auth-tabs button{flex:1;border:0;background:transparent;padding:11px 8px;min-height:44px;border-radius:999px;font-weight:700;color:var(--muted)}
+.auth-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(80,40,140,.14)}
+.auth-panel .btn[type=submit]{width:100%}
+.auth-panel .forgot-row{text-align:center;margin-top:10px}
 section.block{padding:36px 0 8px}h2.sec{font-size:1.7rem;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;align-items:stretch}
 .tpl-grid{grid-template-columns:repeat(3,1fr)}
@@ -1347,7 +1353,21 @@ async function renderPublic(slug){
 /* ================= Auth ================= */
 /* Auth UI state that must survive re-renders of the auth view. */
 let authBusy=false, authNotice="", authNoticeEmail="", authPrefillEmail="",
+    authPrefillName="", authTab="login",
     authShowResend=false, confirmEmail="", resendCooldownUntil=0, resendTimer=null;
+/* One entry point (My Events / Create Invitation), two tabs. Default tab
+   is always Sign in; "I've confirmed" also lands on Sign in prefilled. */
+const authEmailEl=()=>$(authTab==="signup"?"#ca_email":"#si_email");
+const authPassEl=()=>$(authTab==="signup"?"#ca_pass":"#si_pass");
+function captureAuthFields(){
+  const em=authEmailEl(), nm=$("#ca_name");
+  if(em&&em.value.trim())authPrefillEmail=em.value.trim();
+  if(nm&&nm.value.trim())authPrefillName=nm.value.trim();}
+function switchAuthTab(tab,focusTab){
+  if(authBusy||tab===authTab&&!focusTab)return;
+  captureAuthFields();authTab=tab;authNotice="";authShowResend=false;
+  renderAuth();
+  if(focusTab){const t=$("#tab-"+tab);if(t)t.focus();}}
 
 function authErrorInfo(error,context){
   const code=String((error&&error.code)||"").toLowerCase();
@@ -1380,7 +1400,7 @@ function authErrorInfo(error,context){
 }
 function setAuthBusy(busy,activeBtn,busyLabel){
   authBusy=busy;
-  $$("#authForm button, #recoveryForm button, #confirmActions button").forEach(b=>{
+  $$(".auth-tabs button, .auth-panel button, #recoveryForm button, #confirmActions button").forEach(b=>{
     if(b.id==="resendBtn"&&Date.now()<resendCooldownUntil)return;
     b.disabled=busy;
     if(b===activeBtn){
@@ -1399,7 +1419,7 @@ function renderResendSlot(){
   slot.innerHTML=`<div class="cta-row" style="justify-content:flex-start">
     <button class="btn secondary small" type="button" id="resendBtn">Resend confirmation email</button></div>`;
   $("#resendBtn").addEventListener("click",()=>{
-    const email=(authNoticeEmail||($("#a_email")&&$("#a_email").value.trim())||"").trim();
+    const email=(authNoticeEmail||(authEmailEl()&&authEmailEl().value.trim())||"").trim();
     resendConfirmation(email,$("#resendBtn"));});
   updateResendCooldown();
 }
@@ -1415,7 +1435,7 @@ async function resendConfirmation(email,btn){
   const msgEl=$("#confirmMsg")||$("#authMsg");
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
     if(msgEl)msgEl.textContent="Enter your email address first, then tap Resend confirmation email.";
-    const f=$("#a_email");if(f)f.focus();return;}
+    const f=authEmailEl();if(f)f.focus();return;}
   if(!sb){if(msgEl)msgEl.textContent="We couldn't connect — please check your connection and try again.";return;}
   setAuthBusy(true,btn,"Sending…");
   try{
@@ -1449,11 +1469,12 @@ function renderConfirmEmail(){
     </div></section>`;
   $("#confirmedBtn").addEventListener("click",()=>{
     authPrefillEmail=confirmEmail;confirmEmail="";authNotice="";authShowResend=false;
-    renderAuth();const p=$("#a_pass");if(p)p.focus();});
+    authTab="login";renderAuth();const p=$("#si_pass");if(p)p.focus();});
   $("#resendBtn").addEventListener("click",e=>resendConfirmation(confirmEmail,e.currentTarget));
   $("#differentEmailBtn").addEventListener("click",()=>{
-    confirmEmail="";authNotice="";authShowResend=false;renderAuth();
-    const f=$("#a_email");if(f)f.focus();});
+    confirmEmail="";authPrefillEmail="";authNotice="";authShowResend=false;
+    authTab="signup";renderAuth();
+    const f=$("#ca_email");if(f)f.focus();});
   updateResendCooldown();
 }
 function renderAuth(){
@@ -1487,34 +1508,62 @@ function renderAuth(){
     <button class="btn secondary" type="button" id="logoutBtn">Sign out</button></div></div></section>`;
     $("#logoutBtn").addEventListener("click",signOut);
     return;}
+  const loginActive=authTab!=="signup";
   el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
-    <div class="card"><h2>Sign in</h2>
-    <p class="sub">Sign in to see your events and manage your invitations. New here? Create a free account below. Guests never need an account to RSVP.</p>
-    <form id="authForm" novalidate>
-      <div class="field"><label for="a_name">Name <span class="hint">(new accounts)</span></label>
-        <input id="a_name" autocomplete="name" placeholder="Your name"></div>
-      <div class="field"><label for="a_email">Email *</label>
-        <input id="a_email" type="email" required autocomplete="email" placeholder="you@example.com"
-          value="${esc(authPrefillEmail)}"></div>
-      <div class="field"><label for="a_pass">Password *</label>
-        <input id="a_pass" type="password" required minlength="6" autocomplete="current-password"></div>
-      <div class="cta-row" style="justify-content:flex-start">
-        <button class="btn" type="submit" data-mode="login">Sign in</button>
-        <button class="btn secondary" type="submit" data-mode="signup">New here? Create account</button>
-        <button class="btn ghost" type="button" id="forgotBtn">Forgot password</button>
-      </div>
-      <p class="sub mt" id="authMsg" role="status">${esc(authNotice)}</p>
-      <div id="authExtra"></div>
-    </form></div></section>`;
+    <div class="card">
+    <div class="auth-tabs" role="tablist" aria-label="Sign in or create account">
+      <button type="button" role="tab" id="tab-login" data-auth-tab="login"
+        aria-selected="${loginActive}" aria-controls="panel-login"
+        tabindex="${loginActive?0:-1}">Sign in</button>
+      <button type="button" role="tab" id="tab-signup" data-auth-tab="signup"
+        aria-selected="${!loginActive}" aria-controls="panel-signup"
+        tabindex="${loginActive?-1:0}">Create account</button>
+    </div>
+    <div class="auth-panel" role="tabpanel" id="panel-login" aria-labelledby="tab-login" ${loginActive?"":"hidden"}>
+      <p class="sub">Sign in to see your events and manage your invitations. Guests never need an account to RSVP.</p>
+      <form id="signinForm" novalidate>
+        <div class="field"><label for="si_email">Email *</label>
+          <input id="si_email" type="email" required autocomplete="email" placeholder="you@example.com"
+            value="${esc(authPrefillEmail)}"></div>
+        <div class="field"><label for="si_pass">Password *</label>
+          <input id="si_pass" type="password" required autocomplete="current-password"></div>
+        <button class="btn" type="submit">Sign in</button>
+        <div class="forgot-row"><button class="btn ghost small" type="button" id="forgotBtn">Forgot password?</button></div>
+      </form>
+    </div>
+    <div class="auth-panel" role="tabpanel" id="panel-signup" aria-labelledby="tab-signup" ${loginActive?"hidden":""}>
+      <p class="sub">Create a free account to make and manage your invitations.</p>
+      <form id="signupForm" novalidate>
+        <div class="field"><label for="ca_name">Name</label>
+          <input id="ca_name" autocomplete="name" placeholder="Your name" value="${esc(authPrefillName)}"></div>
+        <div class="field"><label for="ca_email">Email *</label>
+          <input id="ca_email" type="email" required autocomplete="email" placeholder="you@example.com"
+            value="${esc(authPrefillEmail)}"></div>
+        <div class="field"><label for="ca_pass">Password * <span class="hint">(at least 6 characters)</span></label>
+          <input id="ca_pass" type="password" required minlength="6" autocomplete="new-password"></div>
+        <button class="btn" type="submit">Create account</button>
+        <p class="sub mt">We'll email you a confirmation link — the email will come from <strong>Supabase Auth</strong>.</p>
+      </form>
+    </div>
+    <p class="sub mt" id="authMsg" role="status">${esc(authNotice)}</p>
+    <div id="authExtra"></div>
+    </div></section>`;
   renderResendSlot();
-  let mode="login";
-  $$("#authForm [data-mode]").forEach(b=>b.addEventListener("click",()=>mode=b.dataset.mode));
+  $$("[data-auth-tab]").forEach(b=>b.addEventListener("click",()=>switchAuthTab(b.dataset.authTab,true)));
+  $(".auth-tabs").addEventListener("keydown",e=>{
+    const tabs=["login","signup"];let i=tabs.indexOf(authTab);
+    if(e.key==="ArrowRight")i=(i+1)%2;
+    else if(e.key==="ArrowLeft")i=(i+1)%2;
+    else if(e.key==="Home")i=0;
+    else if(e.key==="End")i=1;
+    else return;
+    e.preventDefault();switchAuthTab(tabs[i],true);});
   $("#forgotBtn").addEventListener("click",async e=>{
     if(authBusy)return;
-    const email=$("#a_email").value.trim();
+    const email=$("#si_email").value.trim();
     if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
       showAuthMessage("Enter your email address first, then tap Forgot password.",email,false);
-      $("#a_email").focus();return;}
+      $("#si_email").focus();return;}
     if(!sb){showAuthMessage("We couldn't connect — please check your connection and try again.",email,false);return;}
     setAuthBusy(true,e.currentTarget,"Sending…");
     try{
@@ -1524,38 +1573,44 @@ function renderAuth(){
       else showAuthMessage(`If an account exists for ${email}, we've sent a password reset link — the email will come from Supabase Auth. Check your inbox and spam folder.`,email,false);
     }catch(err){showAuthMessage(authErrorInfo(err,"forgot").message,email,false);}
     finally{setAuthBusy(false,e.currentTarget);}});
-  $("#authForm").addEventListener("submit",async e=>{e.preventDefault();
+  const wireAuthForm=(formId,submitMode)=>{
+   $(formId).addEventListener("submit",async e=>{e.preventDefault();
     if(authBusy)return;
-    const name=$("#a_name").value.trim(),email=$("#a_email").value.trim();
-    const pass=$("#a_pass").value;
-    const submitter=e.submitter||$(`#authForm [data-mode="${mode}"]`);
-    const submitMode=(submitter&&submitter.dataset.mode)||mode;
+    const isSignup=submitMode==="signup";
+    const name=isSignup?$("#ca_name").value.trim():"";
+    const emailEl=isSignup?$("#ca_email"):$("#si_email");
+    const passEl=isSignup?$("#ca_pass"):$("#si_pass");
+    const email=emailEl.value.trim(),pass=passEl.value;
+    const submitter=e.target.querySelector("button[type=submit]");
     if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
       showAuthMessage("That email address doesn't look valid — please check it and try again.",email,false);
-      $("#a_email").focus();return;}
+      emailEl.focus();return;}
     if(!pass||pass.length<6){
       showAuthMessage("Please use a password of at least 6 characters.",email,false);
-      $("#a_pass").focus();return;}
+      passEl.focus();return;}
     if(!sb){showAuthMessage("We couldn't connect — please check your connection and try again.",email,false);return;}
-    authPrefillEmail=email;
-    setAuthBusy(true,submitter,submitMode==="signup"?"Creating account…":"Signing in…");
+    authPrefillEmail=email;if(name)authPrefillName=name;
+    setAuthBusy(true,submitter,isSignup?"Creating account…":"Signing in…");
+    const alreadyRegistered=()=>{
+      authTab="login";authNotice="";authShowResend=false;renderAuth();
+      showAuthMessage("You already have an account with this email — sign in here, or reset your password if you've forgotten it.",email,false);
+      const p=$("#si_pass");if(p)p.focus();};
     try{
-      if(submitMode==="signup"){
+      if(isSignup){
         const{data,error}=await sb.auth.signUp({email,password:pass,
           options:{data:{display_name:name||email.split("@")[0]},
                    emailRedirectTo:location.origin+location.pathname}});
         if(error){
           const info=authErrorInfo(error,"signup");
+          if(info.kind==="already-registered"){alreadyRegistered();return;}
           showAuthMessage(info.message,email,
             info.kind==="not-confirmed"||info.kind==="rate-limit");
-          if(info.kind==="already-registered")$("#a_pass").focus();
           return;}
         /* Supabase hides whether an email is already registered: an
            existing confirmed account comes back with no identities. */
         if(data&&data.user&&Array.isArray(data.user.identities)&&
            data.user.identities.length===0&&!data.session){
-          showAuthMessage("You already have an account with this email — sign in below, or reset your password if you've forgotten it.",email,false);
-          $("#a_pass").focus();return;}
+          alreadyRegistered();return;}
         if(!data||!data.session){
           /* Account created; email confirmation required. This is a
              success state, not an error. */
@@ -1568,7 +1623,7 @@ function renderAuth(){
       if(error){
         const info=authErrorInfo(error,"login");
         showAuthMessage(info.message,email,info.kind==="not-confirmed");
-        if(info.kind==="bad-credentials")$("#a_pass").focus();
+        if(info.kind==="bad-credentials")passEl.focus();
         return;}
       setSbUser(data&&data.user);
       if(!DB.user){
@@ -1579,7 +1634,9 @@ function renderAuth(){
     }catch(err){
       const info=authErrorInfo(err,submitMode);
       showAuthMessage(info.message,email,info.kind==="not-confirmed");
-    }finally{setAuthBusy(false,submitter);}});
+    }finally{setAuthBusy(false,submitter);}});};
+  wireAuthForm("#signinForm","login");
+  wireAuthForm("#signupForm","signup");
 }
 
 /* ================= Global wiring + init ================= */
