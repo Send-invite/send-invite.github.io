@@ -1155,8 +1155,119 @@ async function renderPublic(slug){
 }
 
 /* ================= Auth ================= */
+/* Auth UI state that must survive re-renders of the auth view. */
+let authBusy=false, authNotice="", authNoticeEmail="", authPrefillEmail="",
+    authShowResend=false, confirmEmail="", resendCooldownUntil=0, resendTimer=null;
+
+function authErrorInfo(error,context){
+  const code=String((error&&error.code)||"").toLowerCase();
+  const status=Number(error&&error.status)||0;
+  const msg=String((error&&error.message)||"");
+  const has=(...keys)=>keys.some(k=>code===k||code.includes(k));
+  if(has("over_email_send_rate_limit","over_request_rate_limit")||status===429||
+     /rate limit|too many (emails|requests)/i.test(msg))
+    return{kind:"rate-limit",message:"Too many emails sent — wait a few minutes, check your inbox and spam folder for the confirmation link, then sign in."};
+  if(has("user_already_exists","email_exists")||/already (been )?registered|already exists/i.test(msg))
+    return{kind:"already-registered",message:"You already have an account with this email — sign in below, or reset your password if you've forgotten it."};
+  if(has("email_not_confirmed")||/email not confirmed|confirm your email/i.test(msg))
+    return{kind:"not-confirmed",message:"Your email isn't confirmed yet. Tap the confirmation link we emailed you, then sign in — or resend the confirmation email below."};
+  if(has("weak_password")||/password.*(weak|short|at least|too)/i.test(msg))
+    return{kind:"weak-password",message:"That password is too weak — please use at least 6 characters, mixing letters and numbers."};
+  if(has("email_address_invalid","validation_failed")||/invalid email|unable to validate email/i.test(msg))
+    return{kind:"invalid-email",message:"That email address doesn't look valid — please check it and try again."};
+  if(has("invalid_credentials","invalid_grant")||/invalid login credentials/i.test(msg))
+    return{kind:"bad-credentials",message:"That email and password don't match our records — please check them, or reset your password below."};
+  if(has("signup_disabled")||/signups? (are )?disabled|not allowed/i.test(msg))
+    return{kind:"disabled",message:"New accounts are temporarily unavailable — please try again later."};
+  if(/fetch|network|offline|failed to fetch|load failed/i.test(msg)||
+     (error&&error.name==="AuthRetryableFetchError"))
+    return{kind:"network",message:"We couldn't connect — please check your connection and try again."};
+  if(context==="signup")
+    return{kind:"unknown",message:"We couldn't finish creating your account. If you received a confirmation email, tap the link in it, then sign in. Otherwise, please try again in a few minutes."};
+  if(context==="forgot")
+    return{kind:"unknown",message:"We couldn't send that email right now. If a reset email arrives, use the link in it; otherwise wait a few minutes and try again."};
+  return{kind:"unknown",message:"Something went wrong — please try again in a few minutes."};
+}
+function setAuthBusy(busy,activeBtn,busyLabel){
+  authBusy=busy;
+  $$("#authForm button, #recoveryForm button, #confirmActions button").forEach(b=>{
+    if(b.id==="resendBtn"&&Date.now()<resendCooldownUntil)return;
+    b.disabled=busy;
+    if(b===activeBtn){
+      if(busy){b.dataset.label=b.textContent;b.textContent=busyLabel||"Please wait…";}
+      else if(b.dataset.label){b.textContent=b.dataset.label;delete b.dataset.label;}
+    }});
+}
+function showAuthMessage(text,email,showResend){
+  authNotice=text||"";authNoticeEmail=email||"";authShowResend=Boolean(showResend);
+  const msg=$("#authMsg");if(msg)msg.textContent=authNotice;
+  renderResendSlot();
+}
+function renderResendSlot(){
+  const slot=$("#authExtra");if(!slot)return;
+  if(!authShowResend){slot.innerHTML="";return;}
+  slot.innerHTML=`<div class="cta-row" style="justify-content:flex-start">
+    <button class="btn secondary small" type="button" id="resendBtn">Resend confirmation email</button></div>`;
+  $("#resendBtn").addEventListener("click",()=>{
+    const email=(authNoticeEmail||($("#a_email")&&$("#a_email").value.trim())||"").trim();
+    resendConfirmation(email,$("#resendBtn"));});
+  updateResendCooldown();
+}
+function updateResendCooldown(){
+  const btn=$("#resendBtn");if(!btn)return;
+  const left=Math.ceil((resendCooldownUntil-Date.now())/1000);
+  if(left>0){btn.disabled=true;btn.textContent=`Resend confirmation email (${left}s)`;
+    clearTimeout(resendTimer);resendTimer=setTimeout(updateResendCooldown,1000);}
+  else{btn.disabled=authBusy;btn.textContent="Resend confirmation email";}
+}
+async function resendConfirmation(email,btn){
+  if(authBusy||Date.now()<resendCooldownUntil)return;
+  const msgEl=$("#confirmMsg")||$("#authMsg");
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    if(msgEl)msgEl.textContent="Enter your email address first, then tap Resend confirmation email.";
+    const f=$("#a_email");if(f)f.focus();return;}
+  if(!sb){if(msgEl)msgEl.textContent="We couldn't connect — please check your connection and try again.";return;}
+  setAuthBusy(true,btn,"Sending…");
+  try{
+    const{error}=await sb.auth.resend({type:"signup",email,
+      options:{emailRedirectTo:location.origin+location.pathname}});
+    if(error){const info=authErrorInfo(error,"resend");
+      if(msgEl)msgEl.textContent=info.kind==="rate-limit"
+        ?"Too many emails sent — wait a few minutes, then check your inbox and spam folder for the confirmation link."
+        :info.message;}
+    else{
+      resendCooldownUntil=Date.now()+60000;
+      if(msgEl)msgEl.textContent=`Confirmation email sent to ${email} — tap the link in it, then sign in. Check spam/promotions if you don't see it.`;
+    }
+  }catch(e){if(msgEl)msgEl.textContent=authErrorInfo(e,"resend").message;}
+  finally{setAuthBusy(false,btn);updateResendCooldown();}
+}
+function renderConfirmEmail(){
+  const el=$("#view-auth");
+  el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
+    <div class="card center"><h2>Check your email</h2>
+    <p>We sent a confirmation link to <strong>${esc(confirmEmail)}</strong>.</p>
+    <p class="sub">Tap the link in that email to activate your account, then sign in.
+      Don't see it? Check your spam or promotions folder — it can take a minute to arrive.</p>
+    <div class="cta-row" id="confirmActions">
+      <button class="btn" type="button" id="confirmedBtn">I've confirmed — sign in</button>
+      <button class="btn secondary" type="button" id="resendBtn">Resend confirmation email</button>
+    </div>
+    <p class="sub mt" id="confirmMsg" role="status"></p>
+    <p class="sub"><button class="btn ghost small" type="button" id="differentEmailBtn">Use a different email</button></p>
+    </div></section>`;
+  $("#confirmedBtn").addEventListener("click",()=>{
+    authPrefillEmail=confirmEmail;confirmEmail="";authNotice="";authShowResend=false;
+    renderAuth();const p=$("#a_pass");if(p)p.focus();});
+  $("#resendBtn").addEventListener("click",e=>resendConfirmation(confirmEmail,e.currentTarget));
+  $("#differentEmailBtn").addEventListener("click",()=>{
+    confirmEmail="";authNotice="";authShowResend=false;renderAuth();
+    const f=$("#a_email");if(f)f.focus();});
+  updateResendCooldown();
+}
 function renderAuth(){
   const el=$("#view-auth");
+  if(confirmEmail&&!DB.user&&!recoveryMode){renderConfirmEmail();return;}
   if(recoveryMode){el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
     <div class="card"><h2>Set a new password</h2>
     <form id="recoveryForm">
@@ -1166,10 +1277,16 @@ function renderAuth(){
       <p class="sub mt" id="recoveryMsg" role="status"></p>
     </form></div></section>`;
     $("#recoveryForm").addEventListener("submit",async e=>{e.preventDefault();
-      const{error}=await sb.auth.updateUser({password:$("#new_pass").value});
-      if(error){$("#recoveryMsg").textContent="We couldn\’t update your password — please try again.";return;}
-      recoveryMode=false;await sbLoadMine();
-      toast("Password updated.");afterAuth();});
+      if(authBusy)return;
+      const btn=e.target.querySelector("button[type=submit]");
+      setAuthBusy(true,btn,"Saving…");
+      try{
+        const{error}=await sb.auth.updateUser({password:$("#new_pass").value});
+        if(error){$("#recoveryMsg").textContent=authErrorInfo(error,"recovery").message;return;}
+        recoveryMode=false;await sbLoadMine();
+        toast("Password updated.");afterAuth();
+      }catch(err){$("#recoveryMsg").textContent=authErrorInfo(err,"recovery").message;}
+      finally{setAuthBusy(false,btn);}});
     return;}
   if(DB.user){el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
     <div class="card center"><h2>Signed in</h2>
@@ -1182,11 +1299,12 @@ function renderAuth(){
   el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
     <div class="card"><h2>Sign in</h2>
     <p class="sub">Sign in to see your events and manage your invitations. New here? Create a free account below. Guests never need an account to RSVP.</p>
-    <form id="authForm">
+    <form id="authForm" novalidate>
       <div class="field"><label for="a_name">Name <span class="hint">(new accounts)</span></label>
         <input id="a_name" autocomplete="name" placeholder="Your name"></div>
       <div class="field"><label for="a_email">Email *</label>
-        <input id="a_email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <input id="a_email" type="email" required autocomplete="email" placeholder="you@example.com"
+          value="${esc(authPrefillEmail)}"></div>
       <div class="field"><label for="a_pass">Password *</label>
         <input id="a_pass" type="password" required minlength="6" autocomplete="current-password"></div>
       <div class="cta-row" style="justify-content:flex-start">
@@ -1194,35 +1312,83 @@ function renderAuth(){
         <button class="btn secondary" type="submit" data-mode="signup">New here? Create account</button>
         <button class="btn ghost" type="button" id="forgotBtn">Forgot password</button>
       </div>
-      <p class="sub mt" id="authMsg" role="status"></p>
+      <p class="sub mt" id="authMsg" role="status">${esc(authNotice)}</p>
+      <div id="authExtra"></div>
     </form></div></section>`;
+  renderResendSlot();
   let mode="login";
   $$("#authForm [data-mode]").forEach(b=>b.addEventListener("click",()=>mode=b.dataset.mode));
-  $("#forgotBtn").addEventListener("click",async()=>{
-    if(!sb){$("#authMsg").textContent="We couldn’t connect — please check your connection and try again.";return;}
+  $("#forgotBtn").addEventListener("click",async e=>{
+    if(authBusy)return;
     const email=$("#a_email").value.trim();
-    if(!email){$("#authMsg").textContent="Enter your email first, then tap Forgot password.";return;}
-    const{error}=await sb.auth.resetPasswordForEmail(email,
-      {redirectTo:location.origin+location.pathname});
-    $("#authMsg").textContent=error?"We couldn\’t send that email — please check the address and try again.":"Password reset email sent — check your inbox.";});
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      showAuthMessage("Enter your email address first, then tap Forgot password.",email,false);
+      $("#a_email").focus();return;}
+    if(!sb){showAuthMessage("We couldn't connect — please check your connection and try again.",email,false);return;}
+    setAuthBusy(true,e.currentTarget,"Sending…");
+    try{
+      const{error}=await sb.auth.resetPasswordForEmail(email,
+        {redirectTo:location.origin+location.pathname});
+      if(error)showAuthMessage(authErrorInfo(error,"forgot").message,email,false);
+      else showAuthMessage(`If an account exists for ${email}, we've sent a password reset link — check your inbox and spam folder.`,email,false);
+    }catch(err){showAuthMessage(authErrorInfo(err,"forgot").message,email,false);}
+    finally{setAuthBusy(false,e.currentTarget);}});
   $("#authForm").addEventListener("submit",async e=>{e.preventDefault();
-    const name=$("#a_name").value.trim(),email=$("#a_email").value.trim(),msg=$("#authMsg");
-    if(!sb){msg.textContent="We couldn’t connect — please check your connection and try again.";return;}
+    if(authBusy)return;
+    const name=$("#a_name").value.trim(),email=$("#a_email").value.trim();
     const pass=$("#a_pass").value;
-    if(mode==="signup"){
-      const{data,error}=await sb.auth.signUp({email,password:pass,
-        options:{data:{display_name:name||email.split("@")[0]},
-                 emailRedirectTo:location.origin+location.pathname}});
-      if(error){msg.textContent=/already|registered/i.test(error.message)
-        ?"An account with this email already exists — try logging in."
-        :"We couldn’t create your account — please check your details and try again.";return;}
-      if(!data.session){msg.textContent="Account created — check your email to confirm, then log in.";return;}
-    }else{
-      const{error}=await sb.auth.signInWithPassword({email,password:pass});
-      if(error){msg.textContent="That email and password don’t match our records — please try again.";return;}
-    }
-    const{data}=await sb.auth.getSession();setSbUser(data.session&&data.session.user);
-    await sbLoadMine();toast("Welcome back!");afterAuth();});
+    const submitter=e.submitter||$(`#authForm [data-mode="${mode}"]`);
+    const submitMode=(submitter&&submitter.dataset.mode)||mode;
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      showAuthMessage("That email address doesn't look valid — please check it and try again.",email,false);
+      $("#a_email").focus();return;}
+    if(!pass||pass.length<6){
+      showAuthMessage("Please use a password of at least 6 characters.",email,false);
+      $("#a_pass").focus();return;}
+    if(!sb){showAuthMessage("We couldn't connect — please check your connection and try again.",email,false);return;}
+    authPrefillEmail=email;
+    setAuthBusy(true,submitter,submitMode==="signup"?"Creating account…":"Signing in…");
+    try{
+      if(submitMode==="signup"){
+        const{data,error}=await sb.auth.signUp({email,password:pass,
+          options:{data:{display_name:name||email.split("@")[0]},
+                   emailRedirectTo:location.origin+location.pathname}});
+        if(error){
+          const info=authErrorInfo(error,"signup");
+          showAuthMessage(info.message,email,
+            info.kind==="not-confirmed"||info.kind==="rate-limit");
+          if(info.kind==="already-registered")$("#a_pass").focus();
+          return;}
+        /* Supabase hides whether an email is already registered: an
+           existing confirmed account comes back with no identities. */
+        if(data&&data.user&&Array.isArray(data.user.identities)&&
+           data.user.identities.length===0&&!data.session){
+          showAuthMessage("You already have an account with this email — sign in below, or reset your password if you've forgotten it.",email,false);
+          $("#a_pass").focus();return;}
+        if(!data||!data.session){
+          /* Account created; email confirmation required. This is a
+             success state, not an error. */
+          confirmEmail=email;authNotice="";authShowResend=false;
+          renderConfirmEmail();return;}
+        setSbUser(data.session.user);
+        await sbLoadMine();toast("Welcome to Send Invite!");afterAuth();return;
+      }
+      const{data,error}=await sb.auth.signInWithPassword({email,password:pass});
+      if(error){
+        const info=authErrorInfo(error,"login");
+        showAuthMessage(info.message,email,info.kind==="not-confirmed");
+        if(info.kind==="bad-credentials")$("#a_pass").focus();
+        return;}
+      setSbUser(data&&data.user);
+      if(!DB.user){
+        const{data:sess}=await sb.auth.getSession();
+        setSbUser(sess.session&&sess.session.user);}
+      authNotice="";authShowResend=false;
+      await sbLoadMine();toast("Welcome back!");afterAuth();
+    }catch(err){
+      const info=authErrorInfo(err,submitMode);
+      showAuthMessage(info.message,email,info.kind==="not-confirmed");
+    }finally{setAuthBusy(false,submitter);}});
 }
 
 /* ================= Global wiring + init ================= */
@@ -1258,9 +1424,24 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Tab"){e.preventDefault();$("#modalClose").focus();}});
 
 (async function init(){
+  /* Capture email-link details before the auth client consumes the hash:
+     confirmation / recovery links arrive with tokens, expired links with
+     an error description. The hash is always cleaned from the URL. */
+  const hash=new URLSearchParams(location.hash.replace(/^#/,""));
+  const linkType=hash.get("type"), hadToken=hash.has("access_token");
+  const linkError=hash.get("error_description")||hash.get("error");
   await initSupabase();
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);
   const slug=new URLSearchParams(location.search).get("e");
-  if(slug)renderPublic(slug);else showView("home");
+  if(linkError&&!DB.user){
+    authNotice="That email link has expired or was already used. Sign in below, or resend a fresh confirmation email.";
+    authShowResend=true;showView("auth");return;}
+  if(linkType==="recovery"&&DB.user){recoveryMode=true;showView("auth");return;}
+  if(slug){renderPublic(slug);return;}
+  if(DB.user&&(hadToken||["signup","invite","magiclink","email_change"].includes(linkType))){
+    toast("Welcome to Send Invite — your email is confirmed.");
+    afterAuth();return;}
+  showView("home");
 })();
 </script>
 </body>
