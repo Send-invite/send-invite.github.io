@@ -494,7 +494,7 @@ const eventRow=(ev,owner)=>({owner_id:owner,slug:ev.slug,title:ev.title,host_nam
   font_choice:ev.font||null,photo_url:ev.photo||null,status:ev.status});
 const mapGuest=r=>({id:r.id,eventId:r.event_id,name:r.name,email:r.email||"",phone:r.phone||"",group:r.group_name||""});
 const mapRsvp=r=>({id:r.id,eventId:r.event_id,name:r.guest_name,email:r.email||"",status:r.status,
-  party:r.party_size,adults:r.adults_count,names:r.attendee_names||"",children:r.children_count,meal:r.meal_preference||"",
+  party:r.party_size,adults:r.adults_count,children:r.children_count,meal:r.meal_preference||"",
   dietary:r.dietary||"",comment:r.comment||"",created:Date.parse(r.created_at)||Date.now()});
 async function sbLoadMine(){
   if(!DB.user){DB.events=[];DB.guests=[];DB.rsvps=[];return;}
@@ -803,7 +803,7 @@ async function sbFetchPublic(slug){if(!sb)return null;
 async function sbInsertRsvp(r){if(!sb)return false;
   const row={event_id:r.eventId,guest_name:r.name,
     email:r.email||null,status:r.status,party_size:r.party,adults_count:r.adults,
-    attendee_names:r.names||null,children_count:r.children,
+    attendee_names:null,children_count:r.children,
     meal_preference:r.meal||null,dietary:r.dietary||null,comment:r.comment||null};
   let{error}=await sb.from("rsvps").insert(row);
   if(error&&(error.code==="PGRST204"||/adults_count/.test(error.message||""))){
@@ -1336,11 +1336,10 @@ function renderEvent(){
           </tbody></table></div>`:`<div class="empty">No guests yet. Add them above or import a CSV.</div>`}
       </div>
       <div class="card mt"><h3>Responses (${rsvps.length})</h3>
-        ${rsvps.length?`<div class="tablewrap"><table><thead><tr><th>Guest</th><th>Reply</th><th>Adults</th><th>Kids</th><th>Total</th><th>Attendees</th><th>Notes</th><th>Responded</th></tr></thead>
+        ${rsvps.length?`<div class="tablewrap"><table><thead><tr><th>Guest</th><th>Reply</th><th>Adults</th><th>Kids</th><th>Total</th><th>Notes</th><th>Responded</th></tr></thead>
           <tbody>${rsvps.map(r=>{const c=rsvpCounts(r);return `<tr><td><b>${esc(r.name)}</b><br>${esc(r.email)}</td>
             <td><span class="chip ${r.status==="yes"?"published":r.status==="no"?"cancelled":"maybe"}">${esc(r.status)}</span></td>
             <td>${c.adults}</td><td>${c.kids}</td><td><b>${c.total}</b></td>
-            <td>${esc(r.names)}</td>
             <td>${esc([r.meal,r.dietary,r.comment].filter(Boolean).join(" · "))}</td>
             <td>${r.created?esc(new Date(r.created).toLocaleDateString()):""}</td></tr>`;}).join("")}
           </tbody></table></div>`
@@ -1374,8 +1373,8 @@ function renderEvent(){
     download(ev.slug+"-guests.csv","name,email,phone,group\n"+
       guests.map(g=>[g.name,g.email,g.phone,g.group].map(csvCell).join(",")).join("\n"),"text/csv");});
   $("#exportRsvps").addEventListener("click",()=>{
-    download(ev.slug+"-rsvps.csv","name,email,status,adults,kids,total,attendee_names,meal,dietary,comment,responded_at\n"+
-      rsvps.map(r=>{const c=rsvpCounts(r);return [r.name,r.email,r.status,c.adults,c.kids,c.total,r.names,r.meal,r.dietary,r.comment,
+    download(ev.slug+"-rsvps.csv","name,email,status,adults,kids,total,meal,dietary,comment,responded_at\n"+
+      rsvps.map(r=>{const c=rsvpCounts(r);return [r.name,r.email,r.status,c.adults,c.kids,c.total,r.meal,r.dietary,r.comment,
         r.created?new Date(r.created).toISOString():""].map(csvCell).join(",");}).join("\n"),"text/csv");});
   $$("[data-rmguest]").forEach(b=>b.addEventListener("click",async()=>{
     const g=DB.guests.find(x=>x.id===b.dataset.rmguest);if(!g)return;
@@ -1483,7 +1482,7 @@ async function renderPublic(slug){
     </div></div>
     ${cancelled?"":`<div class="card mt"><h3>RSVP</h3>
     ${deadlinePassed?`<p class="sub">RSVPs are closed for this event — contact your host directly.</p>`:`
-    <form id="rsvpForm">
+    <form id="rsvpForm" novalidate>
       <div class="radio-cards" role="radiogroup" aria-label="Will you attend?">
         <label><input type="radio" name="status" value="yes" checked>Yes, I'll attend</label>
         <label><input type="radio" name="status" value="maybe">Maybe</label>
@@ -1494,20 +1493,19 @@ async function renderPublic(slug){
         <div class="field"><label for="r_email">Email <span class="hint">(optional)</span></label><input id="r_email" type="email" maxlength="254" autocomplete="email"></div></div>
       <div id="r_attending">
       <div class="row2">
-        <div class="field"><label for="r_adults">Adults (including you)</label>
+        <div class="field"><label for="r_adults">Adults (including you) *</label>
           <div class="stepper">
             <button type="button" data-step="r_adults:-1" aria-label="One fewer adult">−</button>
-            <input id="r_adults" type="number" inputmode="numeric" min="1" max="20" step="1" value="1">
+            <input id="r_adults" type="number" inputmode="numeric" min="1" max="20" step="1" value="1" required aria-required="true">
             <button type="button" data-step="r_adults:1" aria-label="One more adult">+</button>
           </div></div>
-        <div class="field"><label for="r_kids">Kids</label>
+        <div class="field"><label for="r_kids">Kids *</label>
           <div class="stepper">
             <button type="button" data-step="r_kids:-1" aria-label="One fewer kid">−</button>
-            <input id="r_kids" type="number" inputmode="numeric" min="0" max="20" step="1" value="0">
+            <input id="r_kids" type="number" inputmode="numeric" min="0" max="20" step="1" value="0" required aria-required="true">
             <button type="button" data-step="r_kids:1" aria-label="One more kid">+</button>
           </div></div></div>
       <p class="count-total" id="r_total" aria-live="polite">Total: 1 adult + 0 kids = 1</p>
-      <div class="field"><label for="r_names">Names of everyone attending <span class="hint">(optional)</span></label><input id="r_names" maxlength="500"></div>
       <div class="row2">
         <div class="field"><label for="r_meal">Meal preference</label>
           <select id="r_meal"><option value="">No preference</option><option>Vegetarian</option>
@@ -1536,11 +1534,14 @@ async function renderPublic(slug){
   const form=$("#rsvpForm");
   if(form){
     const statusOf=()=>form.querySelector('input[name="status"]:checked').value;
-    const counts=()=>({adults:parseInt($("#r_adults").value,10),
-                       kids:parseInt($("#r_kids").value,10)});
+    const strictCount=id=>{const v=$("#"+id).value.trim();
+      return /^\d+$/.test(v)?parseInt(v,10):NaN;};
+    const counts=()=>({adults:strictCount("r_adults"),kids:strictCount("r_kids")});
     const syncForm=()=>{
       const attending=statusOf()!=="no";
       $("#r_attending").hidden=!attending;
+      ["r_adults","r_kids"].forEach(id=>{const el=$("#"+id);
+        el.required=attending;el.setAttribute("aria-required",String(attending));});
       if(attending){const{adults,kids}=counts();
         const a=isNaN(adults)?0:adults,k=isNaN(kids)?0:kids;
         $("#r_total").textContent=
@@ -1562,12 +1563,11 @@ async function renderPublic(slug){
     const fail=msg=>{$("#rsvpMsg").textContent=msg;submitBtn.disabled=false;};
     if(status==="no"){adults=0;kids=0;}
     else{
-      if(isNaN(adults)||adults<1||adults>20){fail("Please enter how many adults are coming (1–20, including you).");$("#r_adults").focus();return;}
-      if(isNaN(kids)||kids<0||kids>20){fail("Please enter how many kids are coming (0–20).");$("#r_kids").focus();return;}
+      if(!Number.isInteger(adults)||adults<1||adults>20){fail("Adults is required — please enter how many adults are coming (1–20, including you).");$("#r_adults").focus();return;}
+      if(!Number.isInteger(kids)||kids<0||kids>20){fail("Kids is required — please enter how many kids are coming (0–20, enter 0 if none).");$("#r_kids").focus();return;}
       if(adults+kids>40){fail("That party is too large to RSVP online — please contact your host.");return;}}
     const r={id:uid(),eventId:ev.id,name:$("#r_name").value.trim(),email:$("#r_email").value.trim(),
       status,adults,children:kids,party:adults+kids,
-      names:status==="no"?"":$("#r_names").value.trim(),
       meal:status==="no"?"":$("#r_meal").value,
       dietary:status==="no"?"":$("#r_dietary").value.trim(),
       comment:$("#r_comment").value.trim(),created:Date.now()};
