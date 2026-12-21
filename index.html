@@ -9,9 +9,13 @@
 <meta property="og:description" content="Celebrate Every Moment. Invite Everyone. Create beautiful invitations, share them anywhere, and collect RSVPs free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://send-invite.github.io/">
+<meta property="og:image" content="https://send-invite.github.io/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="canonical" href="https://send-invite.github.io/">
 <meta name="theme-color" content="#7c3aed">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://send-invite.github.io/og-default.png">
 <meta name="twitter:title" content="Send Invite">
 <meta name="twitter:description" content="Celebrate Every Moment. Invite Everyone. Create beautiful invitations, share them anywhere, and collect RSVPs free.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='5' width='20' height='14' rx='3' fill='%237c3aed'/%3E%3Cpath d='M3 7l9 6 9-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
@@ -31,19 +35,18 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,249,245,.94);ba
 .nav nav button,.nav nav a{background:none;border:0;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
 .nav nav button:hover,.nav nav a:hover{background:#f3e8ff}
 main{max-width:1120px;margin:auto;padding:0 16px 64px}
-.hero{text-align:center;padding:56px 12px 40px;background:radial-gradient(600px 300px at 20% 0,#fce7f3,transparent),radial-gradient(600px 300px at 85% 10%,#ede9fe,transparent);border-radius:0 0 32px 32px}
+.hero{text-align:center;padding:88px 12px 72px}
 .hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:.2em 0}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);max-width:620px;margin:12px auto 24px;font-size:1.1rem}
+.hero p{color:var(--muted);max-width:520px;margin:16px auto 32px;font-size:1.08rem}
 .btn{display:inline-block;border:0;border-radius:999px;padding:12px 24px;font-weight:700;text-decoration:none;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;box-shadow:var(--shadow)}
 .btn.secondary{background:#fff;color:var(--brand);border:2px solid var(--brand);box-shadow:none}
 .btn.small{padding:8px 16px;font-size:.92rem}.btn.ghost{background:#f3e8ff;color:var(--brand);box-shadow:none}
 .btn.danger{background:#fee2e2;color:var(--no);box-shadow:none}.btn:disabled{opacity:.55;cursor:not-allowed}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-section.block{padding:40px 0 8px}h2.sec{font-size:1.7rem;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
+section.block{padding:36px 0 8px}h2.sec{font-size:1.7rem;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 4px 16px rgba(80,40,140,.06)}
-.cat-card{text-align:center;font-weight:700}.cat-card svg{width:40px;height:40px;color:var(--brand)}
 .tpl-card{padding:0;overflow:hidden;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--radius);width:100%}
 .tpl-card:hover{box-shadow:var(--shadow)}.tpl-meta{padding:12px 16px}.tpl-meta b{display:block}.tpl-meta span{color:var(--muted);font-size:.88rem}
 .art{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative;overflow:hidden;color:#fff}
@@ -54,14 +57,17 @@ section.block{padding:40px 0 8px}h2.sec{font-size:1.7rem;margin:0 0 6px}.sub{col
 .art .art-inner{position:relative;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.35);background:rgba(24,12,44,.32);padding:14px 20px;border-radius:16px;max-width:92%}
 .art .deco{position:absolute;border-radius:50%;background:rgba(255,255,255,.28)}
 .font-serif{font-family:Georgia,"Times New Roman",serif}.font-script{font-family:"Segoe Script","Brush Script MT",cursive}.font-modern{font-family:system-ui,sans-serif;letter-spacing:.01em}.font-display{font-family:"Trebuchet MS",system-ui,sans-serif}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.step-num{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600}
+.chips button:hover{border-color:var(--brand);color:var(--brand)}
+.how{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:var(--muted);text-align:center;padding:8px 0 4px}
+.how b{color:var(--ink)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 .toolbar input[type=search],.toolbar select{flex:1;min-width:160px}
 input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid #d8c9ea;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
 label{font-weight:650;display:block;margin:0 0 6px}label .hint{font-weight:400;color:var(--muted);font-size:.85rem}
 .field{margin-bottom:16px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:640px){.row2{grid-template-columns:1fr}.hero{padding-top:36px}}
+@media(max-width:640px){.row2{grid-template-columns:1fr}.hero{padding:52px 8px 44px}}
 .studio{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
 @media(max-width:860px){.studio{grid-template-columns:1fr}}
 .sticky{position:sticky;top:86px}@media(max-width:860px){.sticky{position:static}}
@@ -85,7 +91,7 @@ table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left
 .modal{position:fixed;inset:0;background:rgba(30,18,55,.55);display:none;place-items:center;z-index:80;padding:16px}
 .modal.open{display:grid}.modal-box{background:#fff;border-radius:20px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:28px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;z-index:90;display:none;box-shadow:var(--shadow);max-width:92vw;text-align:center}
-footer.site{border-top:1px solid var(--line);padding:32px 16px;text-align:center;color:var(--muted)}
+footer.site{border-top:1px solid var(--line);padding:28px 16px;text-align:center;color:var(--muted)}footer.site p{margin:4px 0}
 footer.site button{background:none;border:0;color:var(--brand);font-weight:600}
 .view{display:none}.view.active{display:block}
 .center{text-align:center}.mt{margin-top:22px}.qr{display:grid;place-items:center;margin:14px 0}.qr img,.qr canvas{border:8px solid #fff;border-radius:12px;box-shadow:var(--shadow)}
@@ -94,6 +100,27 @@ footer.site button{background:none;border:0;color:var(--brand);font-weight:600}
 .kv{display:grid;grid-template-columns:130px 1fr;gap:8px 14px}.kv dt{font-weight:700;color:var(--muted)}.kv dd{margin:0}
 .kv dd,td,.card p,.art-title,h2.sec,h3{overflow-wrap:anywhere}
 @media(max-width:480px){.radio-cards label{padding:10px 4px;font-size:.9rem}.kv{grid-template-columns:96px 1fr}}
+.stepper{display:flex;align-items:stretch;gap:8px}.stepper input{text-align:center;font-size:1.15rem;font-weight:700}
+.stepper button{flex:0 0 48px;border:1.5px solid #d8c9ea;background:#faf5ff;color:var(--brand);border-radius:12px;font-size:1.35rem;font-weight:800;line-height:1}
+.stepper button:active{background:#f3e8ff}.count-total{font-weight:700;background:#faf5ff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center}
+[hidden]{display:none!important}
+.photo-upload{border:2px dashed #d8c9ea;border-radius:16px;padding:18px;text-align:center;background:#faf5ff;cursor:pointer;display:block}
+.photo-upload:hover{border-color:var(--brand)}
+.photo-upload img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;display:block}
+.photo-upload .ph-cta{font-weight:800;color:var(--brand);font-size:1.05rem}
+.photo-upload .ph-hint{color:var(--muted);font-size:.88rem;margin-top:4px}
+.photo-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.link-preview{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;max-width:420px;text-align:left}
+.link-preview img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.link-preview .lp-body{padding:10px 14px;background:#f0f2f5}
+.link-preview .lp-title{font-weight:700;overflow-wrap:anywhere}
+.link-preview .lp-desc{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.link-preview .lp-host{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.event-thumb{aspect-ratio:1200/630}
+.art svg.motif{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tpl-meta .tap{color:var(--brand);font-weight:700;font-size:.85rem}
+.dash-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.dash-head .account{margin-left:auto;text-align:right;color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body>
@@ -105,11 +132,9 @@ footer.site button{background:none;border:0;color:var(--brand);font-weight:600}
       Send <span>Invite</span>
     </a>
     <nav aria-label="Main">
-      <button type="button" data-nav="home">Home</button>
       <button type="button" data-nav="templates">Designs</button>
+      <button type="button" data-nav="studio">Create Invitation</button>
       <button type="button" data-nav="dashboard">My Events</button>
-      <button type="button" data-nav="studio">Create</button>
-      <button type="button" id="authBtn" data-nav="auth">Sign in</button>
     </nav>
   </div>
 </header>
@@ -121,15 +146,15 @@ footer.site button{background:none;border:0;color:var(--brand);font-weight:600}
   <div class="view" id="view-event"></div>
   <div class="view" id="view-auth"></div>
   <div class="view" id="view-public"></div>
+  <div class="view" id="view-preview"></div>
 </main>
 <footer class="site">
-  <p><strong>Send Invite</strong> — Celebrate Every Moment. Invite Everyone.</p>
+  <p><strong>Send Invite</strong></p>
   <p>
     <button type="button" data-info="about">About</button> ·
     <button type="button" data-info="privacy">Privacy Policy</button> ·
     <button type="button" data-info="terms">Terms</button>
   </p>
-  <p>Free invitations &amp; RSVPs for every celebration.</p>
 </footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
@@ -146,6 +171,10 @@ footer.site button{background:none;border:0;color:var(--brand);font-weight:600}
 const CONFIG = {
   BRAND: "Send Invite",
   TAGLINE: "Celebrate Every Moment. Invite Everyone.",
+  // Shared links go through this preview endpoint so WhatsApp/Facebook/
+  // iMessage show the event photo + title. Set to "" to share the direct
+  // invite link instead (e.g. if the preview function is not deployed).
+  SHARE_PREVIEW_BASE: "https://nlqqukqwdgshzxorsrfh.supabase.co/functions/v1/invite",
   SUPABASE_URL: "https://nlqqukqwdgshzxorsrfh.supabase.co",
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5scXF1a3F3ZGdzaHp4b3JzcmZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NzM4NDcsImV4cCI6MjExMzQ0OTg0N30.0Tiy7_1ipVyZ8_uiSUiKLwLbMjkqy0I0SFNhJDnJAJY" // anon/public key only — NEVER the service_role key
 };
@@ -162,7 +191,37 @@ function fmtDate(d){if(!d)return"";const dt=new Date(d+"T12:00:00");return isNaN
 function fmtTime(t){if(!t)return"";const[h,m]=t.split(":").map(Number);if(isNaN(h))return esc(t);const ap=h>=12?"PM":"AM";return ((h+11)%12+1)+":"+String(m||0).padStart(2,"0")+" "+ap;}
 function safeUrl(u){try{const x=new URL(u);return x.protocol==="https:"?x.href:"";}catch(e){return"";}}
 function mapsLink(ev){return safeUrl(ev.maps)||(ev.address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ev.address):"");}
-function shareUrl(ev){return location.origin+location.pathname+"?e="+encodeURIComponent(ev.slug);}
+function inviteUrl(ev){return location.origin+location.pathname+"?e="+encodeURIComponent(ev.slug);}
+function shareUrl(ev){
+  /* Published/cancelled invites share via the preview endpoint so chat
+     apps show the photo + title; drafts (not public) use the direct link. */
+  if(CONFIG.SHARE_PREVIEW_BASE&&ev.slug&&ev.status&&ev.status!=="draft")
+    return CONFIG.SHARE_PREVIEW_BASE+"?e="+encodeURIComponent(ev.slug);
+  return inviteUrl(ev);}
+function validPhoto(photo){return typeof photo==="string"&&
+  (/^(data:image\/(png|jpeg|gif|webp);)/.test(photo)||safeUrl(photo))?photo:"";}
+function cityOf(address){
+  const parts=String(address||"").split(",").map(x=>x.trim()).filter(Boolean);
+  if(parts.length>=3)return parts[parts.length-2];
+  if(parts.length===2)return parts[1].replace(/\s+[A-Z]{2}(\s+\d{5}(-\d{4})?)?$/,"");
+  return "";}
+function ogDescription(ev){
+  /* Only what the host published: host, date, venue/city. Never guest
+     names, counts, emails, or the full street address. */
+  const parts=[];
+  if(ev.host)parts.push("Hosted by "+ev.host);
+  if(ev.date)parts.push(fmtDate(ev.date).replace(/<[^>]*>/g,""));
+  const where=[ev.venue,cityOf(ev.address)].filter(Boolean).join(", ");
+  if(where)parts.push(where);
+  return parts.join(" · ")||"You're invited — tap to view and RSVP.";}
+function linkPreviewHTML(ev){
+  const photo=validPhoto(ev.photo),t=tplById(ev.templateId);
+  const img=photo?`<img src="${esc(photo)}" alt="">`
+    :`<div style="aspect-ratio:1200/630;background:linear-gradient(135deg,${esc(t.c1)},${esc(t.c2)});display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem;padding:16px;text-align:center">${esc(ev.title||"Your Celebration")}</div>`;
+  return `<div class="link-preview" aria-label="Link preview">${img}
+    <div class="lp-body"><div class="lp-host">send-invite.github.io</div>
+    <div class="lp-title">${esc(ev.title||"Your Celebration")}</div>
+    <div class="lp-desc">${esc(ogDescription(ev))}</div></div></div>`;}
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 const csvCell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
 function parseCSV(text){const rows=[];let row=[],cell="",q=false;for(let i=0;i<text.length;i++){const c=text[i];
@@ -193,19 +252,106 @@ const TEMPLATES=TPL_DEFS.map((t,i)=>({id:"tpl"+(i+1),name:t[0],category:t[1],c1:
   font:["font-serif","font-modern","font-script","font-display"][i%4]}));
 const tplById=id=>TEMPLATES.find(t=>t.id===id)||TEMPLATES[0];
 
+/* Mock details shown only in design previews, so customers can see how a
+   finished invitation looks. Never copied into a customer's own event. */
+const MOCK_DETAILS={
+ "Birthday":[
+  {title:"Maya Turns 30",host:"Priya & Arjun",date:"2027-06-12",start:"18:30",venue:"The Garden Terrace",desc:"Dinner, music, and cake under the lights. Come ready to celebrate!"},
+  {title:"James at 50",host:"The Carter Family",date:"2027-09-18",start:"19:00",venue:"Riverside Hall",desc:"A golden evening with family and friends."},
+  {title:"Sofia's Sweet Sixteen",host:"The Rivera Family",date:"2027-07-24",start:"17:00",venue:"Sunset Pavilion",desc:"Dancing, dinner, and a night to remember."}],
+ "Wedding":[
+  {title:"Emma & Liam",host:"Together with their families",date:"2027-06-14",start:"16:00",venue:"The Rosewood Barn",desc:"Ceremony followed by dinner and dancing under the stars."},
+  {title:"Aisha & Omar",host:"The Khan & Ali Families",date:"2027-10-09",start:"17:30",venue:"The Grand Willow Estate",desc:"Join us for an evening of love, dinner, and celebration."},
+  {title:"Grace & Noah",host:"Together with their families",date:"2027-05-22",start:"15:30",venue:"Lakeside Gardens",desc:"Vows by the water, then a reception on the lawn."}],
+ "Baby Shower":[
+  {title:"A Little One Is on the Way",host:"Hosted by Aunt Sarah",date:"2027-04-17",start:"11:00",venue:"Maple Street Clubhouse",desc:"Brunch, games, and sweet wishes for baby and mama."},
+  {title:"Welcome, Baby Bloom",host:"Hosted by The Patel Family",date:"2027-08-07",start:"12:00",venue:"The Sunroom Café",desc:"Join us to shower the parents-to-be with love."},
+  {title:"Oh Baby! A Shower for Nina",host:"Hosted by Her Sisters",date:"2027-03-20",start:"10:30",venue:"Willow Creek Hall",desc:"Light bites, laughter, and lots of tiny socks."}],
+ "Bridal Shower":[
+  {title:"Tea & Roses for Claire",host:"Hosted by Her Bridesmaids",date:"2027-05-15",start:"13:00",venue:"The Rose Garden Tea Room",desc:"An afternoon tea to celebrate the bride-to-be."},
+  {title:"Lavender Brunch for Zoe",host:"Hosted by Maya & June",date:"2027-06-05",start:"11:30",venue:"Lavender Fields Café",desc:"Brunch, bubbly, and bridal games."}],
+ "Anniversary":[
+  {title:"25 Years of Love",host:"Margaret & Henry",date:"2027-09-11",start:"18:00",venue:"The Silver Oak Ballroom",desc:"Join us to celebrate a quarter century together."},
+  {title:"Ruby Anniversary",host:"The Thompson Family",date:"2027-11-06",start:"17:00",venue:"Heritage Manor",desc:"Forty years, countless memories, one big party."},
+  {title:"Golden 50th Anniversary",host:"Eleanor & George",date:"2027-08-21",start:"16:00",venue:"The Golden Hall",desc:"Dinner and dancing to celebrate fifty golden years."}],
+ "Graduation":[
+  {title:"Alex Graduates!",host:"The Johnson Family",date:"2027-05-29",start:"14:00",venue:"Our Backyard Pavilion",desc:"Help us celebrate Alex's graduation — food, music, and photos."},
+  {title:"Bright Future: Class of 2027",host:"Hosted by The Lee Family",date:"2027-06-05",start:"15:00",venue:"Community Arts Center",desc:"An open-house celebration for our graduate."}],
+ "Housewarming":[
+  {title:"Our New Home",host:"Priya & Daniel",date:"2027-07-10",start:"16:00",venue:"The New Place",desc:"Come see the new home — snacks, drinks, and a tour."},
+  {title:"New Beginnings Party",host:"The Martinez Family",date:"2027-08-14",start:"15:00",venue:"Our New Home",desc:"Help us warm the house with good company."},
+  {title:"Cozy Nest Open House",host:"Hannah & Ben",date:"2027-10-02",start:"14:00",venue:"Our Cozy Nest",desc:"Drop by anytime for coffee, cake, and a look around."}],
+ "Holiday":[
+  {title:"Winter Lights Party",host:"The Andersons",date:"2027-12-18",start:"18:30",venue:"Our Home",desc:"Hot cocoa, twinkling lights, and holiday cheer."},
+  {title:"Festive Gold Gala",host:"Hosted by The Chens",date:"2027-12-11",start:"19:00",venue:"The Crystal Room",desc:"A sparkling evening to toast the season."},
+  {title:"Spring Celebration Brunch",host:"The Garden Club",date:"2027-04-10",start:"10:00",venue:"Botanical Gardens",desc:"Fresh blooms and brunch in the garden."}],
+ "Kids":[
+  {title:"Mia Turns 6",host:"The Garcia Family",date:"2027-06-19",start:"14:00",venue:"Sunshine Park",desc:"Games, cake, and a piñata — bring your party shoes!"},
+  {title:"Leo's Dino Adventure",host:"The Smith Family",date:"2027-07-17",start:"11:00",venue:"Dino Discovery Center",desc:"A roaring good time for our little explorer."},
+  {title:"Ava in Space",host:"The Nguyen Family",date:"2027-09-04",start:"13:00",venue:"Starlight Hall",desc:"Blast off for cake, crafts, and cosmic fun."},
+  {title:"Princess Lily Turns 5",host:"The Royal Family",date:"2027-05-08",start:"12:00",venue:"Enchanted Garden",desc:"A magical afternoon of crowns and cupcakes."},
+  {title:"Super Sam Turns 7",host:"The Parker Family",date:"2027-08-28",start:"15:00",venue:"Hero HQ (Our Backyard)",desc:"Capes encouraged — missions, snacks, and cake."}],
+ "Corporate":[
+  {title:"Annual Innovation Summit",host:"Northwind Labs",date:"2027-10-14",start:"09:00",venue:"Downtown Convention Center",desc:"Keynotes, workshops, and networking with industry leaders."},
+  {title:"Product Launch Evening",host:"Brightpath Team",date:"2027-06-24",start:"18:00",venue:"The Loft on Fifth",desc:"Be first to see what we have been building."},
+  {title:"Annual Company Gala",host:"Meridian Group",date:"2027-12-04",start:"19:00",venue:"The Grand Ballroom",desc:"Dinner, awards, and dancing to close the year."}]
+};
+function mockFor(t){
+  const variants=MOCK_DETAILS[t.category]||MOCK_DETAILS.Birthday;
+  const idx=TEMPLATES.filter(x=>x.category===t.category).indexOf(t);
+  return variants[Math.max(0,idx)%variants.length];}
+
+/* Original SVG motif artwork per category — no external images. */
+function motifSVG(t){
+  const w='rgba(255,255,255,.85)',g='rgba(255,215,130,.95)',soft='rgba(255,255,255,.35)';
+  const confetti=Array.from({length:26},(_,i)=>{
+    const x=(i*67)%400,y=(i*43)%300,r=(i*37)%70-35;
+    return `<rect x="${x}" y="${y}" width="10" height="5" rx="2" fill="${i%3?soft:g}" transform="rotate(${r} ${x} ${y})"/>`;}).join("");
+  const balloons=[[52,86,30],[96,58,22],[348,78,28],[312,48,20]].map(([x,y,r])=>
+    `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.18}" fill="${soft}"/>
+     <path d="M${x} ${y+r*1.18} q6 26 -4 52" stroke="${w}" fill="none" stroke-width="2"/>`).join("");
+  const rings=`<circle cx="176" cy="66" r="34" fill="none" stroke="${g}" stroke-width="7"/>
+    <circle cx="228" cy="66" r="34" fill="none" stroke="${w}" stroke-width="7"/>
+    <path d="M202 14 l14 18 h-28 z" fill="${w}"/>`;
+  const floral=[[44,52],[356,52],[44,252],[356,252]].map(([x,y])=>
+    [0,72,144,216,288].map(a=>`<ellipse cx="${x+16*Math.cos(a*Math.PI/180)}" cy="${y+16*Math.sin(a*Math.PI/180)}" rx="13" ry="8" fill="${soft}" transform="rotate(${a} ${x+16*Math.cos(a*Math.PI/180)} ${y+16*Math.sin(a*Math.PI/180)})"/>`).join("")
+    +`<circle cx="${x}" cy="${y}" r="8" fill="${g}"/>`).join("");
+  const leaves=[[40,60,-30],[360,60,30],[40,244,30],[360,244,-30]].map(([x,y,r])=>
+    `<path d="M0 0 Q26 -34 58 -36 Q52 2 14 16 Q2 10 0 0" fill="${soft}" transform="translate(${x} ${y}) rotate(${r})"/>`).join("");
+  const stars=Array.from({length:22},(_,i)=>{
+    const x=(i*83)%400,y=(i*59)%300;
+    return `<path d="M${x} ${y-9} L${x+3} ${y-3} L${x+9} ${y} L${x+3} ${y+3} L${x} ${y+9} L${x-3} ${y+3} L${x-9} ${y} L${x-3} ${y-3} Z" fill="${i%2?g:soft}"/>`;}).join("");
+  const hearts=[[58,66,1],[342,66,1],[58,240,.8],[342,240,.8]].map(([x,y,sc])=>
+    `<path d="M0 14 C-26 -8 -44 8 -30 28 L0 52 L30 28 C44 8 26 -8 0 14" fill="${soft}" transform="translate(${x} ${y}) scale(${sc})"/>`).join("");
+  const house=`<path d="M148 96 L200 52 L252 96" fill="none" stroke="${w}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M164 88 V132 H236 V88" fill="none" stroke="${soft}" stroke-width="8"/>
+    <rect x="188" y="104" width="24" height="28" rx="4" fill="${g}"/>`;
+  const cap=`<path d="M200 44 L292 82 L200 120 L108 82 Z" fill="${soft}"/>
+    <path d="M152 100 V138 Q200 162 248 138 V100 L200 120 Z" fill="${w}"/>
+    <path d="M292 82 V132" stroke="${g}" stroke-width="6"/><circle cx="292" cy="140" r="8" fill="${g}"/>`;
+  const geo=`<circle cx="352" cy="48" r="66" fill="none" stroke="${soft}" stroke-width="14"/>
+    <circle cx="40" cy="262" r="52" fill="none" stroke="${soft}" stroke-width="12"/>
+    <path d="M0 300 L400 210" stroke="${soft}" stroke-width="3"/>
+    <path d="M0 270 L400 180" stroke="${soft}" stroke-width="2"/>`;
+  const clouds=[[76,62],[324,54],[70,248],[330,244]].map(([x,y])=>
+    `<g fill="${soft}"><ellipse cx="${x}" cy="${y}" rx="42" ry="20"/><ellipse cx="${x-26}" cy="${y+6}" rx="28" ry="15"/><ellipse cx="${x+28}" cy="${y+6}" rx="30" ry="16"/></g>`).join("");
+  const byCat={"Birthday":confetti+balloons,"Wedding":rings+floral,
+    "Baby Shower":clouds+stars,"Bridal Shower":floral+hearts,
+    "Anniversary":rings+hearts,"Graduation":cap+confetti,
+    "Housewarming":house+leaves,"Holiday":stars+leaves,
+    "Kids":balloons+confetti,"Corporate":geo};
+  return `<svg class="motif" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${byCat[t.category]||confetti}</svg>`;}
+
 function artHTML(ev,cls){
   const t=tplById(ev.templateId), accent=/^#[0-9a-fA-F]{6}$/.test(ev.accent||"")?ev.accent:t.c1;
   const font=["font-serif","font-script","font-modern","font-display"].includes(ev.font)?ev.font:t.font;
-  const photo=typeof ev.photo==="string"&&(/^(data:image\/(png|jpeg|gif|webp);)/.test(ev.photo)||safeUrl(ev.photo))?ev.photo:"";
+  const photo=validPhoto(ev.photo);
   return `<div class="art ${cls||""}" style="background:linear-gradient(135deg,${esc(accent)},${esc(t.c2)})" aria-hidden="true">
-    ${photo?`<img class="photo" src="${esc(photo)}" alt=""><div class="photo-shade"></div>`:
-    `<span class="deco" style="width:130px;height:130px;top:-45px;left:-35px"></span>
-     <span class="deco" style="width:90px;height:90px;bottom:-30px;right:-20px"></span>
-     <span class="deco" style="width:34px;height:34px;top:18%;right:14%"></span>`}
+    ${photo?`<img class="photo" src="${esc(photo)}" alt=""><div class="photo-shade"></div>`:motifSVG(t)}
     <div class="art-inner ${font}">
       <div class="kicker">You're Invited</div>
       <div class="art-title">${esc(ev.title||"Your Celebration")}</div>
-      <div class="art-sub">${esc(ev.host?("Hosted by "+ev.host):"")}${ev.date?("<br>"+fmtDate(ev.date)):""}${ev.start?(" · "+fmtTime(ev.start)):""}</div>
+      <div class="art-sub">${esc(ev.host?("Hosted by "+ev.host):"")}${ev.date?("<br>"+fmtDate(ev.date)):""}${ev.start?(" · "+fmtTime(ev.start)):""}${ev.venue?("<br>"+esc(ev.venue)):""}</div>
     </div></div>`;
 }
 
@@ -214,12 +360,27 @@ let DB={user:null,events:[],guests:[],rsvps:[]};
 const evById=id=>DB.events.find(e=>e.id===id);
 const guestsOf=id=>DB.guests.filter(g=>g.eventId===id);
 const rsvpsOf=id=>DB.rsvps.filter(r=>r.eventId===id);
+/* Adult/kid counts for one RSVP. New rows store adults explicitly;
+   older rows only had party_size (total incl. responder) + children_count,
+   so adults fall back to party minus kids (at least the responder). */
+function rsvpCounts(r){
+  if(r.status==="no")return{adults:0,kids:0,total:0};
+  const kids=Math.min(20,Math.max(0,parseInt(r.children,10)||0));
+  let adults=parseInt(r.adults,10);
+  if(isNaN(adults))adults=Math.max((parseInt(r.party,10)||1)-kids,1);
+  adults=Math.min(20,Math.max(1,adults));
+  return{adults,kids,total:adults+kids};}
 function stats(ev){const g=guestsOf(ev.id),r=rsvpsOf(ev.id);
   const yes=r.filter(x=>x.status==="yes"),no=r.filter(x=>x.status==="no"),maybe=r.filter(x=>x.status==="maybe");
   const responded=new Set(r.map(x=>(x.email||"").toLowerCase()).filter(Boolean));
   const pending=g.filter(x=>!(x.email&&responded.has(x.email.toLowerCase()))).length;
+  const sum=(list,k)=>list.reduce((s,x)=>s+rsvpCounts(x)[k],0);
+  const headcount=sum(yes,"total");
   return{invited:g.length,yes:yes.length,no:no.length,maybe:maybe.length,pending,
-    headcount:yes.reduce((s,x)=>s+(+x.party||1),0)};}
+    adults:sum(yes,"adults"),kids:sum(yes,"kids"),headcount,
+    plusOnes:Math.max(0,headcount-yes.length),
+    maybeAdults:sum(maybe,"adults"),maybeKids:sum(maybe,"kids"),
+    maybeHeadcount:sum(maybe,"total")};}
 function statsHTML(ev){const s=stats(ev),tot=Math.max(1,s.yes+s.no+s.maybe);
   return `<div class="stats">
     <div class="stat"><b>${s.invited}</b><span>Invited</span></div>
@@ -227,9 +388,13 @@ function statsHTML(ev){const s=stats(ev),tot=Math.max(1,s.yes+s.no+s.maybe);
     <div class="stat"><b>${s.no}</b><span>No</span></div>
     <div class="stat"><b>${s.maybe}</b><span>Maybe</span></div>
     <div class="stat"><b>${s.pending}</b><span>Pending</span></div>
-    <div class="stat"><b>${s.headcount}</b><span>Headcount</span></div></div>
+    <div class="stat"><b>${s.adults}</b><span>Adults coming</span></div>
+    <div class="stat"><b>${s.kids}</b><span>Kids coming</span></div>
+    <div class="stat"><b>${s.headcount}</b><span>Total headcount</span></div>
+    <div class="stat"><b>${s.plusOnes}</b><span>+1s</span></div></div>
   <div class="bar" role="img" aria-label="RSVP breakdown: ${s.yes} yes, ${s.no} no, ${s.maybe} maybe">
-    <i class="y" style="width:${s.yes/tot*100}%"></i><i class="m" style="width:${s.maybe/tot*100}%"></i><i class="n" style="width:${s.no/tot*100}%"></i></div>`;}
+    <i class="y" style="width:${s.yes/tot*100}%"></i><i class="m" style="width:${s.maybe/tot*100}%"></i><i class="n" style="width:${s.no/tot*100}%"></i></div>
+  ${s.maybe?`<p class="sub" style="margin:4px 0 0">Maybe: ${s.maybeAdults} adult${s.maybeAdults===1?"":"s"} + ${s.maybeKids} kid${s.maybeKids===1?"":"s"} (${s.maybeHeadcount} total) — not included in the confirmed totals above.</p>`:""}`;}
 
 /* ================= Backend ================= */
 let sb=null, recoveryMode=false;
@@ -241,12 +406,14 @@ async function initSupabase(){
     sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
     const{data}=await sb.auth.getSession();
     setSbUser(data.session&&data.session.user);
-    sb.auth.onAuthStateChange((event,session)=>{setSbUser(session&&session.user);refreshAuthBtn();
+    sb.auth.onAuthStateChange((event,session)=>{setSbUser(session&&session.user);
       if(!DB.user){DB.events=[];DB.guests=[];DB.rsvps=[];currentEventId=null;editingId=null;
         ["dashboard","event","studio"].forEach(v=>{const el=$("#view-"+v);if(el)el.innerHTML="";});
         if(["dashboard","event","studio"].includes(currentView))showView("home");}
       if(event==="PASSWORD_RECOVERY"){recoveryMode=true;showView("auth");}});
-    if(DB.user)await sbLoadMine();
+    /* On a public invite link, load only that one event (in renderPublic)
+       — never the signed-in user's guest lists or RSVPs. */
+    if(DB.user&&!new URLSearchParams(location.search).get("e"))await sbLoadMine();
     return true;
   }catch(e){console.error(e);toast("We couldn't connect — please check your connection and try again.");return false;}
 }
@@ -266,7 +433,7 @@ const eventRow=(ev,owner)=>({owner_id:owner,slug:ev.slug,title:ev.title,host_nam
   font_choice:ev.font||null,photo_url:ev.photo||null,status:ev.status});
 const mapGuest=r=>({id:r.id,eventId:r.event_id,name:r.name,email:r.email||"",phone:r.phone||"",group:r.group_name||""});
 const mapRsvp=r=>({id:r.id,eventId:r.event_id,name:r.guest_name,email:r.email||"",status:r.status,
-  party:r.party_size,names:r.attendee_names||"",children:r.children_count,meal:r.meal_preference||"",
+  party:r.party_size,adults:r.adults_count,names:r.attendee_names||"",children:r.children_count,meal:r.meal_preference||"",
   dietary:r.dietary||"",comment:r.comment||"",created:Date.parse(r.created_at)||Date.now()});
 async function sbLoadMine(){
   if(!DB.user){DB.events=[];DB.guests=[];DB.rsvps=[];return;}
@@ -281,6 +448,31 @@ async function sbLoadMine(){
     sb.from("rsvps").select("*").in("event_id",ids).order("created_at",{ascending:false})]);
   DB.guests=(gu.data||[]).map(mapGuest);
   DB.rsvps=(rs.data||[]).map(mapRsvp);
+}
+const PHOTO_BUCKET="invite-photos";
+function dataUrlToBlob(dataUrl){
+  const parts=String(dataUrl||"").split(";base64,");if(parts.length<2)return null;
+  const bin=atob(parts[1]),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:parts[0].replace("data:","")||"image/jpeg"});}
+function storagePathOf(url){
+  const marker="/storage/v1/object/public/"+PHOTO_BUCKET+"/";
+  const i=String(url||"").indexOf(marker);
+  return i<0?"":decodeURIComponent(String(url).slice(i+marker.length).split("?")[0]);}
+async function uploadEventPhoto(ev,blob){
+  /* Returns the public URL, or "" on failure (caller keeps the data URL
+     fallback so the invite itself still works). */
+  if(!sb||!DB.user||!blob)return "";
+  const path=DB.user.id+"/"+ev.slug+".jpg";
+  const{error}=await sb.storage.from(PHOTO_BUCKET)
+    .upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
+  if(error){console.error(error);return "";}
+  const{data}=sb.storage.from(PHOTO_BUCKET).getPublicUrl(path);
+  return data&&data.publicUrl?data.publicUrl:"";}
+async function deleteEventPhoto(url){
+  const path=storagePathOf(url);
+  if(!sb||!path)return;
+  try{await sb.storage.from(PHOTO_BUCKET).remove([path]);}catch(e){/* best effort */}
 }
 async function sbSaveEvent(ev){
   if(!sb){toast("We couldn’t connect — please check your connection and try again.");return false;}
@@ -311,18 +503,29 @@ async function sbFetchPublic(slug){if(!sb)return null;
     .in("status",["published","cancelled"]).maybeSingle();
   return error||!data?null:mapEvent(data);}
 async function sbInsertRsvp(r){if(!sb)return false;
-  const{error}=await sb.from("rsvps").insert({event_id:r.eventId,guest_name:r.name,
-    email:r.email||null,status:r.status,party_size:r.party,attendee_names:r.names||null,
-    children_count:r.children,meal_preference:r.meal||null,dietary:r.dietary||null,comment:r.comment||null});
+  const row={event_id:r.eventId,guest_name:r.name,
+    email:r.email||null,status:r.status,party_size:r.party,adults_count:r.adults,
+    attendee_names:r.names||null,children_count:r.children,
+    meal_preference:r.meal||null,dietary:r.dietary||null,comment:r.comment||null};
+  let{error}=await sb.from("rsvps").insert(row);
+  if(error&&(error.code==="PGRST204"||/adults_count/.test(error.message||""))){
+    /* Database not migrated yet — retry without the new column so the
+       guest's RSVP still goes through (party_size keeps the total). */
+    delete row.adults_count;
+    ({error}=await sb.from("rsvps").insert(row));}
   if(error){toast("We couldn’t send your RSVP — please try again.");return false;}return true;}
 
 /* ================= Navigation ================= */
-let currentEventId=null, editingId=null, draftPhoto="";
+let currentEventId=null, editingId=null, draftPhoto="", draftPhotoBlob=null, draftPhotoRemoved=false;
 let currentView="home";
+/* Where to go after sign-in when a private page was requested logged out. */
+let pendingAfterAuth=null, pendingStudioEv=null;
 const PRIVATE_VIEWS=["dashboard","event","studio"];
 function showView(name){
   if(PRIVATE_VIEWS.includes(name)&&!DB.user){
-    toast("Sign in to see your events.");name="auth";}
+    pendingAfterAuth=name==="studio"?"studio":"dashboard";
+    toast(name==="studio"?"Sign in to create your invitation.":"Sign in to see your events.");
+    name="auth";}
   currentView=name;
   $$(".view").forEach(v=>v.classList.remove("active"));
   const el=$("#view-"+name);if(el)el.classList.add("active");
@@ -332,10 +535,15 @@ function showView(name){
   if(name==="dashboard")renderDashboard();
   if(name==="auth")renderAuth();
 }
-function refreshAuthBtn(){$("#authBtn").textContent=DB.user?("Hi, "+String(DB.user.name||"").split(" ")[0]):"Sign in";}
+/* No sign-in button in the nav: My Events / Create Invitation route to
+   sign-in when logged out; sign-out lives on the dashboard. */
+function afterAuth(){
+  const dest=pendingAfterAuth;pendingAfterAuth=null;
+  if(dest==="studio"){const ev=pendingStudioEv;pendingStudioEv=null;openStudio(ev);return;}
+  showView("dashboard");}
 const INFO={
  about:`<p>${esc(CONFIG.BRAND)} helps you celebrate with the people you love. Pick a design, add your event details, share one link anywhere — WhatsApp, text, or email — and watch RSVPs come in. Guests never need an account.</p><p>Core invitations and RSVPs are free. Send Invite is made for birthdays, weddings, baby showers, housewarmings, holidays, and every gathering worth sharing.</p>`,
- privacy:`<p><strong>What we collect.</strong> When you create an account, we store your name and email. When you create an event, we store the details you add, your guest list, and the RSVPs your guests send.</p><p><strong>Who can see it.</strong> Your guest list and RSVP details are visible only to you, the host. A published invitation page shows only the event details you chose to publish — never your guest list. Draft invitations are not visible to anyone else. Anyone who has your invite link can view the published page, so only include details you are happy to share with everyone who receives the link.</p><p><strong>Your choices.</strong> You can edit or delete your events, guests, and RSVPs at any time from your dashboard. Deleting an event deletes its guest list and RSVPs. To delete your account and all of your data, contact us through the site and we will remove it.</p><p>We do not sell your personal information, and we do not send invitation or reminder emails on your behalf — you share your invite link yourself, however you like.</p>`,
+ privacy:`<p><strong>What we collect.</strong> When you create an account, we store your name and email. When you create an event, we store the details you add, your guest list, and the RSVPs your guests send.</p><p><strong>Who can see it.</strong> Your guest list and RSVP details are visible only to you, the host. A published invitation page shows only the event details you chose to publish — never your guest list, who else is invited, other guests' RSVPs, or attendance counts. Guests see only the invitation and their own RSVP form. Draft invitations are not visible to anyone else. Anyone who has your invite link can view the published page, so only include details you are happy to share with everyone who receives the link. If you add an event photo, it is used as the preview image when your link is shared, so it can be seen by anyone who receives the link.</p><p><strong>Your choices.</strong> You can edit or delete your events, guests, and RSVPs at any time from your dashboard. Deleting an event deletes its guest list and RSVPs. To delete your account and all of your data, contact us through the site and we will remove it.</p><p>We do not sell your personal information, and we do not send invitation or reminder emails on your behalf — you share your invite link yourself, however you like.</p>`,
  terms:`<p>By using ${esc(CONFIG.BRAND)}, you agree to use it for lawful events and invitations. You are responsible for the content you publish and for having permission to contact the guests you invite.</p><p>Core invitations and RSVPs are provided free of charge. The service is provided "as is" — we work to keep it available and reliable, but we cannot guarantee uninterrupted service, so keep your own copy of anything critical (for example, export your guest list before a big event).</p><p>We may remove content or accounts that misuse the service, including spam, harassment, or unlawful activity. Questions about these terms? Contact us through the site.</p>`};
 let modalReturnFocus=null;
 function openInfo(k){modalReturnFocus=document.activeElement;
@@ -345,48 +553,74 @@ function closeModal(){$("#modal").classList.remove("open");
   if(modalReturnFocus&&modalReturnFocus.focus)modalReturnFocus.focus();}
 
 /* ================= Landing ================= */
-const catIcon=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`;
 function renderHome(){
   const featured=TEMPLATES.filter((_,i)=>[0,5,9,19,25,30].includes(i));
   $("#view-home").innerHTML=`
   <div class="hero">
     <h1>Celebrate Every Moment.<br><em>Invite Everyone.</em></h1>
-    <p>Beautiful invitations, one shareable link, and RSVPs that manage themselves — free for birthdays, weddings, housewarmings, and everything worth gathering for.</p>
+    <p>Beautiful invitations and effortless RSVPs — free, and guests need no account.</p>
     <div class="cta-row">
       <button class="btn" type="button" data-nav="studio">Create Invitation</button>
       <button class="btn secondary" type="button" data-nav="templates">Browse Designs</button>
     </div>
   </div>
-  <section class="block"><h2 class="sec">Popular categories</h2><p class="sub">Start from the occasion — designs for every celebration.</p>
-    <div class="grid">${CATEGORIES.map(c=>`<button class="card cat-card" type="button" data-cat="${esc(c)}">${catIcon(c)}<div>${esc(c)}</div></button>`).join("")}</div></section>
-  <section class="block"><h2 class="sec">Featured designs</h2><p class="sub">${TEMPLATES.length} original templates, all free, all customizable.</p>
-    <div class="grid">${featured.map(t=>tplCard(t)).join("")}</div></section>
-  <section class="block"><h2 class="sec">How it works</h2><p class="sub">From idea to RSVPs in minutes.</p>
-    <div class="steps">
-      <div class="card"><div class="step-num">1</div><h3>Pick a design</h3><p>Choose from ${TEMPLATES.length}+ templates and make it yours with colors, fonts, and a photo.</p></div>
-      <div class="card"><div class="step-num">2</div><h3>Add the details</h3><p>Date, venue, map link, dress code — guests get everything in one beautiful page.</p></div>
-      <div class="card"><div class="step-num">3</div><h3>Share anywhere</h3><p>Send the link on WhatsApp or email, or print the QR code. No app needed for guests.</p></div>
-      <div class="card"><div class="step-num">4</div><h3>Track RSVPs</h3><p>Yes, no, maybe, party size, meal choices — live totals and CSV export for planning.</p></div>
-    </div></section>
-  <section class="block"><h2 class="sec">Why hosts love it</h2><p class="sub">Everything you need for a great gathering.</p>
-    <div class="grid">
-      ${[["Free to use","Creating, sharing, and collecting RSVPs are free — no subscription."],
-         ["Guests need no account","One tap from WhatsApp to RSVP — name, party size, done."],
-         ["Private by design","Guest lists and RSVP details are visible only to the host."],
-         ["Calendar-ready","Add to Google Calendar or download an .ics file in one tap."],
-         ["Guest management","CSV import/export, groups, dedupe, and pending tracking."],
-         ["Mobile-first","Designed for the phone your guests actually open links on."]]
-        .map(f=>`<div class="card"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("")}
-    </div></section>
-  <section class="block center"><h2 class="sec">Ready to celebrate?</h2>
-    <p class="sub">Your first invitation takes about two minutes.</p>
-    <button class="btn" type="button" data-nav="studio">Create Invitation — Free</button></section>`;
+  <section class="block" aria-label="Categories">
+    <div class="chips">${CATEGORIES.map(c=>`<button type="button" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  </section>
+  <section class="block"><h2 class="sec center">Featured designs</h2>
+    <p class="sub center">${TEMPLATES.length} free designs for every celebration.</p>
+    <div class="grid">${featured.map(t=>tplCard(t)).join("")}</div>
+    <p class="center mt"><button class="btn secondary" type="button" data-nav="templates">Browse all designs</button></p>
+  </section>
+  <section class="block" aria-label="How it works">
+    <div class="how">
+      <span><b>1.</b> Pick a design</span><span aria-hidden="true">→</span>
+      <span><b>2.</b> Share one link</span><span aria-hidden="true">→</span>
+      <span><b>3.</b> Track RSVPs — adults, kids &amp; +1s</span>
+    </div>
+  </section>`;
 }
 function tplCard(t){
-  const preview={title:t.category==="Wedding"?"Emma & Liam":t.category==="Kids"?"Mia Turns 6":"You're Invited",
-    host:"",date:"",start:"",templateId:t.id,accent:"",font:t.font,photo:""};
-  return `<button class="tpl-card" type="button" data-tpl="${esc(t.id)}" aria-label="Use ${esc(t.name)} template">
-    ${artHTML(preview)}<span class="tpl-meta"><b>${esc(t.name)}</b><span>${esc(t.category)}</span></span></button>`;
+  const mock=mockFor(t);
+  const preview={...mock,templateId:t.id,accent:"",font:t.font,photo:""};
+  return `<button class="tpl-card" type="button" data-tpl="${esc(t.id)}"
+      aria-label="Preview ${esc(t.name)} design — ${esc(mock.title)}">
+    ${artHTML(preview)}<span class="tpl-meta"><b>${esc(t.name)}</b>
+    <span>${esc(t.category)} · ${esc(mock.title)}</span><br>
+    <span class="tap">Tap to preview</span></span></button>`;
+}
+let previewReturn="templates";
+function openTemplatePreview(id){
+  const t=tplById(id),mock=mockFor(t);
+  if(currentView!=="preview")previewReturn=currentView;
+  const ev={...mock,templateId:t.id,accent:"",font:t.font,photo:""};
+  $("#view-preview").innerHTML=`
+  <section class="block" style="max-width:760px;margin:auto">
+    <p><button class="btn small ghost" type="button" id="previewBack">← Back to designs</button></p>
+    <p class="center"><span class="chip">Preview</span></p>
+    <h2 class="sec center" tabindex="-1" id="previewTitle">${esc(t.name)}</h2>
+    <p class="sub center">${esc(t.category)} design — shown with example details. Yours will have your own.</p>
+    ${artHTML(ev,"portrait")}
+    <h3 class="center mt" style="font-size:1.6rem">${esc(mock.title)}</h3>
+    <p class="sub center">Hosted by ${esc(mock.host)}</p>
+    <div class="card"><dl class="kv">
+      <dt>When</dt><dd>${fmtDate(mock.date)} · ${fmtTime(mock.start)}</dd>
+      <dt>Where</dt><dd>${esc(mock.venue)}</dd>
+    </dl>
+    <p>${esc(mock.desc)}</p>
+    <div class="share-row">
+      <button class="btn small secondary" type="button" disabled aria-disabled="true">RSVP (preview)</button>
+    </div></div>
+    <div class="cta-row mt">
+      <button class="btn" type="button" data-use-tpl="${esc(t.id)}">Use this design</button>
+      <button class="btn secondary" type="button" id="previewBack2">Back to designs</button>
+    </div>
+  </section>`;
+  showView("preview");
+  const back=()=>showView(previewReturn==="home"?"home":"templates");
+  $("#previewBack").addEventListener("click",back);
+  $("#previewBack2").addEventListener("click",back);
+  $("#previewTitle").focus({preventScroll:true});
 }
 let tplFilter={q:"",cat:"All"};
 function renderTemplates(){
@@ -415,8 +649,10 @@ function blankEvent(tplId){return{id:uid(),slug:"",title:"",host:DB.user?DB.user
   contact:DB.user?DB.user.email:"",templateId:tplId||"tpl1",accent:"",font:"",photo:"",
   status:"draft",created:Date.now()};}
 function openStudio(ev){
-  if(!DB.user){toast("Sign in to create your invitation.");showView("auth");return;}
-  editingId=ev&&ev.id;const e=ev||blankEvent();draftPhoto=e.photo||"";
+  if(!DB.user){pendingAfterAuth="studio";pendingStudioEv=ev||null;
+    toast("Sign in to create your invitation.");showView("auth");return;}
+  editingId=ev&&ev.id;const e=ev||blankEvent();
+  draftPhoto=e.photo||"";draftPhotoBlob=null;draftPhotoRemoved=false;
   const f=(id,label,val,type,extra)=>`<div class="field"><label for="f_${id}">${label}</label>
     <input id="f_${id}" type="${type||"text"}" value="${esc(val||"")}" ${extra||""}></div>`;
   $("#view-studio").innerHTML=`
@@ -449,8 +685,10 @@ function openStudio(ev){
       <div class="row2">
         <div class="field"><label for="f_accent">Accent color</label>
           <input id="f_accent" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(e.accent||"")?esc(e.accent):esc(tplById(e.templateId).c1)}"></div>
-        <div class="field"><label for="f_photo">Photo <span class="hint">(optional, auto-compressed)</span></label>
-          <input id="f_photo" type="file" accept="image/*"></div></div>
+        <div class="field"><label for="f_photo">Event photo <span class="hint">(optional)</span></label>
+          <label class="photo-upload" for="f_photo" id="photoBox"></label>
+          <input id="f_photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+          <div class="photo-actions" id="photoActions"></div></div></div>
       <div class="cta-row" style="justify-content:flex-start">
         <button class="btn secondary" type="submit" data-save="draft">Save draft</button>
         <button class="btn" type="submit" data-save="published">Publish &amp; get link</button>
@@ -458,7 +696,9 @@ function openStudio(ev){
       <p class="sub mt" id="studioErr" role="alert"></p>
     </div>
     <div class="sticky"><h3>Live preview</h3><div id="preview"></div>
-      <p class="sub mt">This is the artwork guests see at the top of your invite page.</p></div>
+      <p class="sub mt">This is the artwork guests see at the top of your invite page.</p>
+      <h3>Link preview</h3><div id="linkPreview"></div>
+      <p class="sub mt">How your shared link looks on WhatsApp and other chat apps. Your photo becomes the preview image.</p></div>
   </div></form></section>`;
   const read=()=>({id:e.id,slug:e.slug,title:$("#f_title").value.trim(),host:$("#f_host").value.trim(),
     category:$("#f_category").value,date:$("#f_date").value,start:$("#f_start").value,end:$("#f_end").value,
@@ -470,20 +710,48 @@ function openStudio(ev){
   let accentDirty=Boolean(e.accent);
   $("#f_accent").addEventListener("input",()=>accentDirty=true);
   $("#f_template").addEventListener("change",()=>{if(!accentDirty)$("#f_accent").value=tplById($("#f_template").value).c1;});
-  const preview=()=>{const d=read();if(!accentDirty)d.accent="";$("#preview").innerHTML=artHTML(d,"portrait");};
-  $("#studioForm").addEventListener("input",preview);preview();
+  const renderPhotoBox=()=>{
+    const box=$("#photoBox"),acts=$("#photoActions"),photo=validPhoto(draftPhoto);
+    box.innerHTML=photo
+      ?`<img src="${esc(photo)}" alt="Event photo preview"><div class="ph-hint">Tap to replace photo</div>`
+      :`<div class="ph-cta">+ Add a photo</div>
+        <div class="ph-hint">It becomes your invite thumbnail and shared-link preview.<br>Landscape photos work best for link previews.</div>`;
+    acts.innerHTML=photo
+      ?`<button class="btn small ghost" type="button" id="photoReplace">Replace photo</button>
+        <button class="btn small danger" type="button" id="photoRemove">Remove photo</button>`:"";
+    const rm=$("#photoRemove");
+    if(rm)rm.addEventListener("click",()=>{draftPhoto="";draftPhotoBlob=null;
+      draftPhotoRemoved=true;$("#f_photo").value="";renderPhotoBox();preview();});
+    const rp=$("#photoReplace");
+    if(rp)rp.addEventListener("click",()=>$("#f_photo").click());};
+  const preview=()=>{const d=read();if(!accentDirty)d.accent="";
+    $("#preview").innerHTML=artHTML(d,"portrait");
+    $("#linkPreview").innerHTML=linkPreviewHTML(d);};
+  $("#studioForm").addEventListener("input",preview);preview();renderPhotoBox();
   $("#f_photo").addEventListener("change",ev2=>{
     const file=ev2.target.files[0];if(!file)return;
-    if(!file.type.startsWith("image/")){toast("Please choose an image file.");return;}
-    if(file.size>15*1024*1024){toast("That photo is over 15 MB — please choose a smaller one.");return;}
+    if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)){
+      toast("Please choose a JPG, PNG, WebP, or GIF photo.");ev2.target.value="";return;}
+    if(file.size>15*1024*1024){
+      toast("That photo is over 15 MB — please choose a smaller one.");ev2.target.value="";return;}
     const img=new Image(),url=URL.createObjectURL(file);
-    img.onload=()=>{const max=900,sc=Math.min(1,max/Math.max(img.width,img.height));
-      const c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;
-      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-      draftPhoto=c.toDataURL("image/jpeg",0.78);URL.revokeObjectURL(url);
-      if(draftPhoto.length>700000)toast("That photo is quite large — a smaller image will save more reliably.");
-      preview();};
-    img.onerror=()=>{URL.revokeObjectURL(url);toast("Could not read that image.");};
+    img.onload=()=>{
+      /* Center-crop to the 1200x630 link-preview shape, never upscale. */
+      const targetRatio=1200/630;let sw=img.width,sh=img.height,sx=0,sy=0;
+      if(img.width/img.height>targetRatio){sw=Math.round(img.height*targetRatio);sx=Math.round((img.width-sw)/2);}
+      else{sh=Math.round(img.width/targetRatio);sy=Math.round((img.height-sh)/2);}
+      const scale=Math.min(1,1200/sw);
+      const c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(sw*scale));c.height=Math.max(1,Math.round(sh*scale));
+      c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      draftPhoto=c.toDataURL("image/jpeg",0.82);
+      draftPhotoRemoved=false;
+      c.toBlob(b=>{draftPhotoBlob=b;},"image/jpeg",0.82);
+      renderPhotoBox();preview();
+      toast("Photo added — it will be your link preview image.");};
+    img.onerror=()=>{URL.revokeObjectURL(url);
+      toast("We couldn't read that photo — please try another one.");};
     img.src=url;});
   let saveAs="draft";
   $$("#studioForm [data-save]").forEach(b=>b.addEventListener("click",()=>saveAs=b.dataset.save));
@@ -497,10 +765,23 @@ function openStudio(ev){
     if(data.virtual&&!safeUrl(data.virtual)){err.textContent="Virtual link must be a valid https:// URL.";return;}
     err.textContent="";data.status=saveAs;
     if(!data.slug)data.slug=slugify(data.title)+"-"+slugSuffix();
+    const previousPhoto=e.photo||"";
+    const submitBtns=$$("#studioForm [data-save]");
+    submitBtns.forEach(b=>b.disabled=true);
+    try{
+      const blob=draftPhotoBlob||
+        (draftPhoto&&draftPhoto.startsWith("data:")?dataUrlToBlob(draftPhoto):null);
+      if(blob&&draftPhoto){
+        const publicUrl=await uploadEventPhoto(data,blob);
+        if(publicUrl){data.photo=publicUrl;draftPhoto=publicUrl;draftPhotoBlob=null;}
+        else toast("Your photo couldn't be uploaded for link previews — the invite will still work, but shared links may not show the photo.");
+      }
+    }finally{submitBtns.forEach(b=>b.disabled=false);}
     const existing=evById(data.id);
     if(existing)Object.assign(existing,data);else DB.events.unshift(data);
     const saved=evById(data.id);
     if(!(await sbSaveEvent(saved))){return;}
+    if(draftPhotoRemoved&&previousPhoto)await deleteEventPhoto(previousPhoto);
     editingId=saved.id;
     toast(saveAs==="published"?"Published! Your invite link is ready.":"Draft saved.");
     openEvent(saved.id);showView("event");
@@ -513,12 +794,15 @@ function renderDashboard(){
   if(!DB.user){$("#view-dashboard").innerHTML="";showView("auth");return;}
   const list=DB.events;
   $("#view-dashboard").innerHTML=`
-  <section class="block"><h2 class="sec">My Events</h2>
-  <p class="sub">Your invitations, guests, and RSVPs — all in one place.</p>
+  <section class="block"><div class="dash-head"><div>
+  <h2 class="sec">My Events</h2>
+  <p class="sub">Your invitations, guests, and RSVPs — all in one place.</p></div>
+  <div class="account"><div>${esc(DB.user.name||"")}</div><div>${esc(DB.user.email||"")}</div>
+    <button class="btn small ghost" type="button" id="signOutBtn">Sign out</button></div></div>
   <p><button class="btn" type="button" data-nav="studio">+ Create Invitation</button></p>
   ${list.length?`<div class="grid">${list.map(ev=>`
     <article class="card" style="padding:0;overflow:hidden">
-      ${artHTML(ev)}
+      ${artHTML(ev,"event-thumb")}
       <div style="padding:16px">
         <span class="chip ${esc(ev.status)}">${esc(ev.status)}</span>
         <h3 style="margin:8px 0 2px">${esc(ev.title)}</h3>
@@ -534,7 +818,14 @@ function renderDashboard(){
   :`<div class="empty"><h3>No events yet</h3><p>Create your first invitation — it takes about two minutes.</p>
      <button class="btn" type="button" data-nav="studio">Create your first invitation</button></div>`}
   </section>`;
+  $("#signOutBtn").addEventListener("click",signOut);
 }
+async function signOut(){
+  if(sb)await sb.auth.signOut();
+  DB.user=null;DB.events=[];DB.guests=[];DB.rsvps=[];
+  currentEventId=null;editingId=null;pendingAfterAuth=null;pendingStudioEv=null;
+  ["dashboard","event","studio"].forEach(v=>{const el=$("#view-"+v);if(el)el.innerHTML="";});
+  showView("home");toast("Signed out.");}
 async function duplicateEvent(id){const ev=evById(id);if(!ev)return;
   const copy=JSON.parse(JSON.stringify(ev));copy.id=uid();copy._sb=false;
   copy.title=ev.title+" (copy)";copy.status="draft";
@@ -560,7 +851,7 @@ function renderEvent(){
   <section class="block">
     <p><button class="btn small ghost" type="button" data-nav="dashboard">← My Events</button></p>
     <div class="detail-grid"><div>
-      ${artHTML(ev)}
+      ${artHTML(ev,"event-thumb")}
       <h2 class="sec mt">${esc(ev.title)}</h2>
       <span class="chip ${esc(ev.status)}">${esc(ev.status)}</span>
       <dl class="kv mt">
@@ -580,6 +871,8 @@ function renderEvent(){
         <div class="field"><label for="shareLink">Invite link</label>
           <input id="shareLink" readonly value="${esc(link)}"></div>
         <div class="share-row" style="justify-content:flex-start">${shareButtons(ev)}</div>
+        <h4>Link preview</h4>${linkPreviewHTML(ev)}
+        <p class="sub mt">How your link looks when shared on WhatsApp and other chat apps.</p>
         <div class="qr" id="qrBox" aria-label="QR code for invite link"></div>
       </div>
     </div><div>
@@ -607,11 +900,13 @@ function renderEvent(){
           </tbody></table></div>`:`<div class="empty">No guests yet. Add them above or import a CSV.</div>`}
       </div>
       <div class="card mt"><h3>Responses (${rsvps.length})</h3>
-        ${rsvps.length?`<div class="tablewrap"><table><thead><tr><th>Guest</th><th>Reply</th><th>Party</th><th>Notes</th></tr></thead>
-          <tbody>${rsvps.map(r=>`<tr><td><b>${esc(r.name)}</b><br>${esc(r.email)}</td>
+        ${rsvps.length?`<div class="tablewrap"><table><thead><tr><th>Guest</th><th>Reply</th><th>Adults</th><th>Kids</th><th>Total</th><th>Attendees</th><th>Notes</th><th>Responded</th></tr></thead>
+          <tbody>${rsvps.map(r=>{const c=rsvpCounts(r);return `<tr><td><b>${esc(r.name)}</b><br>${esc(r.email)}</td>
             <td><span class="chip ${r.status==="yes"?"published":r.status==="no"?"cancelled":"maybe"}">${esc(r.status)}</span></td>
-            <td>${esc(r.party)}${+r.children?` (+${esc(r.children)} kids)`:""}<br>${esc(r.names)}</td>
-            <td>${esc([r.meal,r.dietary,r.comment].filter(Boolean).join(" · "))}</td></tr>`).join("")}
+            <td>${c.adults}</td><td>${c.kids}</td><td><b>${c.total}</b></td>
+            <td>${esc(r.names)}</td>
+            <td>${esc([r.meal,r.dietary,r.comment].filter(Boolean).join(" · "))}</td>
+            <td>${r.created?esc(new Date(r.created).toLocaleDateString()):""}</td></tr>`;}).join("")}
           </tbody></table></div>`
         :`<div class="empty">No RSVPs yet. Share the invite link to get responses.</div>`}
       </div>
@@ -640,8 +935,9 @@ function renderEvent(){
     download(ev.slug+"-guests.csv","name,email,phone,group\n"+
       guests.map(g=>[g.name,g.email,g.phone,g.group].map(csvCell).join(",")).join("\n"),"text/csv");});
   $("#exportRsvps").addEventListener("click",()=>{
-    download(ev.slug+"-rsvps.csv","name,email,status,party_size,attendee_names,children,meal,dietary,comment\n"+
-      rsvps.map(r=>[r.name,r.email,r.status,r.party,r.names,r.children,r.meal,r.dietary,r.comment].map(csvCell).join(",")).join("\n"),"text/csv");});
+    download(ev.slug+"-rsvps.csv","name,email,status,adults,kids,total,attendee_names,meal,dietary,comment,responded_at\n"+
+      rsvps.map(r=>{const c=rsvpCounts(r);return [r.name,r.email,r.status,c.adults,c.kids,c.total,r.names,r.meal,r.dietary,r.comment,
+        r.created?new Date(r.created).toISOString():""].map(csvCell).join(",");}).join("\n"),"text/csv");});
   $$("[data-rmguest]").forEach(b=>b.addEventListener("click",async()=>{
     const g=DB.guests.find(x=>x.id===b.dataset.rmguest);if(!g)return;
     if(!(await sbDeleteGuest(g)))return;
@@ -698,6 +994,19 @@ function calLinks(ev){
     "DESCRIPTION:"+icsEsc(ev.desc||""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
   return{g,ics};
 }
+function setPageMeta(ev){
+  const set=(key,isProp,val)=>{
+    const sel=isProp?`meta[property="${key}"]`:`meta[name="${key}"]`;
+    let el=document.head.querySelector(sel);
+    if(!el){el=document.createElement("meta");
+      el.setAttribute(isProp?"property":"name",key);document.head.appendChild(el);}
+    el.setAttribute("content",val);};
+  const title=ev.title+" — "+CONFIG.BRAND,desc=ogDescription(ev);
+  const photo=safeUrl(ev.photo)||"https://send-invite.github.io/og-default.png";
+  set("og:title",true,title);set("og:description",true,desc);
+  set("og:image",true,photo);set("og:url",true,inviteUrl(ev));
+  set("twitter:title",false,title);set("twitter:description",false,desc);
+  set("twitter:image",false,photo);set("description",false,desc);}
 async function renderPublic(slug){
   showView("public");
   $("#view-public").innerHTML=`<section class="block center"><p class="sub" role="status">Loading your invitation…</p></section>`;
@@ -708,6 +1017,7 @@ async function renderPublic(slug){
     <h2>Invitation not found</h2><p>This link may be a draft, deleted, or mistyped. Ask your host for a fresh link.</p>
     <p><a class="btn" href="./">Go to ${esc(CONFIG.BRAND)}</a></p></div></section>`;return;}
   document.title=ev.title+" — "+CONFIG.BRAND;
+  setPageMeta(ev);
   const cancelled=ev.status==="cancelled",maps=mapsLink(ev),cal=calLinks(ev);
   const deadlinePassed=(ev.rsvpDeadline&&new Date(ev.rsvpDeadline+"T23:59:59")<new Date())
     ||(ev.date&&new Date(ev.date+"T23:59:59")<new Date());
@@ -742,18 +1052,29 @@ async function renderPublic(slug){
       </div>
       <div class="row2 mt">
         <div class="field"><label for="r_name">Your name *</label><input id="r_name" required maxlength="120" autocomplete="name"></div>
-        <div class="field"><label for="r_email">Email</label><input id="r_email" type="email" maxlength="254" autocomplete="email"></div></div>
+        <div class="field"><label for="r_email">Email <span class="hint">(optional)</span></label><input id="r_email" type="email" maxlength="254" autocomplete="email"></div></div>
+      <div id="r_attending">
       <div class="row2">
-        <div class="field"><label for="r_party">Party size (incl. you)</label>
-          <input id="r_party" type="number" min="1" max="20" value="1"></div>
-        <div class="field"><label for="r_children">Children attending</label>
-          <input id="r_children" type="number" min="0" max="20" value="0"></div></div>
-      <div class="field"><label for="r_names">Names of everyone attending</label><input id="r_names" maxlength="500"></div>
+        <div class="field"><label for="r_adults">Adults (including you)</label>
+          <div class="stepper">
+            <button type="button" data-step="r_adults:-1" aria-label="One fewer adult">−</button>
+            <input id="r_adults" type="number" inputmode="numeric" min="1" max="20" step="1" value="1">
+            <button type="button" data-step="r_adults:1" aria-label="One more adult">+</button>
+          </div></div>
+        <div class="field"><label for="r_kids">Kids</label>
+          <div class="stepper">
+            <button type="button" data-step="r_kids:-1" aria-label="One fewer kid">−</button>
+            <input id="r_kids" type="number" inputmode="numeric" min="0" max="20" step="1" value="0">
+            <button type="button" data-step="r_kids:1" aria-label="One more kid">+</button>
+          </div></div></div>
+      <p class="count-total" id="r_total" aria-live="polite">Total: 1 adult + 0 kids = 1</p>
+      <div class="field"><label for="r_names">Names of everyone attending <span class="hint">(optional)</span></label><input id="r_names" maxlength="500"></div>
       <div class="row2">
         <div class="field"><label for="r_meal">Meal preference</label>
           <select id="r_meal"><option value="">No preference</option><option>Vegetarian</option>
           <option>Non-vegetarian</option><option>Vegan</option><option>Kids meal</option></select></div>
         <div class="field"><label for="r_dietary">Dietary restrictions / allergies</label><input id="r_dietary" maxlength="300"></div></div>
+      </div>
       <div class="field"><label for="r_comment">Message to host</label><textarea id="r_comment" rows="3" maxlength="1000"></textarea></div>
       <button class="btn" type="submit">Send RSVP</button>
       <p class="sub mt" id="rsvpMsg" role="status"></p>
@@ -774,20 +1095,53 @@ async function renderPublic(slug){
       .map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");};
   clearInterval(countdownTimer);tick();countdownTimer=setInterval(tick,1000);
   const form=$("#rsvpForm");
-  if(form)form.addEventListener("submit",async e=>{e.preventDefault();
+  if(form){
+    const statusOf=()=>form.querySelector('input[name="status"]:checked').value;
+    const counts=()=>({adults:parseInt($("#r_adults").value,10),
+                       kids:parseInt($("#r_kids").value,10)});
+    const syncForm=()=>{
+      const attending=statusOf()!=="no";
+      $("#r_attending").hidden=!attending;
+      if(attending){const{adults,kids}=counts();
+        const a=isNaN(adults)?0:adults,k=isNaN(kids)?0:kids;
+        $("#r_total").textContent=
+          `Total: ${a} adult${a===1?"":"s"} + ${k} kid${k===1?"":"s"} = ${a+k}`;}};
+    form.querySelectorAll('input[name="status"]').forEach(radio=>
+      radio.addEventListener("change",syncForm));
+    form.querySelectorAll("[data-step]").forEach(btn=>
+      btn.addEventListener("click",()=>{
+        const[id,delta]=btn.dataset.step.split(":");
+        const input=$("#"+id),min=+input.min,max=+input.max;
+        const next=Math.min(max,Math.max(min,(parseInt(input.value,10)||0)+ +delta));
+        input.value=next;syncForm();}));
+    ["r_adults","r_kids"].forEach(id=>$("#"+id).addEventListener("input",syncForm));
+    syncForm();
+    form.addEventListener("submit",async e=>{e.preventDefault();
     const submitBtn=form.querySelector('button[type="submit"]');if(submitBtn.disabled)return;submitBtn.disabled=true;
+    const status=statusOf();
+    let{adults,kids}=counts();
+    const fail=msg=>{$("#rsvpMsg").textContent=msg;submitBtn.disabled=false;};
+    if(status==="no"){adults=0;kids=0;}
+    else{
+      if(isNaN(adults)||adults<1||adults>20){fail("Please enter how many adults are coming (1–20, including you).");$("#r_adults").focus();return;}
+      if(isNaN(kids)||kids<0||kids>20){fail("Please enter how many kids are coming (0–20).");$("#r_kids").focus();return;}
+      if(adults+kids>40){fail("That party is too large to RSVP online — please contact your host.");return;}}
     const r={id:uid(),eventId:ev.id,name:$("#r_name").value.trim(),email:$("#r_email").value.trim(),
-      status:form.querySelector('input[name="status"]:checked').value,
-      party:Math.min(20,Math.max(1,+$("#r_party").value||1)),
-      children:Math.min(20,Math.max(0,+$("#r_children").value||0)),
-      names:$("#r_names").value.trim(),meal:$("#r_meal").value,
-      dietary:$("#r_dietary").value.trim(),comment:$("#r_comment").value.trim(),created:Date.now()};
-    if(!r.name){$("#rsvpMsg").textContent="Please add your name.";submitBtn.disabled=false;return;}
-    if(!(await sbInsertRsvp(r))){$("#rsvpMsg").textContent="Something went wrong — please try again.";submitBtn.disabled=false;return;}
-    DB.rsvps.unshift(r);
+      status,adults,children:kids,party:adults+kids,
+      names:status==="no"?"":$("#r_names").value.trim(),
+      meal:status==="no"?"":$("#r_meal").value,
+      dietary:status==="no"?"":$("#r_dietary").value.trim(),
+      comment:$("#r_comment").value.trim(),created:Date.now()};
+    if(!r.name){fail("Please add your name.");$("#r_name").focus();return;}
+    if(r.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)){fail("That email doesn't look valid — check it or leave it blank.");$("#r_email").focus();return;}
+    if(!(await sbInsertRsvp(r))){fail("Something went wrong — please try again.");return;}
+    /* Only the host's own dashboard keeps this in memory; a guest's
+       browser never holds anyone else's RSVP. */
+    if(DB.user&&evById(ev.id))DB.rsvps.unshift(r);
     form.innerHTML=`<div class="empty"><h3>Thank you, ${esc(r.name.split(" ")[0])}!</h3>
-      <p>Your RSVP (${esc(r.status)}) was sent to your host.</p></div>`;
-    toast("RSVP sent.");});
+      <p>Your RSVP was sent to your host.${status==="no"?" Sorry you can't make it.":
+        ` ${adults} adult${adults===1?"":"s"} + ${kids} kid${kids===1?"":"s"} — see you there!`}</p></div>`;
+    toast("RSVP sent.");});}
 }
 
 /* ================= Auth ================= */
@@ -804,24 +1158,20 @@ function renderAuth(){
     $("#recoveryForm").addEventListener("submit",async e=>{e.preventDefault();
       const{error}=await sb.auth.updateUser({password:$("#new_pass").value});
       if(error){$("#recoveryMsg").textContent="We couldn\’t update your password — please try again.";return;}
-      recoveryMode=false;await sbLoadMine();refreshAuthBtn();
-      toast("Password updated.");showView("dashboard");});
+      recoveryMode=false;await sbLoadMine();
+      toast("Password updated.");afterAuth();});
     return;}
   if(DB.user){el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
     <div class="card center"><h2>Signed in</h2>
     <p>${esc(DB.user.name)}<br><span class="sub">${esc(DB.user.email)}</span></p>
     <p class="sub">Your events, guests, and RSVPs are saved to your account.</p>
     <div class="cta-row"><button class="btn" type="button" data-nav="dashboard">My Events</button>
-    <button class="btn secondary" type="button" id="logoutBtn">Log out</button></div></div></section>`;
-    $("#logoutBtn").addEventListener("click",async()=>{
-      if(sb)await sb.auth.signOut();
-      DB.user=null;DB.events=[];DB.guests=[];DB.rsvps=[];currentEventId=null;editingId=null;
-      ["dashboard","event","studio"].forEach(v=>{const el=$("#view-"+v);if(el)el.innerHTML="";});
-      refreshAuthBtn();showView("home");toast("Logged out.");});
+    <button class="btn secondary" type="button" id="logoutBtn">Sign out</button></div></div></section>`;
+    $("#logoutBtn").addEventListener("click",signOut);
     return;}
   el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
-    <div class="card"><h2>Welcome</h2>
-    <p class="sub">Sign in to manage your invitations, or create a free account to get started. Guests never need an account to RSVP.</p>
+    <div class="card"><h2>Sign in</h2>
+    <p class="sub">Sign in to see your events and manage your invitations. New here? Create a free account below. Guests never need an account to RSVP.</p>
     <form id="authForm">
       <div class="field"><label for="a_name">Name <span class="hint">(new accounts)</span></label>
         <input id="a_name" autocomplete="name" placeholder="Your name"></div>
@@ -830,8 +1180,8 @@ function renderAuth(){
       <div class="field"><label for="a_pass">Password *</label>
         <input id="a_pass" type="password" required minlength="6" autocomplete="current-password"></div>
       <div class="cta-row" style="justify-content:flex-start">
-        <button class="btn" type="submit" data-mode="login">Log in</button>
-        <button class="btn secondary" type="submit" data-mode="signup">Create free account</button>
+        <button class="btn" type="submit" data-mode="login">Sign in</button>
+        <button class="btn secondary" type="submit" data-mode="signup">New here? Create account</button>
         <button class="btn ghost" type="button" id="forgotBtn">Forgot password</button>
       </div>
       <p class="sub mt" id="authMsg" role="status"></p>
@@ -862,7 +1212,7 @@ function renderAuth(){
       if(error){msg.textContent="That email and password don’t match our records — please try again.";return;}
     }
     const{data}=await sb.auth.getSession();setSbUser(data.session&&data.session.user);
-    await sbLoadMine();refreshAuthBtn();toast("Welcome back!");showView("dashboard");});
+    await sbLoadMine();toast("Welcome back!");afterAuth();});
 }
 
 /* ================= Global wiring + init ================= */
@@ -872,9 +1222,11 @@ document.addEventListener("click",e=>{
     if(v==="studio")openStudio(null);else showView(v);return;}
   const cat=e.target.closest("[data-cat]");
   if(cat){tplFilter={q:"",cat:cat.dataset.cat};showView("templates");return;}
-  const tpl=e.target.closest("[data-tpl]");
-  if(tpl){const t=tplById(tpl.dataset.tpl),ev=blankEvent(t.id);
+  const useTpl=e.target.closest("[data-use-tpl]");
+  if(useTpl){const t=tplById(useTpl.dataset.useTpl),ev=blankEvent(t.id);
     ev.category=t.category;ev.font=t.font;openStudio(ev);return;}
+  const tpl=e.target.closest("[data-tpl]");
+  if(tpl){openTemplatePreview(tpl.dataset.tpl);return;}
   const open=e.target.closest("[data-open]");
   if(open){openEvent(open.dataset.open);showView("event");return;}
   const edit=e.target.closest("[data-edit]");
@@ -889,13 +1241,14 @@ document.addEventListener("click",e=>{
 $("#modalClose").addEventListener("click",closeModal);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
 document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&currentView==="preview"&&!$("#modal").classList.contains("open")){
+    showView(previewReturn==="home"?"home":"templates");return;}
   if(!$("#modal").classList.contains("open"))return;
   if(e.key==="Escape")closeModal();
   if(e.key==="Tab"){e.preventDefault();$("#modalClose").focus();}});
 
 (async function init(){
   await initSupabase();
-  refreshAuthBtn();
   const slug=new URLSearchParams(location.search).get("e");
   if(slug)renderPublic(slug);else showView("home");
 })();

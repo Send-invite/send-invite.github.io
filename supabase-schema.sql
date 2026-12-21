@@ -20,8 +20,10 @@
 --   * Anonymous visitors can SELECT only events with status = 'published'
 --     (so public invite links work without login) and INSERT an RSVP only
 --     for a published event.
---   * Anonymous visitors CANNOT select guests or rsvps — guest lists and
---     RSVP details are visible to the host only.
+--   * Anonymous visitors CANNOT select guests or rsvps — guest lists,
+--     who else is invited, RSVP details, and attendance counts are
+--     visible to the host only. A guest sees only the invitation page
+--     and their own RSVP form.
 --   * Profiles: a user can select/update only their own row.
 -- No secrets are contained in this file.
 -- ============================================================================
@@ -65,7 +67,8 @@ create table if not exists public.events (
   accent_color  text check (accent_color is null or accent_color ~ '^#[0-9a-fA-F]{6}$'),
   font_choice   text check (font_choice is null or font_choice in
                   ('font-serif','font-script','font-modern','font-display')),
-  -- Compressed data URL from the studio, or an https image URL. Capped so a
+  -- Public URL of the uploaded event photo (invite-photos bucket below),
+  -- or a compressed data URL fallback if the upload failed. Capped so a
   -- single event cannot bloat the free-tier database / public payload.
   photo_url     text check (photo_url is null or char_length(photo_url) <= 1000000),
   status        text not null default 'draft'
@@ -95,11 +98,20 @@ create table if not exists public.rsvps (
   email           text check (email is null or char_length(email) <= 254),
   status          text not null default 'yes'
                   check (status in ('yes', 'no', 'maybe')),
+  -- Headcount breakdown. party_size is the total (adults + kids) and is
+  -- 0 for a "no" response; adults_count includes the responder.
   party_size      int not null default 1
-                  check (party_size between 1 and 20),
+                  constraint rsvps_party_size_check check (party_size between 0 and 40),
+  adults_count    int not null default 1
+                  constraint rsvps_adults_count_check check (adults_count between 0 and 20),
   attendee_names  text check (attendee_names is null or char_length(attendee_names) <= 500),
   children_count  int not null default 0
-                  check (children_count between 0 and 20),
+                  constraint rsvps_children_count_check check (children_count between 0 and 20),
+  constraint rsvps_counts_consistent check (
+    party_size = adults_count + children_count
+    and ((status = 'no'  and adults_count = 0 and children_count = 0)
+         or (status <> 'no' and adults_count >= 1))
+  ),
   meal_preference text check (meal_preference is null or char_length(meal_preference) <= 60),
   dietary         text check (dietary is null or char_length(dietary) <= 300),
   comment         text check (comment is null or char_length(comment) <= 1000),
@@ -302,6 +314,74 @@ grant select, insert, update, delete
   to authenticated;
 -- No grants to anon on profiles/guests, and no anon select on rsvps:
 -- guest lists and RSVP details are never publicly readable.
+
+
+-- ----------------------------------------------------------------------------
+-- Event photo storage (thumbnails + shared-link previews)
+-- ----------------------------------------------------------------------------
+-- Public bucket: the photo is the Open Graph preview image for shared
+-- links, so crawlers/guests must read it unauthenticated. Writes are
+-- owner-scoped to invite-photos/<auth.uid()>/... — see
+-- migrations/2026-12-21-invite-photos.sql for the standalone migration.
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'invite-photos',
+  'invite-photos',
+  true,
+  5242880, -- 5 MB (app compresses to ~1200x630 JPEG, far below this)
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+)
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+-- Public read (link-preview crawlers + guests' browsers).
+drop policy if exists "invite_photos_public_read" on storage.objects;
+create policy "invite_photos_public_read"
+  on storage.objects for select
+  to anon, authenticated
+  using (bucket_id = 'invite-photos');
+
+-- Hosts write only inside their own folder: <auth.uid()>/...
+drop policy if exists "invite_photos_owner_insert" on storage.objects;
+create policy "invite_photos_owner_insert"
+  on storage.objects for insert
+  to authenticated
+  with check (
+    bucket_id = 'invite-photos'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+
+drop policy if exists "invite_photos_owner_update" on storage.objects;
+create policy "invite_photos_owner_update"
+  on storage.objects for update
+  to authenticated
+  using (
+    bucket_id = 'invite-photos'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  )
+  with check (
+    bucket_id = 'invite-photos'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+
+drop policy if exists "invite_photos_owner_delete" on storage.objects;
+create policy "invite_photos_owner_delete"
+  on storage.objects for delete
+  to authenticated
+  using (
+    bucket_id = 'invite-photos'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+
+-- Sanity check afterwards:
+--   select id, public, file_size_limit from storage.buckets
+--    where id = 'invite-photos';
+--   select policyname, cmd, roles from pg_policies
+--    where schemaname = 'storage' and tablename = 'objects'
+--      and policyname like 'invite_photos%';
 
 -- ============================================================================
 -- Done. Quick sanity checks you can run in the SQL Editor afterwards:

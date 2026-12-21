@@ -13,19 +13,33 @@ Live site: **https://send-invite.github.io/**
 
 - **33 original invitation designs** across birthdays, weddings, baby and
   bridal showers, anniversaries, graduations, housewarmings, holidays, kids'
-  parties, and corporate events — with search and category filters.
+  parties, and corporate events — with search and category filters. Every
+  design shows a realistic preview with example details and original
+  artwork; tapping one opens a full preview before you commit. Example
+  details are never copied into your own event.
 - **Invitation studio** with live preview, accent colors, fonts, and an
-  optional event photo.
+  optional event photo. The photo becomes the invite thumbnail (dashboard,
+  studio, invite page) and the **shared-link preview image** on WhatsApp,
+  Facebook, iMessage, and X. A "Link preview" card in the studio and on the
+  event page shows exactly how the shared link will look.
 - **Complete event details**: date/time, venue, address with automatic map
   link, virtual meeting link, dress code, RSVP deadline, and contact info.
 - **Share anywhere**: WhatsApp, email, copy link, native share sheet, and a
-  QR code for print.
+  QR code for print. Shared links carry the event photo and title as the
+  preview card (see "Link previews" below).
+- **Simple navigation**: Designs, Create Invitation, and My Events. There
+  is no separate sign-in button — My Events and Create Invitation ask you
+  to sign in when logged out and take you straight there after login.
+  Sign-out lives on the My Events dashboard.
 - **Public invite page** for guests — countdown timer, directions,
   Add to Google Calendar / downloadable `.ics`, and an RSVP form
-  (yes / maybe / no, party size, children, meal preference, dietary notes,
-  message to the host). No guest account required.
-- **Host dashboard** (sign-in required): only your own events, RSVP totals
-  and headcount at a glance, guest list with CSV import/export and
+  (yes / maybe / no, adults & kids counts, meal preference, dietary notes,
+  message to the host). No guest account required. Guests see only the
+  invitation and their own RSVP form — never who else is invited, other
+  RSVPs, or attendance counts.
+- **Host dashboard** (sign-in required): only your own events, invited /
+  yes / no / maybe / pending, adults coming, kids coming, total headcount
+  and +1s at a glance, guest list with CSV import/export and
   duplicate protection, and RSVP export to CSV.
 - **Draft / published / cancelled** states — drafts are never public;
   cancelled events show guests a clear notice.
@@ -50,7 +64,7 @@ their own phones and responses appear in the host's dashboard.
 | --- | --- |
 | Frontend | Vanilla HTML/CSS/JS, single file, no build step |
 | Hosting | GitHub Pages (this repo: `send-invite/send-invite.github.io`) |
-| Backend | Supabase free tier — Auth, Postgres, Row Level Security |
+| Backend | Supabase free tier — Auth, Postgres, Row Level Security, Storage, Edge Functions |
 | Libraries | `@supabase/supabase-js` (pinned), `qrcodejs` (pinned) via CDN |
 
 ## Self-hosting / running your own copy
@@ -61,7 +75,10 @@ their own phones and responses appear in the host's dashboard.
 3. In the Supabase **SQL Editor**, run the full contents of
    [`supabase-schema.sql`](./supabase-schema.sql) once. It creates the
    `profiles`, `events`, `guests`, and `rsvps` tables with indexes,
-   constraints, and all Row Level Security policies.
+   constraints, and all Row Level Security policies, plus the public
+   `invite-photos` storage bucket for event photos.
+   (Existing projects: run the files in [`migrations/`](./migrations/)
+   instead — e.g. `2026-12-21-invite-photos.sql` for photo storage.)
 4. In **Project Settings → API**, copy the **Project URL** and the
    **anon/public key**, and paste them into the `CONFIG` block at the top
    of `index.html` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`).
@@ -72,7 +89,43 @@ their own phones and responses appear in the host's dashboard.
 5. In **Authentication → URL Configuration**, set your site URL and add it
    (plus `http://localhost:8000/` for local development) as redirect URLs,
    so confirmation and password-reset emails return to the right place.
-6. Push to `main`; GitHub Pages redeploys automatically.
+6. Deploy the link-preview Edge Function (below).
+7. Push to `main`; GitHub Pages redeploys automatically.
+
+## Link previews (photo + title on WhatsApp etc.)
+
+Chat/social crawlers don't run JavaScript, so the static invite page alone
+can't give them per-event preview tags. Shared links therefore go through
+a small Supabase Edge Function,
+[`supabase/functions/invite/index.ts`](./supabase/functions/invite/index.ts),
+which returns Open Graph tags (event title, host/date/venue, and the event
+photo) and instantly redirects humans to the real invite page.
+
+Deploy it once:
+
+```bash
+supabase functions deploy invite --no-verify-jwt
+```
+
+**`--no-verify-jwt` is critical** — guests and preview crawlers are
+unauthenticated. (Dashboard alternative: Edge Functions → `invite` →
+deploy the file, then turn **Verify JWT** off.) The function reads
+`SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` from the Edge runtime
+environment automatically; never hardcode keys in it.
+
+The app's `CONFIG.SHARE_PREVIEW_BASE` points at the deployed function
+(`https://<project-ref>.supabase.co/functions/v1/invite`). If you don't
+deploy it, set `SHARE_PREVIEW_BASE: ""` in `index.html` and shared links
+fall back to the direct invite URL (previews then show the generic
+`og-default.png` image). Events without a photo also use
+`og-default.png` as their preview image.
+
+Event photos are uploaded to the public `invite-photos` storage bucket
+(`<user-id>/<event-slug>.jpg`) so preview crawlers can fetch them; hosts
+can only write inside their own folder. Anyone with the invite link can
+see the photo — that's the point of a link preview — but guest lists,
+RSVPs, and counts stay host-only, and preview text never includes guest
+names, counts, emails, or the full street address.
 
 Local development: `python3 -m http.server 8000` in this folder, then open
 <http://localhost:8000>. (Use a local server rather than `file://` so auth
@@ -112,7 +165,10 @@ site cannot read `.env` files, so the real values live in `CONFIG`.
 | File | Purpose |
 | --- | --- |
 | `index.html` | The entire app (UI + backend client). |
-| `supabase-schema.sql` | Database schema, constraints, and RLS policies. Run once in the Supabase SQL Editor. |
+| `og-default.png` | Default 1200×630 shared-link preview image (events without a photo). |
+| `supabase-schema.sql` | Database schema, constraints, RLS policies, and photo bucket. Run once in the Supabase SQL Editor. |
+| `migrations/` | Incremental SQL for existing projects (adult/kid counts, photo storage). |
+| `supabase/functions/invite/index.ts` | Edge Function serving Open Graph link previews + redirect. Deploy with `--no-verify-jwt`. |
 | `SETUP-CHECKLIST.md` | Owner checklist: what's live and what remains. |
 | `.env.example` | Reference for the two config values (not read by the site). |
 | `README.md` | This file. |
