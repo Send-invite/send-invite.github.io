@@ -238,3 +238,35 @@ Edge Functions → `delete-account` → deploy the file, and confirm
 `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are injected by
 the Edge runtime automatically. Never put the service-role key in this
 repo or in frontend code.
+
+## Automatic cleanup (60 days after the event)
+
+Invitations are automatically deleted 60 days after the event date,
+including guest list, RSVPs and photo. This is disclosed in the Privacy
+Policy, Terms, studio, and My Events dashboard. Drafts with no event
+date untouched for 90+ days are also removed (defensive; the app
+requires a date).
+
+Mechanism (free tier): `pg_cron` runs daily at 03:17 UTC and, via
+`pg_net`, invokes the
+[`cleanup-expired` Edge Function](./supabase/functions/cleanup-expired/index.ts)
+with the service_role key read from Supabase Vault. The function removes
+uploaded photos through the Storage API first (deleting `storage.objects`
+rows in SQL would orphan the photo bytes in S3), then deletes the event
+rows — guests/RSVPs cascade. Batch limit 500/day, oldest first;
+idempotent; a photo-removal failure aborts the run and retries the next
+day. Only a caller presenting the exact service_role key can trigger it,
+and the expiry criteria are fixed in code.
+
+Deploy once, in order:
+
+1. Deploy the function with **Verify JWT ON** (the default):
+   `supabase functions deploy cleanup-expired` (or via Dashboard →
+   Edge Functions).
+2. Store the service_role key in Vault (Dashboard → Project Settings →
+   API for the key; SQL Editor for
+   `select vault.create_secret('<service_role key>', 'send_invite_service_role_key');`
+   — paste the key only there, never commit it).
+3. Run [`migrations/2026-12-21-auto-cleanup.sql`](./migrations/2026-12-21-auto-cleanup.sql)
+   in the SQL Editor (idempotent). Verification queries are commented at
+   the bottom of that file; function logs show a daily counts line.
