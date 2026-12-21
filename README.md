@@ -200,3 +200,27 @@ Supabase Dashboard → Storage → `design-photos` → upload a new `tpl<N>.jpg`
 with the same filename. The bucket is public-read only; there are no
 write policies for site users — uploads happen via the dashboard or
 service role only (see `migrations/2026-12-21-design-photos.sql`).
+
+## Account deletion
+
+Hosts can delete their own account from **My Events → Delete account**
+(type `DELETE` to confirm). This calls the
+[`delete-account` Edge Function](./supabase/functions/delete-account/index.ts),
+which verifies the caller's JWT, deletes their uploaded photos, then
+deletes the auth user — database cascades remove their profile, events,
+guests, and RSVPs. Only the signed-in caller's account can be deleted;
+no user id is accepted from the request.
+
+Deploy it once:
+
+```bash
+supabase functions deploy delete-account
+```
+
+**Verify JWT must stay ON for this function** (the default) — the
+opposite of the `invite` preview function. Dashboard alternative:
+Edge Functions → `delete-account` → deploy the file, and confirm
+**Verify JWT** is on. No extra secrets are needed: `SUPABASE_URL`,
+`SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are injected by
+the Edge runtime automatically. Never put the service-role key in this
+repo or in frontend code.

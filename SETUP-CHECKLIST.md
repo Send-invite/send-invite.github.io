@@ -21,6 +21,7 @@ few things that still need the owner personally.
 
 ## Remaining owner tasks
 
+- [ ] Deploy the `delete-account` Edge Function (`supabase functions deploy delete-account`, **Verify JWT ON** — opposite of `invite`); no extra secrets needed. Then test My Events → Delete account with a throwaway account.
 - [ ] **End-to-end test as a customer**: sign up on the live site, create
       and publish an invitation, open the share link on your phone while
       logged out (like a guest), submit an RSVP, and confirm it appears in

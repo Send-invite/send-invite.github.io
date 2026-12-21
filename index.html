@@ -643,13 +643,13 @@ function afterAuth(){
   showView("dashboard");}
 const INFO={
  about:`<p>${esc(CONFIG.BRAND)} helps you celebrate with the people you love. Pick a design, add your event details, share one link anywhere — WhatsApp, text, or email — and watch RSVPs come in. Guests never need an account.</p><p>Core invitations and RSVPs are free. Send Invite is made for birthdays, weddings, baby showers, housewarmings, holidays, and every gathering worth sharing.</p>`,
- privacy:`<p><strong>What we collect.</strong> When you create an account, we store your name and email. When you create an event, we store the details you add, your guest list, and the RSVPs your guests send.</p><p><strong>Who can see it.</strong> Your guest list and RSVP details are visible only to you, the host. A published invitation page shows only the event details you chose to publish — never your guest list, who else is invited, other guests' RSVPs, or attendance counts. Guests see only the invitation and their own RSVP form. Draft invitations are not visible to anyone else. Anyone who has your invite link can view the published page, so only include details you are happy to share with everyone who receives the link. If you add an event photo, it is used as the preview image when your link is shared, so it can be seen by anyone who receives the link.</p><p><strong>Your choices.</strong> You can edit or delete your events, guests, and RSVPs at any time from your dashboard. Deleting an event deletes its guest list and RSVPs. To delete your account and all of your data, contact us through the site and we will remove it.</p><p>We do not sell your personal information, and we do not send invitation or reminder emails on your behalf — you share your invite link yourself, however you like.</p>`,
- terms:`<p>By using ${esc(CONFIG.BRAND)}, you agree to use it for lawful events and invitations. You are responsible for the content you publish and for having permission to contact the guests you invite.</p><p>Core invitations and RSVPs are provided free of charge. The service is provided "as is" — we work to keep it available and reliable, but we cannot guarantee uninterrupted service, so keep your own copy of anything critical (for example, export your guest list before a big event).</p><p>We may remove content or accounts that misuse the service, including spam, harassment, or unlawful activity. Questions about these terms? Contact us through the site.</p>`};
+ privacy:`<p><strong>What we collect.</strong> When you create an account, we store your name and email. When you create an event, we store the details you add, your guest list, and the RSVPs your guests send.</p><p><strong>Who can see it.</strong> Your guest list and RSVP details are visible only to you, the host. A published invitation page shows only the event details you chose to publish — never your guest list, who else is invited, other guests' RSVPs, or attendance counts. Guests see only the invitation and their own RSVP form. Draft invitations are not visible to anyone else. Anyone who has your invite link can view the published page, so only include details you are happy to share with everyone who receives the link. If you add an event photo, it is used as the preview image when your link is shared, so it can be seen by anyone who receives the link.</p><p><strong>Your choices.</strong> You can edit or delete your events, guests, and RSVPs at any time from your dashboard. Deleting an event deletes its guest list and RSVPs. You can delete your account yourself at any time from <strong>My Events \u2192 Delete account</strong> \u2014 this permanently removes your account, invitations, guest lists, RSVPs, and uploaded photos.</p><p>We do not sell your personal information, and we do not send invitation or reminder emails on your behalf — you share your invite link yourself, however you like.</p>`,
+ terms:`<p>By using ${esc(CONFIG.BRAND)}, you agree to use it for lawful events and invitations. You are responsible for the content you publish and for having permission to contact the guests you invite.</p><p>Core invitations and RSVPs are provided free of charge. The service is provided "as is" — we work to keep it available and reliable, but we cannot guarantee uninterrupted service, so keep your own copy of anything critical (for example, export your guest list before a big event).</p><p>You may delete your account at any time from My Events; deletion is permanent and removes your invitations, guests, RSVPs, and photos. We may remove content or accounts that misuse the service, including spam, harassment, or unlawful activity. Questions about these terms? Contact us through the site.</p>`};
 let modalReturnFocus=null;
 function openInfo(k){modalReturnFocus=document.activeElement;
   $("#modalTitle").textContent={about:"About",privacy:"Privacy Policy",terms:"Terms"}[k];
   $("#modalBody").innerHTML=INFO[k];$("#modal").classList.add("open");$("#modalClose").focus();}
-function closeModal(){$("#modal").classList.remove("open");
+function closeModal(){$("#modal").classList.remove("open");$("#modalClose").textContent="Close";
   if(modalReturnFocus&&modalReturnFocus.focus)modalReturnFocus.focus();}
 
 /* ================= Landing ================= */
@@ -938,7 +938,8 @@ function renderDashboard(){
   <h2 class="sec">My Events</h2>
   <p class="sub">Your invitations, guests, and RSVPs — all in one place.</p></div>
   <div class="account"><div>${esc(DB.user.name||"")}</div><div>${esc(DB.user.email||"")}</div>
-    <button class="btn small ghost" type="button" id="signOutBtn">Sign out</button></div></div>
+    <button class="btn small ghost" type="button" id="signOutBtn">Sign out</button>
+    <div><button class="btn small ghost" type="button" id="deleteAccountBtn" style="color:var(--no)">Delete account</button></div></div></div>
   <p><button class="btn" type="button" data-nav="studio">+ Create Invitation</button></p>
   ${list.length?`<div class="grid">${list.map(ev=>`
     <article class="card" style="padding:0;overflow:hidden">
@@ -959,6 +960,62 @@ function renderDashboard(){
      <button class="btn" type="button" data-nav="studio">Create your first invitation</button></div>`}
   </section>`;
   $("#signOutBtn").addEventListener("click",signOut);
+  $("#deleteAccountBtn").addEventListener("click",openDeleteAccount);
+}
+let deleteAccountBusy=false;
+function openDeleteAccount(){
+  if(!DB.user)return;
+  modalReturnFocus=document.activeElement;
+  $("#modalTitle").textContent="Delete your account";
+  $("#modalBody").innerHTML=`
+    <p>This <strong>permanently deletes</strong> your Send Invite account, all of
+    your invitations, guest lists, RSVPs, and uploaded photos. Shared invite
+    links will stop working. <strong>This cannot be undone.</strong></p>
+    <div class="field"><label for="delConfirm">Type DELETE to confirm</label>
+      <input id="delConfirm" autocomplete="off" autocapitalize="characters"
+        placeholder="DELETE" aria-describedby="delMsg"></div>
+    <p class="sub" id="delMsg" role="status"></p>
+    <div class="cta-row" style="justify-content:flex-start">
+      <button class="btn danger" type="button" id="delAccountConfirm" disabled>Delete my account</button>
+    </div>`;
+  $("#modalClose").textContent="Cancel";
+  $("#modal").classList.add("open");
+  const input=$("#delConfirm"),btn=$("#delAccountConfirm");
+  input.addEventListener("input",()=>{btn.disabled=deleteAccountBusy||input.value!=="DELETE";});
+  btn.addEventListener("click",deleteAccount);
+  input.focus();
+}
+async function deleteAccount(){
+  if(deleteAccountBusy||!DB.user)return;
+  const btn=$("#delAccountConfirm"),msg=$("#delMsg"),input=$("#delConfirm");
+  if(!input||input.value!=="DELETE")return;
+  if(!sb){if(msg)msg.textContent="We couldn't connect \u2014 please check your connection and try again.";return;}
+  deleteAccountBusy=true;
+  if(btn){btn.disabled=true;btn.textContent="Deleting\u2026";}
+  if(input)input.disabled=true;
+  try{
+    const{data,error}=await sb.functions.invoke("delete-account",
+      {body:{confirm:"DELETE"}});
+    if(error||!data||data.deleted!==true)throw error||new Error("delete failed");
+    closeModal();
+    try{await sb.auth.signOut();}catch(e){/* account already gone */}
+    DB.user=null;DB.events=[];DB.guests=[];DB.rsvps=[];
+    currentEventId=null;editingId=null;pendingAfterAuth=null;pendingStudioEv=null;
+    ["dashboard","event","studio"].forEach(v=>{const el=$("#view-"+v);if(el)el.innerHTML="";});
+    showView("home");
+    toast(data.photos_removed===false
+      ?"Your account has been deleted. (A photo could not be removed \u2014 contact us and we will delete it.)"
+      :"Your account has been deleted.");
+  }catch(e){
+    console.error(e);
+    if(msg)msg.textContent="We couldn't delete your account \u2014 nothing was deleted. Please check your connection and try again in a few minutes.";
+    if(btn)btn.textContent="Delete my account";
+    if(input)input.disabled=false;
+  }finally{
+    deleteAccountBusy=false;
+    const b=$("#delAccountConfirm"),i=$("#delConfirm");
+    if(b&&i)b.disabled=i.value!=="DELETE";
+  }
 }
 async function signOut(){
   if(sb)await sb.auth.signOut();
