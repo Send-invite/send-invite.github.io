@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send Invite — Celebrate Every Moment. Invite Everyone.</title>
+<meta name="description" content="Create beautiful invitations, share them anywhere, and collect RSVPs free.">
+<meta property="og:title" content="Send Invite">
+<meta property="og:description" content="Celebrate Every Moment. Invite Everyone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://send-invite.github.io/">
+<link rel="canonical" href="https://send-invite.github.io/">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<style>
+:root{--ink:#2b2140;--muted:#5d5470;--bg:#fff9f5;--card:#fff;--line:#eadff2;--brand:#7c3aed;--brand2:#db2777;--accent:#f59e0b;--ok:#15803d;--no:#b91c1c;--maybe:#b45309;--radius:18px;--shadow:0 10px 30px rgba(80,40,140,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--brand)}button{font:inherit;cursor:pointer}img{max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,249,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--ink);display:flex;gap:8px;align-items:center}
+.logo svg{width:30px;height:30px}.logo span{color:var(--brand2)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav button,.nav nav a{background:none;border:0;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.nav nav button:hover,.nav nav a:hover{background:#f3e8ff}
+.demo-banner{background:#fef3c7;color:#92400e;text-align:center;padding:7px 12px;font-size:.9rem;font-weight:600}
+main{max-width:1120px;margin:auto;padding:0 16px 64px}
+.hero{text-align:center;padding:56px 12px 40px;background:radial-gradient(600px 300px at 20% 0,#fce7f3,transparent),radial-gradient(600px 300px at 85% 10%,#ede9fe,transparent);border-radius:0 0 32px 32px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:.2em 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:620px;margin:12px auto 24px;font-size:1.1rem}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 24px;font-weight:700;text-decoration:none;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;box-shadow:var(--shadow)}
+.btn.secondary{background:#fff;color:var(--brand);border:2px solid var(--brand);box-shadow:none}
+.btn.small{padding:8px 16px;font-size:.92rem}.btn.ghost{background:#f3e8ff;color:var(--brand);box-shadow:none}
+.btn.danger{background:#fee2e2;color:var(--no);box-shadow:none}.btn:disabled{opacity:.55;cursor:not-allowed}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section.block{padding:40px 0 8px}h2.sec{font-size:1.7rem;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 4px 16px rgba(80,40,140,.06)}
+.cat-card{text-align:center;font-weight:700}.cat-card svg{width:40px;height:40px;color:var(--brand)}
+.tpl-card{padding:0;overflow:hidden;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--radius);width:100%}
+.tpl-card:hover{box-shadow:var(--shadow)}.tpl-meta{padding:12px 16px}.tpl-meta b{display:block}.tpl-meta span{color:var(--muted);font-size:.88rem}
+.art{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative;overflow:hidden;color:#fff}
+.art.portrait{aspect-ratio:3/4}.art .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;opacity:.92}
+.art .art-title{font-size:clamp(1.4rem,4vw,2.1rem);font-weight:800;line-height:1.2;margin:8px 0}
+.art .art-sub{opacity:.95;font-size:.95rem}.art img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art .photo-shade{position:absolute;inset:0;background:linear-gradient(rgba(20,10,40,.15),rgba(20,10,40,.55))}
+.art .art-inner{position:relative;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.35);background:rgba(24,12,44,.32);padding:14px 20px;border-radius:16px;max-width:92%}
+.art .deco{position:absolute;border-radius:50%;background:rgba(255,255,255,.28)}
+.font-serif{font-family:Georgia,"Times New Roman",serif}.font-script{font-family:"Segoe Script","Brush Script MT",cursive}.font-modern{font-family:system-ui,sans-serif;letter-spacing:.01em}.font-display{font-family:"Trebuchet MS",system-ui,sans-serif}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step-num{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.toolbar input[type=search],.toolbar select{flex:1;min-width:160px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid #d8c9ea;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+label{font-weight:650;display:block;margin:0 0 6px}label .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+.field{margin-bottom:16px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}.hero{padding-top:36px}}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media(max-width:860px){.studio{grid-template-columns:1fr}}
+.sticky{position:sticky;top:86px}@media(max-width:860px){.sticky{position:static}}
+.chip{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:700;background:#ede9fe;color:var(--brand)}
+.chip.published{background:#dcfce7;color:var(--ok)}.chip.cancelled{background:#fee2e2;color:var(--no)}.chip.sample{background:#fef3c7;color:#92400e}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{flex:1;min-width:96px;text-align:center;background:#faf5ff;border:1px solid var(--line);border-radius:14px;padding:12px 6px}
+.stat b{font-size:1.5rem;display:block}.stat span{color:var(--muted);font-size:.85rem}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#eee7f7;margin:10px 0}
+.bar i{display:block;height:100%}.bar .y{background:#22c55e}.bar .n{background:#ef4444}.bar .m{background:#f59e0b}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tablewrap{overflow-x:auto}
+.empty{text-align:center;color:var(--muted);padding:36px 16px;border:2px dashed var(--line);border-radius:var(--radius);background:#fff}
+.countdown{display:flex;gap:10px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.countdown div{background:var(--ink);color:#fff;border-radius:14px;min-width:72px;padding:10px;text-align:center}
+.countdown b{font-size:1.6rem;display:block}.countdown span{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.radio-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.radio-cards label{border:2px solid var(--line);border-radius:14px;padding:14px;text-align:center;cursor:pointer;background:#fff}
+.radio-cards input{width:auto;margin-right:6px}
+.modal{position:fixed;inset:0;background:rgba(30,18,55,.55);display:none;place-items:center;z-index:80;padding:16px}
+.modal.open{display:grid}.modal-box{background:#fff;border-radius:20px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:28px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;z-index:90;display:none;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+footer.site{border-top:1px solid var(--line);padding:32px 16px;text-align:center;color:var(--muted)}
+footer.site button{background:none;border:0;color:var(--brand);font-weight:600}
+.view{display:none}.view.active{display:block}
+.center{text-align:center}.mt{margin-top:22px}.qr{display:grid;place-items:center;margin:14px 0}.qr img,.qr canvas{border:8px solid #fff;border-radius:12px;box-shadow:var(--shadow)}
+.detail-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+@media(max-width:860px){.detail-grid{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 14px}.kv dt{font-weight:700;color:var(--muted)}.kv dd{margin:0}
+.kv dd,td,.card p,.art-title,h2.sec,h3{overflow-wrap:anywhere}
+@media(max-width:480px){.radio-cards label{padding:10px 4px;font-size:.9rem}.kv{grid-template-columns:96px 1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="./" aria-label="Send Invite home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="#7c3aed"/><path d="M3 7l9 6 9-6" stroke="#fff" stroke-width="2" fill="none"/></svg>
+      Send <span>Invite</span>
+    </a>
+    <nav aria-label="Main">
+      <button type="button" data-nav="home">Home</button>
+      <button type="button" data-nav="templates">Designs</button>
+      <button type="button" data-nav="dashboard">My Events</button>
+      <button type="button" data-nav="studio">Create</button>
+      <button type="button" id="authBtn" data-nav="auth">Sign in</button>
+    </nav>
+  </div>
+  <div class="demo-banner" id="demoBanner">Demo Mode — everything is saved only in this browser (localStorage). Connect Supabase for real multi-device hosting.</div>
+</header>
+<main id="main">
+  <div class="view" id="view-home"></div>
+  <div class="view" id="view-templates"></div>
+  <div class="view" id="view-studio"></div>
+  <div class="view" id="view-dashboard"></div>
+  <div class="view" id="view-event"></div>
+  <div class="view" id="view-auth"></div>
+  <div class="view" id="view-public"></div>
+</main>
+<footer class="site">
+  <p><strong>Send Invite</strong> — Celebrate Every Moment. Invite Everyone.</p>
+  <p>
+    <button type="button" data-info="about">About</button> ·
+    <button type="button" data-info="privacy">Privacy Policy</button> ·
+    <button type="button" data-info="terms">Terms</button>
+  </p>
+  <p>Free core invitations &amp; RSVPs. Hosted on free tiers — see README for honest limits.</p>
+</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <p class="mt"><button class="btn small" type="button" id="modalClose">Close</button></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+"use strict";
+/* ================= CONFIG — edit these to go live ================= */
+const CONFIG = {
+  BRAND: "Send Invite",
+  TAGLINE: "Celebrate Every Moment. Invite Everyone.",
+  SUPABASE_URL: "",        // e.g. "https://xxxx.supabase.co"  (Project Settings > API)
+  SUPABASE_ANON_KEY: ""    // anon/public key only — NEVER the service_role key
+};
+const SUPABASE_ON = Boolean(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+
+/* ================= Helpers ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+function slugSuffix(){const a=new Uint8Array(8);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a.forEach((_,i)=>a[i]=Math.random()*256);
+  return [...a].map(b=>"abcdefghijklmnopqrstuvwxyz0123456789"[b%36]).join("");}
+const slugify=s=>String(s||"event").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"event";
+function toast(msg){const t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3400);}
+function fmtDate(d){if(!d)return"";const dt=new Date(d+"T12:00:00");return isNaN(dt)?esc(d):dt.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});}
+function fmtTime(t){if(!t)return"";const[h,m]=t.split(":").map(Number);if(isNaN(h))return esc(t);const ap=h>=12?"PM":"AM";return ((h+11)%12+1)+":"+String(m||0).padStart(2,"0")+" "+ap;}
+function safeUrl(u){try{const x=new URL(u);return x.protocol==="https:"?x.href:"";}catch(e){return"";}}
+function mapsLink(ev){return safeUrl(ev.maps)||(ev.address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ev.address):"");}
+function shareUrl(ev){return location.origin+location.pathname+"?e="+encodeURIComponent(ev.slug);}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+const csvCell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+function parseCSV(text){const rows=[];let row=[],cell="",q=false;for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')q=false;else cell+=c;}
+  else if(c==='"')q=true;else if(c===","){row.push(cell);cell="";}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);cell="";if(row.some(x=>x.trim()))rows.push(row);row=[];}
+  else cell+=c;}
+  row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;}
+
+/* ================= Templates (30+ original CSS designs) ================= */
+const CATEGORIES=["Birthday","Wedding","Baby Shower","Bridal Shower","Anniversary","Graduation","Housewarming","Holiday","Kids","Corporate"];
+const TPL_DEFS=[
+ ["Confetti Pop","Birthday","#ec4899","#f59e0b"],["Midnight Sparkle","Birthday","#312e81","#7c3aed"],["Pastel Balloons","Birthday","#f9a8d4","#93c5fd"],
+ ["Golden Years","Birthday","#92400e","#f59e0b"],["Garden Party","Birthday","#15803d","#84cc16"],
+ ["Ivory Elegance","Wedding","#78716c","#d6c7ae"],["Blush Romance","Wedding","#be185d","#f9a8d4"],["Royal Navy","Wedding","#1e3a8a","#c9a227"],
+ ["Sage & Cream","Wedding","#4d7c0f","#d9e8c3"],
+ ["Soft Clouds","Baby Shower","#38bdf8","#bae6fd"],["Little Bloom","Baby Shower","#f472b6","#fbcfe8"],["Mint Welcome","Baby Shower","#0f766e","#99f6e4"],
+ ["Tea & Roses","Bridal Shower","#9d174d","#fda4af"],["Lavender Brunch","Bridal Shower","#7c3aed","#ddd6fe"],
+ ["Silver Milestone","Anniversary","#475569","#cbd5e1"],["Ruby Love","Anniversary","#991b1b","#f87171"],["Golden Anniversary","Anniversary","#a16207","#fde68a"],
+ ["Cap & Gown","Graduation","#1d4ed8","#facc15"],["Bright Future","Graduation","#0e7490","#67e8f9"],
+ ["Warm Welcome","Housewarming","#c2410c","#fdba74"],["New Beginnings","Housewarming","#166534","#bbf7d0"],["Cozy Nest","Housewarming","#92400e","#fde68a"],
+ ["Winter Lights","Holiday","#065f46","#dc2626"],["Festive Gold","Holiday","#7f1d1d","#f59e0b"],["Spring Celebration","Holiday","#65a30d","#facc15"],
+ ["Dino Adventure","Kids","#16a34a","#f97316"],["Rainbow Fun","Kids","#db2777","#3b82f6"],["Space Explorer","Kids","#1e1b4b","#38bdf8"],
+ ["Princess Sparkle","Kids","#a21caf","#f9a8d4"],["Super Hero","Kids","#b91c1c","#2563eb"],
+ ["Modern Summit","Corporate","#0f172a","#38bdf8"],["Clean Launch","Corporate","#334155","#2dd4bf"],["Annual Gala","Corporate","#3b0764","#c9a227"]
+];
+const TEMPLATES=TPL_DEFS.map((t,i)=>({id:"tpl"+(i+1),name:t[0],category:t[1],c1:t[2],c2:t[3],
+  font:["font-serif","font-modern","font-script","font-display"][i%4]}));
+const tplById=id=>TEMPLATES.find(t=>t.id===id)||TEMPLATES[0];
+
+function artHTML(ev,cls){
+  const t=tplById(ev.templateId), accent=/^#[0-9a-fA-F]{6}$/.test(ev.accent||"")?ev.accent:t.c1;
+  const font=["font-serif","font-script","font-modern","font-display"].includes(ev.font)?ev.font:t.font;
+  const photo=typeof ev.photo==="string"&&(/^(data:image\/(png|jpeg|gif|webp);)/.test(ev.photo)||safeUrl(ev.photo))?ev.photo:"";
+  return `<div class="art ${cls||""}" style="background:linear-gradient(135deg,${esc(accent)},${esc(t.c2)})" aria-hidden="true">
+    ${photo?`<img class="photo" src="${esc(photo)}" alt=""><div class="photo-shade"></div>`:
+    `<span class="deco" style="width:130px;height:130px;top:-45px;left:-35px"></span>
+     <span class="deco" style="width:90px;height:90px;bottom:-30px;right:-20px"></span>
+     <span class="deco" style="width:34px;height:34px;top:18%;right:14%"></span>`}
+    <div class="art-inner ${font}">
+      <div class="kicker">You're Invited</div>
+      <div class="art-title">${esc(ev.title||"Your Celebration")}</div>
+      <div class="art-sub">${esc(ev.host?("Hosted by "+ev.host):"")}${ev.date?("<br>"+fmtDate(ev.date)):""}${ev.start?(" · "+fmtTime(ev.start)):""}</div>
+    </div></div>`;
+}
+
+/* ================= Store (Demo Mode: localStorage) ================= */
+const KEY="sendinvite_v1";
+let DB;
+function seed(){
+  const soon=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().slice(0,10);};
+  const e1={id:uid(),slug:"sample-kids-birthday",title:"Aarav Turns 5!",host:"The Sharma Family",category:"Kids",
+    date:soon(14),start:"16:00",end:"18:30",venue:"Sunshine Community Hall",address:"123 Meadow Lane, Springfield",
+    maps:"",virtual:"",desc:"Join us for cake, games, and a dino treasure hunt. Siblings welcome!",dress:"Casual & colorful",
+    rsvpDeadline:soon(9),contact:"host@example.com",templateId:"tpl26",accent:"",font:"font-display",photo:"",
+    status:"published",sample:true,created:Date.now()};
+  const e2={id:uid(),slug:"sample-housewarming",title:"Our New Home",host:"Priya & Daniel",category:"Housewarming",
+    date:soon(21),start:"18:00",end:"21:00",venue:"",address:"48 Willow Creek Drive, Austin, TX",maps:"",virtual:"",
+    desc:"We moved! Come see the new place, share a meal, and help us warm the house.",dress:"Smart casual",
+    rsvpDeadline:soon(16),contact:"",templateId:"tpl20",accent:"",font:"font-serif",photo:"",
+    status:"published",sample:true,created:Date.now()};
+  DB={user:null,events:[e1,e2],
+    guests:[
+      {id:uid(),eventId:e1.id,name:"Meera Patel",email:"meera@example.com",phone:"",group:"Family"},
+      {id:uid(),eventId:e1.id,name:"Jordan Lee",email:"jordan@example.com",phone:"",group:"Friends"},
+      {id:uid(),eventId:e1.id,name:"Sam Ortiz",email:"sam@example.com",phone:"",group:"School"},
+      {id:uid(),eventId:e2.id,name:"Alex Nguyen",email:"alex@example.com",phone:"",group:"Friends"},
+      {id:uid(),eventId:e2.id,name:"Rita Gomez",email:"rita@example.com",phone:"",group:"Neighbors"}],
+    rsvps:[
+      {id:uid(),eventId:e1.id,name:"Meera Patel",email:"meera@example.com",status:"yes",party:3,names:"Meera, Rohan, Kabir",children:1,meal:"Vegetarian",dietary:"",comment:"Can't wait!",created:Date.now()},
+      {id:uid(),eventId:e1.id,name:"Jordan Lee",email:"jordan@example.com",status:"maybe",party:2,names:"",children:0,meal:"",dietary:"",comment:"Checking our schedule",created:Date.now()},
+      {id:uid(),eventId:e2.id,name:"Alex Nguyen",email:"alex@example.com",status:"yes",party:2,names:"Alex + Taylor",children:0,meal:"",dietary:"Gluten-free",comment:"",created:Date.now()}]};
+  save();
+}
+function load(){try{DB=JSON.parse(localStorage.getItem(KEY));}catch(e){DB=null;}
+  if(!DB||!Array.isArray(DB.events))seed();}
+function save(){if(SUPABASE_ON)return;try{localStorage.setItem(KEY,JSON.stringify(DB));}
+  catch(e){toast("Storage is full — try a smaller photo or delete sample events.");}}
+const evById=id=>DB.events.find(e=>e.id===id);
+const guestsOf=id=>DB.guests.filter(g=>g.eventId===id);
+const rsvpsOf=id=>DB.rsvps.filter(r=>r.eventId===id);
+function stats(ev){const g=guestsOf(ev.id),r=rsvpsOf(ev.id);
+  const yes=r.filter(x=>x.status==="yes"),no=r.filter(x=>x.status==="no"),maybe=r.filter(x=>x.status==="maybe");
+  const responded=new Set(r.map(x=>(x.email||"").toLowerCase()).filter(Boolean));
+  const pending=g.filter(x=>!(x.email&&responded.has(x.email.toLowerCase()))).length;
+  return{invited:g.length,yes:yes.length,no:no.length,maybe:maybe.length,pending,
+    headcount:yes.reduce((s,x)=>s+(+x.party||1),0)};}
+function statsHTML(ev){const s=stats(ev),tot=Math.max(1,s.yes+s.no+s.maybe);
+  return `<div class="stats">
+    <div class="stat"><b>${s.invited}</b><span>Invited</span></div>
+    <div class="stat"><b>${s.yes}</b><span>Yes</span></div>
+    <div class="stat"><b>${s.no}</b><span>No</span></div>
+    <div class="stat"><b>${s.maybe}</b><span>Maybe</span></div>
+    <div class="stat"><b>${s.pending}</b><span>Pending</span></div>
+    <div class="stat"><b>${s.headcount}</b><span>Headcount</span></div></div>
+  <div class="bar" role="img" aria-label="RSVP breakdown: ${s.yes} yes, ${s.no} no, ${s.maybe} maybe">
+    <i class="y" style="width:${s.yes/tot*100}%"></i><i class="m" style="width:${s.maybe/tot*100}%"></i><i class="n" style="width:${s.no/tot*100}%"></i></div>`;}
+
+/* ================= Supabase backend (primary) / Demo fallback =================
+   When CONFIG.SUPABASE_URL + SUPABASE_ANON_KEY are filled in, ALL data goes
+   to Supabase (auth, events, guests, rsvps) via the pinned supabase-js CDN
+   client, protected by the RLS policies in supabase-schema.sql.
+   When CONFIG is empty, the app runs in Demo Mode on localStorage so it can
+   be previewed before the Supabase project exists. Column names below match
+   supabase-schema.sql exactly. */
+let sb=null, recoveryMode=false;
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");
+  s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+async function initSupabase(){
+  if(!SUPABASE_ON)return false;
+  try{
+    await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js");
+    sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
+    const{data}=await sb.auth.getSession();
+    setSbUser(data.session&&data.session.user);
+    sb.auth.onAuthStateChange((event,session)=>{setSbUser(session&&session.user);refreshAuthBtn();
+      if(event==="PASSWORD_RECOVERY"){recoveryMode=true;showView("auth");}});
+    if(DB.user)await sbLoadMine();
+    return true;
+  }catch(e){console.error(e);toast("Could not reach Supabase — check CONFIG and connection.");return false;}
+}
+function setSbUser(u){DB.user=u?{id:u.id,email:u.email,
+  name:(u.user_metadata&&u.user_metadata.display_name)||u.email}:null;}
+const mapEvent=r=>({id:r.id,slug:r.slug,title:r.title,host:r.host_name||"",category:r.category||"Birthday",
+  date:r.event_date||"",start:(r.start_time||"").slice(0,5),end:(r.end_time||"").slice(0,5),
+  venue:r.venue||"",address:r.address||"",maps:r.maps_url||"",virtual:r.virtual_url||"",
+  desc:r.description||"",dress:r.dress_code||"",rsvpDeadline:r.rsvp_deadline||"",contact:r.contact||"",
+  templateId:r.template_id||"tpl1",accent:r.accent_color||"",font:r.font_choice||"",
+  photo:r.photo_url||"",status:r.status,sample:false,created:Date.parse(r.created_at)||Date.now(),_sb:true});
+const eventRow=(ev,owner)=>({owner_id:owner,slug:ev.slug,title:ev.title,host_name:ev.host||null,
+  category:ev.category,event_date:ev.date||null,start_time:ev.start||null,end_time:ev.end||null,
+  venue:ev.venue||null,address:ev.address||null,maps_url:ev.maps||null,virtual_url:ev.virtual||null,
+  description:ev.desc||null,dress_code:ev.dress||null,rsvp_deadline:ev.rsvpDeadline||null,
+  contact:ev.contact||null,template_id:ev.templateId,accent_color:ev.accent||null,
+  font_choice:ev.font||null,photo_url:ev.photo||null,status:ev.status});
+const mapGuest=r=>({id:r.id,eventId:r.event_id,name:r.name,email:r.email||"",phone:r.phone||"",group:r.group_name||""});
+const mapRsvp=r=>({id:r.id,eventId:r.event_id,name:r.guest_name,email:r.email||"",status:r.status,
+  party:r.party_size,names:r.attendee_names||"",children:r.children_count,meal:r.meal_preference||"",
+  dietary:r.dietary||"",comment:r.comment||"",created:Date.parse(r.created_at)||Date.now()});
+async function sbLoadMine(){
+  const[ev,gu,rs]=await Promise.all([
+    sb.from("events").select("*").eq("owner_id",DB.user.id).order("created_at",{ascending:false}),
+    sb.from("guests").select("*"),sb.from("rsvps").select("*").order("created_at",{ascending:false})]);
+  if(ev.error){toast("Load failed: "+ev.error.message);return;}
+  DB.events=ev.data.map(mapEvent);
+  const mine=new Set(DB.events.map(e=>e.id));
+  DB.guests=(gu.data||[]).map(mapGuest).filter(g=>mine.has(g.eventId));
+  DB.rsvps=(rs.data||[]).map(mapRsvp).filter(r=>mine.has(r.eventId));
+}
+async function sbSaveEvent(ev){
+  if(!sb)return true;
+  if(DB.user)await sb.from("profiles").upsert({id:DB.user.id,display_name:DB.user.name},{onConflict:"id",ignoreDuplicates:true});
+  if(!DB.user){toast("Sign in first — events are saved to your Supabase account.");showView("auth");return false;}
+  const row=eventRow(ev,DB.user.id);let res;
+  if(ev._sb)res=await sb.from("events").update(row).eq("id",ev.id).select().single();
+  else res=await sb.from("events").insert(row).select().single();
+  if(res.error){toast(res.error.code==="23505"?"That invite link slug is taken — change the title slightly.":"Save failed: "+res.error.message);return false;}
+  const oldId=ev.id;Object.assign(ev,mapEvent(res.data));
+  DB.guests.forEach(g=>{if(g.eventId===oldId)g.eventId=ev.id;});
+  DB.rsvps.forEach(r=>{if(r.eventId===oldId)r.eventId=ev.id;});
+  return true;
+}
+async function sbDeleteEvent(ev){if(!sb||!ev._sb)return true;
+  const{error}=await sb.from("events").delete().eq("id",ev.id);
+  if(error){toast("Delete failed: "+error.message);return false;}return true;}
+async function sbAddGuest(g,quiet){if(!sb)return true;
+  const{data,error}=await sb.from("guests").insert({event_id:g.eventId,name:g.name,
+    email:g.email||null,phone:g.phone||null,group_name:g.group||null}).select().single();
+  if(error){if(!quiet)toast(error.code==="23505"?"That email is already on the guest list.":"Add guest failed: "+error.message);return false;}
+  g.id=data.id;return true;}
+async function sbDeleteGuest(g){if(!sb)return true;
+  const{error}=await sb.from("guests").delete().eq("id",g.id);
+  if(error){toast("Remove failed: "+error.message);return false;}return true;}
+async function sbFetchPublic(slug){if(!sb)return null;
+  const{data,error}=await sb.from("events").select("*").eq("slug",slug)
+    .in("status",["published","cancelled"]).maybeSingle();
+  return error||!data?null:mapEvent(data);}
+async function sbInsertRsvp(r){if(!sb)return true;
+  const{error}=await sb.from("rsvps").insert({event_id:r.eventId,guest_name:r.name,
+    email:r.email||null,status:r.status,party_size:r.party,attendee_names:r.names||null,
+    children_count:r.children,meal_preference:r.meal||null,dietary:r.dietary||null,comment:r.comment||null});
+  if(error){toast("RSVP failed: "+error.message);return false;}return true;}
+
+/* ================= Navigation ================= */
+let currentEventId=null, editingId=null, draftPhoto="";
+function showView(name){
+  $$(".view").forEach(v=>v.classList.remove("active"));
+  const el=$("#view-"+name);if(el)el.classList.add("active");
+  window.scrollTo({top:0});
+  if(name==="home")renderHome();
+  if(name==="templates")renderTemplates();
+  if(name==="dashboard")renderDashboard();
+  if(name==="auth")renderAuth();
+}
+function refreshAuthBtn(){$("#authBtn").textContent=DB.user?("Hi, "+String(DB.user.name||"").split(" ")[0]):"Sign in";}
+const INFO={
+ about:`<p>${esc(CONFIG.BRAND)} is a free invitation platform: pick a design, customize it, share the link anywhere (WhatsApp, email, QR), and collect RSVPs — no subscription for core features.</p><p>It runs on free-tier infrastructure (GitHub Pages + Supabase), so sensible usage limits apply; see the README in the project repo for honest numbers.</p>`,
+ privacy:`<p>Guest names, emails, and RSVP answers are visible only to the event host. Public invite pages show event details the host chose to publish — never the guest list.</p><p>In Demo Mode, data never leaves this browser. When connected to Supabase, data is stored in the host's own Supabase project and protected by Row Level Security.</p>`,
+ terms:`<p>Use ${esc(CONFIG.BRAND)} for lawful events and invitations. Hosts are responsible for the content they publish and for having permission to contact their guests. The service is provided as-is on free-tier infrastructure, without uptime guarantees.</p>`};
+let modalReturnFocus=null;
+function openInfo(k){modalReturnFocus=document.activeElement;
+  $("#modalTitle").textContent={about:"About",privacy:"Privacy Policy",terms:"Terms"}[k];
+  $("#modalBody").innerHTML=INFO[k];$("#modal").classList.add("open");$("#modalClose").focus();}
+function closeModal(){$("#modal").classList.remove("open");
+  if(modalReturnFocus&&modalReturnFocus.focus)modalReturnFocus.focus();}
+
+/* ================= Landing ================= */
+const catIcon=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`;
+function renderHome(){
+  const featured=TEMPLATES.filter((_,i)=>[0,5,9,19,25,30].includes(i));
+  $("#view-home").innerHTML=`
+  <div class="hero">
+    <h1>Celebrate Every Moment.<br><em>Invite Everyone.</em></h1>
+    <p>Beautiful invitations, one shareable link, and RSVPs that manage themselves — free for birthdays, weddings, housewarmings, and everything worth gathering for.</p>
+    <div class="cta-row">
+      <button class="btn" type="button" data-nav="studio">Create Invitation</button>
+      <button class="btn secondary" type="button" data-nav="templates">Browse Designs</button>
+    </div>
+  </div>
+  <section class="block"><h2 class="sec">Popular categories</h2><p class="sub">Start from the occasion — designs for every celebration.</p>
+    <div class="grid">${CATEGORIES.map(c=>`<button class="card cat-card" type="button" data-cat="${esc(c)}">${catIcon(c)}<div>${esc(c)}</div></button>`).join("")}</div></section>
+  <section class="block"><h2 class="sec">Featured designs</h2><p class="sub">${TEMPLATES.length} original templates, all free, all customizable.</p>
+    <div class="grid">${featured.map(t=>tplCard(t)).join("")}</div></section>
+  <section class="block"><h2 class="sec">How it works</h2><p class="sub">From idea to RSVPs in minutes.</p>
+    <div class="steps">
+      <div class="card"><div class="step-num">1</div><h3>Pick a design</h3><p>Choose from ${TEMPLATES.length}+ templates and make it yours with colors, fonts, and a photo.</p></div>
+      <div class="card"><div class="step-num">2</div><h3>Add the details</h3><p>Date, venue, map link, dress code — guests get everything in one beautiful page.</p></div>
+      <div class="card"><div class="step-num">3</div><h3>Share anywhere</h3><p>Send the link on WhatsApp or email, or print the QR code. No app needed for guests.</p></div>
+      <div class="card"><div class="step-num">4</div><h3>Track RSVPs</h3><p>Yes, no, maybe, party size, meal choices — live totals and CSV export for planning.</p></div>
+    </div></section>
+  <section class="block"><h2 class="sec">Why hosts love it</h2><p class="sub">Everything essential, nothing paywalled.</p>
+    <div class="grid">
+      ${[["Free core, forever","Creating, sharing, and RSVPs never require a subscription."],
+         ["Guests need no account","One tap from WhatsApp to RSVP — name, party size, done."],
+         ["Private by design","Guest lists and RSVP details are visible only to the host."],
+         ["Calendar-ready","Add to Google Calendar or download an .ics file in one tap."],
+         ["Guest management","CSV import/export, groups, dedupe, and pending tracking."],
+         ["Mobile-first","Designed for the phone your guests actually open links on."]]
+        .map(f=>`<div class="card"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("")}
+    </div></section>
+  <section class="block center"><h2 class="sec">Ready to celebrate?</h2>
+    <p class="sub">Your first invitation takes about two minutes.</p>
+    <button class="btn" type="button" data-nav="studio">Create Invitation — Free</button></section>`;
+}
+function tplCard(t){
+  const demo={title:t.category==="Wedding"?"Emma & Liam":t.category==="Kids"?"Mia Turns 6":"You're Invited",
+    host:"",date:"",start:"",templateId:t.id,accent:"",font:t.font,photo:""};
+  return `<button class="tpl-card" type="button" data-tpl="${esc(t.id)}" aria-label="Use ${esc(t.name)} template">
+    ${artHTML(demo)}<span class="tpl-meta"><b>${esc(t.name)}</b><span>${esc(t.category)}</span></span></button>`;
+}
+let tplFilter={q:"",cat:"All"};
+function renderTemplates(){
+  const list=TEMPLATES.filter(t=>(tplFilter.cat==="All"||t.category===tplFilter.cat)&&
+    (t.name+" "+t.category).toLowerCase().includes(tplFilter.q.toLowerCase()));
+  $("#view-templates").innerHTML=`
+  <section class="block"><h2 class="sec">Invitation designs</h2>
+  <p class="sub">${TEMPLATES.length} original designs — pick one to start creating.</p>
+  <div class="toolbar">
+    <input type="search" id="tplSearch" placeholder="Search designs…" aria-label="Search designs" value="${esc(tplFilter.q)}">
+    <select id="tplCat" aria-label="Filter by category">
+      ${["All",...CATEGORIES].map(c=>`<option ${c===tplFilter.cat?"selected":""}>${esc(c)}</option>`).join("")}
+    </select></div>
+  ${list.length?`<div class="grid">${list.map(tplCard).join("")}</div>`
+    :`<div class="empty">No designs match that search. Try another category.</div>`}
+  </section>`;
+  $("#tplSearch").addEventListener("input",e=>{tplFilter.q=e.target.value;
+    const pos=e.target.selectionStart;renderTemplates();
+    const s=$("#tplSearch");s.focus();s.setSelectionRange(pos,pos);});
+  $("#tplCat").addEventListener("change",e=>{tplFilter.cat=e.target.value;renderTemplates();});
+}
+
+/* ================= Creation studio ================= */
+function blankEvent(tplId){return{id:uid(),slug:"",title:"",host:DB.user?DB.user.name:"",category:"Birthday",
+  date:"",start:"",end:"",venue:"",address:"",maps:"",virtual:"",desc:"",dress:"",rsvpDeadline:"",
+  contact:DB.user?DB.user.email:"",templateId:tplId||"tpl1",accent:"",font:"",photo:"",
+  status:"draft",sample:false,created:Date.now()};}
+function openStudio(ev){
+  if(SUPABASE_ON&&!DB.user){toast("Sign in first — your invitations are saved to your account.");showView("auth");return;}
+  editingId=ev&&ev.id;const e=ev||blankEvent();draftPhoto=e.photo||"";
+  const f=(id,label,val,type,extra)=>`<div class="field"><label for="f_${id}">${label}</label>
+    <input id="f_${id}" type="${type||"text"}" value="${esc(val||"")}" ${extra||""}></div>`;
+  $("#view-studio").innerHTML=`
+  <section class="block"><h2 class="sec">${editingId?"Edit invitation":"Create invitation"}</h2>
+  <p class="sub">${SUPABASE_ON?"Saved to your Supabase account.":"Demo Mode: saved in this browser only."} Preview updates live.</p>
+  <form id="studioForm" novalidate><div class="studio">
+    <div>
+      ${f("title","Event title *",e.title,"text",'required placeholder="e.g. Maya Turns 30!"')}
+      <div class="row2">${f("host","Host name",e.host)}
+        <div class="field"><label for="f_category">Category</label>
+          <select id="f_category">${CATEGORIES.map(c=>`<option ${c===e.category?"selected":""}>${esc(c)}</option>`).join("")}</select></div></div>
+      <div class="row2">${f("date","Event date *",e.date,"date",'required')}${f("rsvpDeadline","RSVP deadline",e.rsvpDeadline,"date")}</div>
+      <div class="row2">${f("start","Start time",e.start,"time")}${f("end","End time",e.end,"time")}</div>
+      ${f("venue","Venue name",e.venue,"text",'placeholder="e.g. Sunshine Community Hall"')}
+      ${f("address","Address",e.address,"text",'placeholder="Street, City, State"')}
+      ${f("maps","Google Maps link <span class=hint>(blank = auto from address)</span>",e.maps,"url",'placeholder="https://maps.google.com/…"')}
+      ${f("virtual","Virtual meeting link",e.virtual,"url",'placeholder="https://…"')}
+      <div class="field"><label for="f_desc">Description</label>
+        <textarea id="f_desc" rows="4" placeholder="What should guests know?">${esc(e.desc)}</textarea></div>
+      <div class="row2">${f("dress","Dress code",e.dress)}${f("contact","Contact (email/phone)",e.contact)}</div>
+      <div class="row2">
+        <div class="field"><label for="f_template">Template</label>
+          <select id="f_template">${TEMPLATES.map(t=>`<option value="${esc(t.id)}" ${t.id===e.templateId?"selected":""}>${esc(t.name)} — ${esc(t.category)}</option>`).join("")}</select></div>
+        <div class="field"><label for="f_font">Font</label>
+          <select id="f_font">
+            <option value="">Template default</option>
+            ${[["font-serif","Elegant Serif"],["font-script","Script"],["font-modern","Modern"],["font-display","Playful"]]
+              .map(o=>`<option value="${o[0]}" ${o[0]===e.font?"selected":""}>${o[1]}</option>`).join("")}
+          </select></div></div>
+      <div class="row2">
+        <div class="field"><label for="f_accent">Accent color</label>
+          <input id="f_accent" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(e.accent||"")?esc(e.accent):esc(tplById(e.templateId).c1)}"></div>
+        <div class="field"><label for="f_photo">Photo <span class="hint">(optional, auto-compressed)</span></label>
+          <input id="f_photo" type="file" accept="image/*"></div></div>
+      <div class="cta-row" style="justify-content:flex-start">
+        <button class="btn secondary" type="submit" data-save="draft">Save draft</button>
+        <button class="btn" type="submit" data-save="published">Publish &amp; get link</button>
+      </div>
+      <p class="sub mt" id="studioErr" role="alert"></p>
+    </div>
+    <div class="sticky"><h3>Live preview</h3><div id="preview"></div>
+      <p class="sub mt">This is the artwork guests see at the top of your invite page.</p></div>
+  </div></form></section>`;
+  const read=()=>({id:e.id,slug:e.slug,title:$("#f_title").value.trim(),host:$("#f_host").value.trim(),
+    category:$("#f_category").value,date:$("#f_date").value,start:$("#f_start").value,end:$("#f_end").value,
+    venue:$("#f_venue").value.trim(),address:$("#f_address").value.trim(),maps:$("#f_maps").value.trim(),
+    virtual:$("#f_virtual").value.trim(),desc:$("#f_desc").value.trim(),dress:$("#f_dress").value.trim(),
+    rsvpDeadline:$("#f_rsvpDeadline").value,contact:$("#f_contact").value.trim(),
+    templateId:$("#f_template").value,font:$("#f_font").value,accent:$("#f_accent").value,
+    photo:draftPhoto,status:e.status,sample:false,created:e.created,_sb:e._sb});
+  let accentDirty=Boolean(e.accent);
+  $("#f_accent").addEventListener("input",()=>accentDirty=true);
+  $("#f_template").addEventListener("change",()=>{if(!accentDirty)$("#f_accent").value=tplById($("#f_template").value).c1;});
+  const preview=()=>{const d=read();if(!accentDirty)d.accent="";$("#preview").innerHTML=artHTML(d,"portrait");};
+  $("#studioForm").addEventListener("input",preview);preview();
+  $("#f_photo").addEventListener("change",ev2=>{
+    const file=ev2.target.files[0];if(!file)return;
+    if(!file.type.startsWith("image/")){toast("Please choose an image file.");return;}
+    if(file.size>15*1024*1024){toast("That photo is over 15 MB — please choose a smaller one.");return;}
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{const max=900,sc=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      draftPhoto=c.toDataURL("image/jpeg",0.78);URL.revokeObjectURL(url);
+      if(draftPhoto.length>700000)toast("Photo is large — it may exceed free storage. A smaller image works better.");
+      preview();};
+    img.onerror=()=>{URL.revokeObjectURL(url);toast("Could not read that image.");};
+    img.src=url;});
+  let saveAs="draft";
+  $$("#studioForm [data-save]").forEach(b=>b.addEventListener("click",()=>saveAs=b.dataset.save));
+  $("#studioForm").addEventListener("submit",async ev2=>{
+    ev2.preventDefault();const data=read();if(!accentDirty)data.accent="";const err=$("#studioErr");
+    if(!data.title){err.textContent="Please add an event title.";$("#f_title").focus();return;}
+    if(!data.date){err.textContent="Please pick the event date.";$("#f_date").focus();return;}
+    if(data.rsvpDeadline&&data.rsvpDeadline>data.date){err.textContent="RSVP deadline can't be after the event date.";return;}
+    if(data.end&&data.start&&data.end<=data.start){err.textContent="End time should be after start time.";return;}
+    if(data.maps&&!safeUrl(data.maps)){err.textContent="Maps link must be a valid https:// URL.";return;}
+    if(data.virtual&&!safeUrl(data.virtual)){err.textContent="Virtual link must be a valid https:// URL.";return;}
+    err.textContent="";data.status=saveAs;
+    if(!data.slug)data.slug=slugify(data.title)+"-"+slugSuffix();
+    const existing=evById(data.id);
+    if(existing)Object.assign(existing,data);else DB.events.unshift(data);
+    const saved=evById(data.id);
+    if(!(await sbSaveEvent(saved))){save();return;}
+    save();editingId=saved.id;
+    toast(saveAs==="published"?"Published! Your invite link is ready.":"Draft saved.");
+    openEvent(saved.id);showView("event");
+  });
+  showView("studio");
+}
+
+/* ================= Dashboard ================= */
+function renderDashboard(){
+  const list=DB.events;
+  $("#view-dashboard").innerHTML=`
+  <section class="block"><h2 class="sec">My Events</h2>
+  <p class="sub">${SUPABASE_ON?(DB.user?"Your events from Supabase.":"Sign in to see your events."):"Demo Mode events stored in this browser."}</p>
+  <p><button class="btn" type="button" data-nav="studio">+ Create Invitation</button></p>
+  ${list.length?`<div class="grid">${list.map(ev=>`
+    <article class="card" style="padding:0;overflow:hidden">
+      ${artHTML(ev)}
+      <div style="padding:16px">
+        <span class="chip ${esc(ev.status)}">${esc(ev.status)}</span>
+        ${ev.sample?'<span class="chip sample">sample</span>':""}
+        <h3 style="margin:8px 0 2px">${esc(ev.title)}</h3>
+        <p class="sub" style="margin:0">${fmtDate(ev.date)}${ev.start?" · "+fmtTime(ev.start):""}</p>
+        ${statsHTML(ev)}
+        <div class="cta-row" style="justify-content:flex-start">
+          <button class="btn small" type="button" data-open="${esc(ev.id)}">Manage</button>
+          <button class="btn small ghost" type="button" data-edit="${esc(ev.id)}">Edit</button>
+          <button class="btn small ghost" type="button" data-dup="${esc(ev.id)}">Duplicate</button>
+          <button class="btn small danger" type="button" data-del="${esc(ev.id)}">Delete</button>
+        </div>
+      </div></article>`).join("")}</div>`
+  :`<div class="empty"><h3>No events yet</h3><p>Create your first invitation — it takes about two minutes.</p>
+     <button class="btn" type="button" data-nav="studio">Create Invitation</button></div>`}
+  </section>`;
+}
+async function duplicateEvent(id){const ev=evById(id);if(!ev)return;
+  const copy=JSON.parse(JSON.stringify(ev));copy.id=uid();copy._sb=false;copy.sample=false;
+  copy.title=ev.title+" (copy)";copy.status="draft";
+  copy.slug=slugify(copy.title)+"-"+slugSuffix();copy.created=Date.now();
+  DB.events.unshift(copy);
+  if(sb&&!(await sbSaveEvent(copy))){DB.events=DB.events.filter(e=>e.id!==copy.id);renderDashboard();return;}
+  save();renderDashboard();toast("Duplicated as a draft.");}
+async function deleteEvent(id){const ev=evById(id);if(!ev)return;
+  if(!confirm(`Delete "${ev.title}" and its guests/RSVPs? This can't be undone.`))return;
+  if(!(await sbDeleteEvent(ev)))return;
+  DB.events=DB.events.filter(e=>e.id!==id);
+  DB.guests=DB.guests.filter(g=>g.eventId!==id);
+  DB.rsvps=DB.rsvps.filter(r=>r.eventId!==id);
+  save();showView("dashboard");toast("Event deleted.");}
+
+/* ================= Event detail: guests + RSVPs ================= */
+function openEvent(id){currentEventId=id;renderEvent();}
+function renderEvent(){
+  const ev=evById(currentEventId);if(!ev){showView("dashboard");return;}
+  const guests=guestsOf(ev.id),rsvps=rsvpsOf(ev.id),link=shareUrl(ev);
+  $("#view-event").innerHTML=`
+  <section class="block">
+    <p><button class="btn small ghost" type="button" data-nav="dashboard">← My Events</button></p>
+    <div class="detail-grid"><div>
+      ${artHTML(ev)}
+      <h2 class="sec mt">${esc(ev.title)}</h2>
+      <span class="chip ${esc(ev.status)}">${esc(ev.status)}</span>
+      ${ev.sample?'<span class="chip sample">sample — delete anytime</span>':""}
+      <dl class="kv mt">
+        <dt>When</dt><dd>${fmtDate(ev.date)}${ev.start?" · "+fmtTime(ev.start):""}${ev.end?" – "+fmtTime(ev.end):""}</dd>
+        ${ev.venue||ev.address?`<dt>Where</dt><dd>${esc([ev.venue,ev.address].filter(Boolean).join(", "))}</dd>`:""}
+        ${ev.rsvpDeadline?`<dt>RSVP by</dt><dd>${fmtDate(ev.rsvpDeadline)}</dd>`:""}
+        ${ev.dress?`<dt>Dress code</dt><dd>${esc(ev.dress)}</dd>`:""}
+      </dl>
+      ${ev.desc?`<p>${esc(ev.desc)}</p>`:""}
+      <div class="cta-row mt" style="justify-content:flex-start">
+        <button class="btn small" type="button" data-edit="${esc(ev.id)}">Edit</button>
+        <a class="btn small secondary" href="?e=${encodeURIComponent(ev.slug)}" target="_blank" rel="noopener noreferrer">View invite page</a>
+        ${ev.status!=="cancelled"?`<button class="btn small danger" type="button" id="cancelEv">Cancel event</button>`:""}
+      </div>
+      <div class="card mt"><h3>Share this invitation</h3>
+        ${ev.status==="draft"?`<p class="sub">Publish first — draft links aren't visible to guests.</p>`:""}
+        <div class="field"><label for="shareLink">Invite link</label>
+          <input id="shareLink" readonly value="${esc(link)}"></div>
+        <div class="share-row" style="justify-content:flex-start">${shareButtons(ev)}</div>
+        <div class="qr" id="qrBox" aria-label="QR code for invite link"></div>
+      </div>
+    </div><div>
+      <div class="card"><h3>RSVP summary</h3>${statsHTML(ev)}
+        <button class="btn small ghost" type="button" id="exportRsvps">Export RSVPs (CSV)</button></div>
+      <div class="card mt"><h3>Guests (${guests.length})</h3>
+        <form id="guestForm">
+          <div class="row2">
+            <div class="field"><label for="g_name">Name *</label><input id="g_name" required></div>
+            <div class="field"><label for="g_email">Email</label><input id="g_email" type="email"></div></div>
+          <div class="row2">
+            <div class="field"><label for="g_phone">Phone</label><input id="g_phone" type="tel"></div>
+            <div class="field"><label for="g_group">Group</label><input id="g_group" placeholder="Family / Friends"></div></div>
+          <button class="btn small" type="submit">Add guest</button>
+        </form>
+        <div class="toolbar">
+          <button class="btn small ghost" type="button" id="importBtn">Import CSV</button>
+          <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+          <button class="btn small ghost" type="button" id="exportGuests">Export guests</button>
+        </div>
+        <p class="sub">CSV columns: name,email,phone,group (header row optional). Duplicates by email are skipped.</p>
+        ${guests.length?`<div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Group</th><th></th></tr></thead>
+          <tbody>${guests.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.email)}</td><td>${esc(g.group)}</td>
+            <td><button class="btn small danger" type="button" data-rmguest="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">Remove</button></td></tr>`).join("")}
+          </tbody></table></div>`:`<div class="empty">No guests yet. Add them above or import a CSV.</div>`}
+      </div>
+      <div class="card mt"><h3>Responses (${rsvps.length})</h3>
+        ${rsvps.length?`<div class="tablewrap"><table><thead><tr><th>Guest</th><th>Reply</th><th>Party</th><th>Notes</th></tr></thead>
+          <tbody>${rsvps.map(r=>`<tr><td><b>${esc(r.name)}</b><br>${esc(r.email)}</td>
+            <td><span class="chip ${r.status==="yes"?"published":r.status==="no"?"cancelled":"sample"}">${esc(r.status)}</span></td>
+            <td>${esc(r.party)}${+r.children?` (+${esc(r.children)} kids)`:""}<br>${esc(r.names)}</td>
+            <td>${esc([r.meal,r.dietary,r.comment].filter(Boolean).join(" · "))}</td></tr>`).join("")}
+          </tbody></table></div>`
+        :`<div class="empty">No RSVPs yet. Share the invite link to get responses.</div>`}
+      </div>
+    </div></div>
+  </section>`;
+  drawQR(link);wireShare(ev);
+  const cancelBtn=$("#cancelEv");
+  if(cancelBtn)cancelBtn.addEventListener("click",async()=>{
+    if(!confirm("Cancel this event? Guests will see a cancelled notice."))return;
+    ev.status="cancelled";if(await sbSaveEvent(ev)){save();renderEvent();toast("Event cancelled.");}});
+  $("#guestForm").addEventListener("submit",async e=>{e.preventDefault();
+    await addGuest(ev,{name:$("#g_name").value.trim(),email:$("#g_email").value.trim(),
+      phone:$("#g_phone").value.trim(),group:$("#g_group").value.trim()});});
+  $("#importBtn").addEventListener("click",()=>$("#csvFile").click());
+  $("#csvFile").addEventListener("change",async e=>{
+    const file=e.target.files[0];if(!file)return;
+    if(file.size>2*1024*1024){toast("CSV is over 2 MB — split it into smaller files.");return;}
+    const rows=parseCSV(await file.text()).slice(0,1001);let added=0,skipped=0;
+    for(const row of rows){
+      if(/name/i.test(row[0]||"")&&/email/i.test(row[1]||""))continue;
+      const ok=await addGuest(ev,{name:(row[0]||"").trim(),email:(row[1]||"").trim(),
+        phone:(row[2]||"").trim(),group:(row[3]||"").trim()},true);
+      ok?added++:skipped++;}
+    save();renderEvent();toast(`Imported ${added} guest(s)${skipped?", skipped "+skipped+" duplicate/blank":""}.`);});
+  $("#exportGuests").addEventListener("click",()=>{
+    download(ev.slug+"-guests.csv","name,email,phone,group\n"+
+      guests.map(g=>[g.name,g.email,g.phone,g.group].map(csvCell).join(",")).join("\n"),"text/csv");});
+  $("#exportRsvps").addEventListener("click",()=>{
+    download(ev.slug+"-rsvps.csv","name,email,status,party_size,attendee_names,children,meal,dietary,comment\n"+
+      rsvps.map(r=>[r.name,r.email,r.status,r.party,r.names,r.children,r.meal,r.dietary,r.comment].map(csvCell).join(",")).join("\n"),"text/csv");});
+  $$("[data-rmguest]").forEach(b=>b.addEventListener("click",async()=>{
+    const g=DB.guests.find(x=>x.id===b.dataset.rmguest);if(!g)return;
+    if(!(await sbDeleteGuest(g)))return;
+    DB.guests=DB.guests.filter(x=>x.id!==g.id);save();renderEvent();toast("Guest removed.");}));
+}
+async function addGuest(ev,data,quiet){
+  if(!data.name){if(!quiet)toast("Guest name is required.");return false;}
+  if(data.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
+    if(!quiet)toast("That guest email doesn't look valid.");return false;}
+  if(data.email&&guestsOf(ev.id).some(g=>g.email.toLowerCase()===data.email.toLowerCase())){
+    if(!quiet)toast("That email is already on the guest list.");return false;}
+  const g={id:uid(),eventId:ev.id,...data};
+  if(!(await sbAddGuest(g,quiet)))return false;
+  DB.guests.push(g);save();
+  if(!quiet){renderEvent();toast("Guest added.");}
+  return true;
+}
+function shareButtons(ev){
+  const link=shareUrl(ev),text=`You're invited: ${ev.title} — ${fmtDate(ev.date)}`;
+  return `
+  <a class="btn small" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(text+" "+link)}">WhatsApp</a>
+  <a class="btn small ghost" href="mailto:?subject=${encodeURIComponent("Invitation: "+ev.title)}&body=${encodeURIComponent(text+"\n"+link)}">Email</a>
+  <button class="btn small ghost" type="button" data-copy>Copy link</button>
+  ${navigator.share?`<button class="btn small ghost" type="button" data-native>Share…</button>`:""}`;
+}
+function wireShare(ev){
+  const link=shareUrl(ev);
+  $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(link);toast("Invite link copied.");}
+    catch(e){prompt("Copy your invite link:",link);}}));
+  $$("[data-native]").forEach(b=>b.addEventListener("click",()=>
+    navigator.share({title:ev.title,text:"You're invited: "+ev.title,url:link}).catch(()=>{})));
+}
+function drawQR(link){const box=$("#qrBox");if(!box)return;
+  if(window.QRCode){box.innerHTML="";new QRCode(box,{text:link,width:160,height:160});}
+  else box.innerHTML=`<p class="sub">QR code unavailable offline — share the link above.</p>`;}
+
+/* ================= Public invite page ================= */
+let countdownTimer=null;
+function calLinks(ev){
+  const dt=(d,t)=>d.replace(/-/g,"")+"T"+(t||"12:00").replace(":","")+"00";
+  const plusHour=t=>{const[h,m]=(t||"12:00").split(":").map(Number);
+    return String(Math.min(23,h+1)).padStart(2,"0")+":"+String(m||0).padStart(2,"0");};
+  const start=dt(ev.date,ev.start),end=dt(ev.date,ev.end||plusHour(ev.start));
+  const icsEsc=s=>String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r\n|\n|\r/g,"\\n");
+  const g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(ev.title)
+    +"&dates="+start+"/"+end+"&details="+encodeURIComponent(ev.desc||"")
+    +"&location="+encodeURIComponent([ev.venue,ev.address].filter(Boolean).join(", "));
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Send Invite//EN","BEGIN:VEVENT",
+    "UID:"+icsEsc(ev.slug)+"@send-invite.github.io","DTSTAMP:"+stamp,"DTSTART:"+start,"DTEND:"+end,
+    "SUMMARY:"+icsEsc(ev.title),
+    "LOCATION:"+icsEsc([ev.venue,ev.address].filter(Boolean).join(", ")),
+    "DESCRIPTION:"+icsEsc(ev.desc||""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  return{g,ics};
+}
+async function renderPublic(slug){
+  showView("public");
+  let ev=DB.events.find(e=>e.slug===slug&&e.status!=="draft");
+  if(!ev&&sb)ev=await sbFetchPublic(slug);
+  const el=$("#view-public");
+  if(!ev){el.innerHTML=`<section class="block"><div class="empty">
+    <h2>Invitation not found</h2><p>This link may be a draft, deleted, or mistyped. Ask your host for a fresh link.</p>
+    <p><a class="btn" href="./">Go to ${esc(CONFIG.BRAND)}</a></p></div></section>`;return;}
+  document.title=ev.title+" — "+CONFIG.BRAND;
+  const cancelled=ev.status==="cancelled",maps=mapsLink(ev),cal=calLinks(ev);
+  const deadlinePassed=(ev.rsvpDeadline&&new Date(ev.rsvpDeadline+"T23:59:59")<new Date())
+    ||(ev.date&&new Date(ev.date+"T23:59:59")<new Date());
+  el.innerHTML=`
+  <section class="block" style="max-width:760px;margin:auto">
+    ${artHTML(ev,"portrait")}
+    <h2 class="sec center mt">${esc(ev.title)}</h2>
+    ${ev.host?`<p class="sub center">Hosted by ${esc(ev.host)}</p>`:""}
+    ${cancelled?`<div class="empty" role="alert"><h3>This event has been cancelled.</h3><p>Please contact your host for details.</p></div>`:""}
+    <div class="countdown" id="countdown" aria-label="Countdown to event"></div>
+    <div class="card"><dl class="kv">
+      <dt>When</dt><dd>${fmtDate(ev.date)}${ev.start?" · "+fmtTime(ev.start):""}${ev.end?" – "+fmtTime(ev.end):""}</dd>
+      ${ev.venue||ev.address?`<dt>Where</dt><dd>${esc([ev.venue,ev.address].filter(Boolean).join(", "))}
+        ${maps?`<br><a href="${esc(maps)}" target="_blank" rel="noopener noreferrer">Get directions</a>`:""}</dd>`:""}
+      ${safeUrl(ev.virtual)?`<dt>Join online</dt><dd><a href="${esc(safeUrl(ev.virtual))}" target="_blank" rel="noopener noreferrer">${esc(ev.virtual)}</a></dd>`:""}
+      ${ev.dress?`<dt>Dress code</dt><dd>${esc(ev.dress)}</dd>`:""}
+      ${ev.rsvpDeadline?`<dt>RSVP by</dt><dd>${fmtDate(ev.rsvpDeadline)}</dd>`:""}
+      ${ev.contact?`<dt>Contact</dt><dd>${esc(ev.contact)}</dd>`:""}
+    </dl>
+    ${ev.desc?`<p>${esc(ev.desc)}</p>`:""}
+    <div class="share-row">
+      <a class="btn small" href="${esc(cal.g)}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+      <button class="btn small ghost" type="button" id="icsBtn">Download .ics (Apple/Outlook)</button>
+    </div></div>
+    ${cancelled?"":`<div class="card mt"><h3>RSVP</h3>
+    ${deadlinePassed?`<p class="sub">RSVPs are closed for this event — contact your host directly.</p>`:`
+    <form id="rsvpForm">
+      <div class="radio-cards" role="radiogroup" aria-label="Will you attend?">
+        <label><input type="radio" name="status" value="yes" checked>Yes, I'll attend</label>
+        <label><input type="radio" name="status" value="maybe">Maybe</label>
+        <label><input type="radio" name="status" value="no">Can't make it</label>
+      </div>
+      <div class="row2 mt">
+        <div class="field"><label for="r_name">Your name *</label><input id="r_name" required maxlength="120" autocomplete="name"></div>
+        <div class="field"><label for="r_email">Email</label><input id="r_email" type="email" maxlength="254" autocomplete="email"></div></div>
+      <div class="row2">
+        <div class="field"><label for="r_party">Party size (incl. you)</label>
+          <input id="r_party" type="number" min="1" max="20" value="1"></div>
+        <div class="field"><label for="r_children">Children attending</label>
+          <input id="r_children" type="number" min="0" max="20" value="0"></div></div>
+      <div class="field"><label for="r_names">Names of everyone attending</label><input id="r_names" maxlength="500"></div>
+      <div class="row2">
+        <div class="field"><label for="r_meal">Meal preference</label>
+          <select id="r_meal"><option value="">No preference</option><option>Vegetarian</option>
+          <option>Non-vegetarian</option><option>Vegan</option><option>Kids meal</option></select></div>
+        <div class="field"><label for="r_dietary">Dietary restrictions / allergies</label><input id="r_dietary" maxlength="300"></div></div>
+      <div class="field"><label for="r_comment">Message to host</label><textarea id="r_comment" rows="3" maxlength="1000"></textarea></div>
+      <button class="btn" type="submit">Send RSVP</button>
+      <p class="sub mt" id="rsvpMsg" role="status"></p>
+    </form>`}</div>`}
+    <div class="card mt center"><h3>Share this invitation</h3>
+      <div class="share-row">${shareButtons(ev)}</div>
+      <div class="qr" id="qrBox"></div></div>
+    <p class="center sub">Made with <a href="./">${esc(CONFIG.BRAND)}</a> — free invitations &amp; RSVPs.</p>
+  </section>`;
+  drawQR(shareUrl(ev));wireShare(ev);
+  $("#icsBtn").addEventListener("click",()=>download(ev.slug+".ics",cal.ics,"text/calendar"));
+  const target=new Date(ev.date+"T"+(ev.start||"12:00")+":00");
+  const tick=()=>{const box=$("#countdown");if(!box){clearInterval(countdownTimer);return;}
+    let diff=target-new Date();
+    if(diff<=0){box.innerHTML=`<div><b>Today</b><span>See you there</span></div>`;clearInterval(countdownTimer);return;}
+    const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+    box.innerHTML=[[d,"Days"],[h,"Hours"],[m,"Mins"],[s,"Secs"]]
+      .map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");};
+  clearInterval(countdownTimer);tick();countdownTimer=setInterval(tick,1000);
+  const form=$("#rsvpForm");
+  if(form)form.addEventListener("submit",async e=>{e.preventDefault();
+    const submitBtn=form.querySelector('button[type="submit"]');if(submitBtn.disabled)return;submitBtn.disabled=true;
+    const r={id:uid(),eventId:ev.id,name:$("#r_name").value.trim(),email:$("#r_email").value.trim(),
+      status:form.querySelector('input[name="status"]:checked').value,
+      party:Math.min(20,Math.max(1,+$("#r_party").value||1)),
+      children:Math.min(20,Math.max(0,+$("#r_children").value||0)),
+      names:$("#r_names").value.trim(),meal:$("#r_meal").value,
+      dietary:$("#r_dietary").value.trim(),comment:$("#r_comment").value.trim(),created:Date.now()};
+    if(!r.name){$("#rsvpMsg").textContent="Please add your name.";submitBtn.disabled=false;return;}
+    if(!(await sbInsertRsvp(r))){$("#rsvpMsg").textContent="Something went wrong — please try again.";submitBtn.disabled=false;return;}
+    DB.rsvps.unshift(r);save();
+    form.innerHTML=`<div class="empty"><h3>Thank you, ${esc(r.name.split(" ")[0])}!</h3>
+      <p>Your RSVP (${esc(r.status)}) was sent to your host.</p></div>`;
+    toast("RSVP sent.");});
+}
+
+/* ================= Auth ================= */
+function renderAuth(){
+  const el=$("#view-auth");
+  if(recoveryMode&&sb){el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
+    <div class="card"><h2>Set a new password</h2>
+    <form id="recoveryForm">
+      <div class="field"><label for="new_pass">New password *</label>
+        <input id="new_pass" type="password" required minlength="6" autocomplete="new-password"></div>
+      <button class="btn" type="submit">Save password</button>
+      <p class="sub mt" id="recoveryMsg" role="status"></p>
+    </form></div></section>`;
+    $("#recoveryForm").addEventListener("submit",async e=>{e.preventDefault();
+      const{error}=await sb.auth.updateUser({password:$("#new_pass").value});
+      if(error){$("#recoveryMsg").textContent=error.message;return;}
+      recoveryMode=false;await sbLoadMine();refreshAuthBtn();
+      toast("Password updated.");showView("dashboard");});
+    return;}
+  if(DB.user){el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
+    <div class="card center"><h2>Signed in</h2>
+    <p>${esc(DB.user.name)}<br><span class="sub">${esc(DB.user.email)}</span></p>
+    <p class="sub">${SUPABASE_ON?"Connected to Supabase — your events sync across devices.":"Demo account — stored only in this browser."}</p>
+    <div class="cta-row"><button class="btn" type="button" data-nav="dashboard">My Events</button>
+    <button class="btn secondary" type="button" id="logoutBtn">Log out</button></div></div></section>`;
+    $("#logoutBtn").addEventListener("click",async()=>{
+      if(sb)await sb.auth.signOut();
+      DB.user=null;if(sb){DB.events=[];DB.guests=[];DB.rsvps=[];}
+      save();refreshAuthBtn();showView("home");toast("Logged out.");});
+    return;}
+  el.innerHTML=`<section class="block" style="max-width:520px;margin:auto">
+    <div class="card"><h2>${SUPABASE_ON?"Sign in":"Demo account"}</h2>
+    <p class="sub">${SUPABASE_ON?"Your events, guests, and RSVPs live in Supabase."
+      :"Demo Mode: this creates a local profile in this browser only — no password, no server. Connect Supabase for real accounts."}
+      You can also <button type="button" data-nav="studio" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0">create as a guest</button>.</p>
+    <form id="authForm">
+      <div class="field"><label for="a_name">Name <span class="hint">(new accounts)</span></label>
+        <input id="a_name" autocomplete="name"></div>
+      <div class="field"><label for="a_email">Email *</label>
+        <input id="a_email" type="email" required autocomplete="email"></div>
+      ${SUPABASE_ON?`<div class="field"><label for="a_pass">Password *</label>
+        <input id="a_pass" type="password" required minlength="6" autocomplete="current-password"></div>`:""}
+      <div class="cta-row" style="justify-content:flex-start">
+        <button class="btn" type="submit" data-mode="login">${SUPABASE_ON?"Log in":"Continue"}</button>
+        ${SUPABASE_ON?`<button class="btn secondary" type="submit" data-mode="signup">Sign up</button>
+        <button class="btn ghost" type="button" id="forgotBtn">Forgot password</button>`:""}
+      </div>
+      <p class="sub mt" id="authMsg" role="status"></p>
+    </form></div></section>`;
+  let mode="login";
+  $$("#authForm [data-mode]").forEach(b=>b.addEventListener("click",()=>mode=b.dataset.mode));
+  const forgot=$("#forgotBtn");
+  if(forgot)forgot.addEventListener("click",async()=>{
+    const email=$("#a_email").value.trim();
+    if(!email){$("#authMsg").textContent="Enter your email first, then tap Forgot password.";return;}
+    const{error}=await sb.auth.resetPasswordForEmail(email,
+      {redirectTo:location.origin+location.pathname});
+    $("#authMsg").textContent=error?error.message:"Password reset email sent — check your inbox.";});
+  $("#authForm").addEventListener("submit",async e=>{e.preventDefault();
+    const name=$("#a_name").value.trim(),email=$("#a_email").value.trim(),msg=$("#authMsg");
+    if(!SUPABASE_ON){DB.user={id:"demo",name:name||email.split("@")[0],email};
+      save();refreshAuthBtn();toast("Welcome, "+DB.user.name+" (demo account).");showView("dashboard");return;}
+    const pass=$("#a_pass").value;
+    if(mode==="signup"){
+      const{data,error}=await sb.auth.signUp({email,password:pass,
+        options:{data:{display_name:name||email.split("@")[0]},
+                 emailRedirectTo:location.origin+location.pathname}});
+      if(error){msg.textContent=error.message;return;}
+      if(!data.session){msg.textContent="Account created — check your email to confirm, then log in.";return;}
+    }else{
+      const{error}=await sb.auth.signInWithPassword({email,password:pass});
+      if(error){msg.textContent=error.message;return;}
+    }
+    const{data}=await sb.auth.getSession();setSbUser(data.session&&data.session.user);
+    await sbLoadMine();refreshAuthBtn();toast("Welcome back!");showView("dashboard");});
+}
+
+/* ================= Global wiring + init ================= */
+document.addEventListener("click",e=>{
+  const nav=e.target.closest("[data-nav]");
+  if(nav){const v=nav.dataset.nav;
+    if(v==="studio")openStudio(null);else showView(v);return;}
+  const cat=e.target.closest("[data-cat]");
+  if(cat){tplFilter={q:"",cat:cat.dataset.cat};showView("templates");return;}
+  const tpl=e.target.closest("[data-tpl]");
+  if(tpl){const t=tplById(tpl.dataset.tpl),ev=blankEvent(t.id);
+    ev.category=t.category;ev.font=t.font;openStudio(ev);return;}
+  const open=e.target.closest("[data-open]");
+  if(open){openEvent(open.dataset.open);showView("event");return;}
+  const edit=e.target.closest("[data-edit]");
+  if(edit){const ev=evById(edit.dataset.edit);if(ev)openStudio(ev);return;}
+  const dup=e.target.closest("[data-dup]");
+  if(dup){duplicateEvent(dup.dataset.dup);return;}
+  const del=e.target.closest("[data-del]");
+  if(del){deleteEvent(del.dataset.del);return;}
+  const info=e.target.closest("[data-info]");
+  if(info)openInfo(info.dataset.info);
+});
+$("#modalClose").addEventListener("click",closeModal);
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+document.addEventListener("keydown",e=>{
+  if(!$("#modal").classList.contains("open"))return;
+  if(e.key==="Escape")closeModal();
+  if(e.key==="Tab"){e.preventDefault();$("#modalClose").focus();}});
+
+(async function init(){
+  if(SUPABASE_ON){DB={user:null,events:[],guests:[],rsvps:[]};
+    $("#demoBanner").textContent="Connected to Supabase — sign in to manage your events.";
+    $("#demoBanner").style.background="#dcfce7";$("#demoBanner").style.color="#166534";
+    await initSupabase();
+  }else load();
+  refreshAuthBtn();
+  const slug=new URLSearchParams(location.search).get("e");
+  if(slug)renderPublic(slug);else showView("home");
+})();
+</script>
+</body>
+</html>
