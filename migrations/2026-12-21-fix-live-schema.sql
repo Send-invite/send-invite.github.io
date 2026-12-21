@@ -8,8 +8,6 @@ alter table public.events add column if not exists contact text;
 alter table public.guests add column if not exists phone text;
 alter table public.guests add column if not exists group_name text;
 
-update public.events set venue = venue_name where venue is null and venue_name is not null;
-update public.events set contact = contact_info where contact is null and contact_info is not null;
 
 alter table public.events drop constraint if exists events_category_check;
 alter table public.events add constraint events_category_check check (
