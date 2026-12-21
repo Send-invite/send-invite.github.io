@@ -106,7 +106,8 @@ table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left
 .modal.open{display:grid}.modal-box{background:#fff;border-radius:20px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:28px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;z-index:90;display:none;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 footer.site{border-top:1px solid var(--line);padding:28px 16px;text-align:center;color:var(--muted)}footer.site p{margin:4px 0}
-footer.site button{background:none;border:0;color:var(--brand);font-weight:600}
+footer.site button{background:none;border:0;color:var(--brand);font-weight:600;min-height:44px;padding:0 4px}
+footer.site a{color:var(--brand);font-weight:600}
 .view{display:none}.view.active{display:block}
 .center{text-align:center}.mt{margin-top:22px}.qr{display:grid;place-items:center;margin:14px 0}.qr img,.qr canvas{border:8px solid #fff;border-radius:12px;box-shadow:var(--shadow)}
 .detail-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
@@ -182,8 +183,10 @@ footer.site button{background:none;border:0;color:var(--brand);font-weight:600}
   <p>
     <button type="button" data-info="about">About</button> ·
     <button type="button" data-info="privacy">Privacy Policy</button> ·
-    <button type="button" data-info="terms">Terms</button>
+    <button type="button" data-info="terms">Terms</button> ·
+    <button type="button" data-info="contact">Contact</button>
   </p>
+  <p><a href="mailto:Manojfim@gmail.com?subject=Send%20Invite%20%E2%80%94%20question">Manojfim@gmail.com</a></p>
 </footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
@@ -219,6 +222,7 @@ footer.site button{background:none;border:0;color:var(--brand);font-weight:600}
 const CONFIG = {
   BRAND: "Send Invite",
   TAGLINE: "Celebrate Every Moment. Invite Everyone.",
+  CONTACT_EMAIL: "Manojfim@gmail.com",
   // Shared links go through this preview endpoint so WhatsApp/Facebook/
   // iMessage show the event photo + title. Set to "" to share the direct
   // invite link instead (e.g. if the preview function is not deployed).
@@ -238,6 +242,7 @@ const CONFIG = {
 /* ================= Helpers ================= */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const contactMailto=subject=>"mailto:"+CONFIG.CONTACT_EMAIL+"?subject="+encodeURIComponent(subject||"Send Invite \u2014 question");
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 function slugSuffix(){const a=new Uint8Array(8);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a.forEach((_,i)=>a[i]=Math.random()*256);
   return [...a].map(b=>"abcdefghijklmnopqrstuvwxyz0123456789"[b%36]).join("");}
@@ -845,11 +850,12 @@ function afterAuth(){
   showView("dashboard");}
 const INFO={
  about:`<p>${esc(CONFIG.BRAND)} helps you celebrate with the people you love. Pick a design, add your event details, share one link anywhere — WhatsApp, text, or email — and watch RSVPs come in. Guests never need an account.</p><p>Core invitations and RSVPs are free. Send Invite is made for birthdays, weddings, baby showers, housewarmings, holidays, and every gathering worth sharing.</p>`,
- privacy:`<p><strong>What we collect.</strong> When you create an account, we store your name and email. When you create an event, we store the details you add, your guest list, and the RSVPs your guests send.</p><p><strong>Who can see it.</strong> Your guest list and RSVP details are visible only to you, the host. A published invitation page shows only the event details you chose to publish — never your guest list, who else is invited, other guests' RSVPs, or attendance counts. Guests see only the invitation and their own RSVP form. Draft invitations are not visible to anyone else. Anyone who has your invite link can view the published page, so only include details you are happy to share with everyone who receives the link. If you add an event photo, it is used as the preview image when your link is shared, so it can be seen by anyone who receives the link.</p><p><strong>How long we keep it.</strong> Invitations are automatically deleted 60 days after the event date, including guest list, RSVPs and photo. Export anything you want to keep before then.</p><p><strong>Your choices.</strong> You can edit or delete your events, guests, and RSVPs at any time from your dashboard. Deleting an event deletes its guest list and RSVPs. You can delete your account yourself at any time from <strong>My Events \u2192 Delete account</strong> \u2014 this permanently removes your account, invitations, guest lists, RSVPs, and uploaded photos.</p><p>We do not sell your personal information, and we do not send invitation or reminder emails on your behalf — you share your invite link yourself, however you like.</p>`,
- terms:`<p>By using ${esc(CONFIG.BRAND)}, you agree to use it for lawful events and invitations. You are responsible for the content you publish and for having permission to contact the guests you invite.</p><p>Core invitations and RSVPs are provided free of charge. The service is provided "as is" — we work to keep it available and reliable, but we cannot guarantee uninterrupted service, so keep your own copy of anything critical (for example, export your guest list before a big event).</p><p>Invitations are automatically deleted 60 days after the event date, including guest list, RSVPs and photo. You may delete your account at any time from My Events; deletion is permanent and removes your invitations, guests, RSVPs, and photos. We may remove content or accounts that misuse the service, including spam, harassment, or unlawful activity. Questions about these terms? Contact us through the site.</p>`};
+ privacy:`<p><strong>What we collect.</strong> When you create an account, we store your name and email. When you create an event, we store the details you add, your guest list, and the RSVPs your guests send.</p><p><strong>Who can see it.</strong> Your guest list and RSVP details are visible only to you, the host. A published invitation page shows only the event details you chose to publish — never your guest list, who else is invited, other guests' RSVPs, or attendance counts. Guests see only the invitation and their own RSVP form. Draft invitations are not visible to anyone else. Anyone who has your invite link can view the published page, so only include details you are happy to share with everyone who receives the link. If you add an event photo, it is used as the preview image when your link is shared, so it can be seen by anyone who receives the link.</p><p><strong>How long we keep it.</strong> Invitations are automatically deleted 60 days after the event date, including guest list, RSVPs and photo. Export anything you want to keep before then.</p><p><strong>Your choices.</strong> You can edit or delete your events, guests, and RSVPs at any time from your dashboard. Deleting an event deletes its guest list and RSVPs. You can delete your account yourself at any time from <strong>My Events \u2192 Delete account</strong> \u2014 this permanently removes your account, invitations, guest lists, RSVPs, and uploaded photos.</p><p>We do not sell your personal information, and we do not send invitation or reminder emails on your behalf — you share your invite link yourself, however you like.</p><p>Questions about your privacy? Email us at <a href="${contactMailto("Send Invite \u2014 privacy question")}">${esc(CONFIG.CONTACT_EMAIL)}</a>.</p>`,
+ terms:`<p>By using ${esc(CONFIG.BRAND)}, you agree to use it for lawful events and invitations. You are responsible for the content you publish and for having permission to contact the guests you invite.</p><p>Core invitations and RSVPs are provided free of charge. The service is provided "as is" — we work to keep it available and reliable, but we cannot guarantee uninterrupted service, so keep your own copy of anything critical (for example, export your guest list before a big event).</p><p>Invitations are automatically deleted 60 days after the event date, including guest list, RSVPs and photo. You may delete your account at any time from My Events; deletion is permanent and removes your invitations, guests, RSVPs, and photos. We may remove content or accounts that misuse the service, including spam, harassment, or unlawful activity. Questions about these terms? Email us at <a href="${contactMailto("Send Invite \u2014 question")}">${esc(CONFIG.CONTACT_EMAIL)}</a>.</p>`,
+ contact:`<p>Questions, feedback, or need help with an invitation? We would love to hear from you.</p><p class="center"><a class="btn" href="${contactMailto()}">Email ${esc(CONFIG.CONTACT_EMAIL)}</a></p><p>Tell us what happened — for example, if something is not working, a link will not open, or you have an idea to make ${esc(CONFIG.BRAND)} better. If it is about a specific invitation, including the event name helps us find it faster.</p><p>We read every message and reply as soon as we can. Please never send your password — we will never ask for it.</p>`};
 let modalReturnFocus=null;
 function openInfo(k){modalReturnFocus=document.activeElement;
-  $("#modalTitle").textContent={about:"About",privacy:"Privacy Policy",terms:"Terms"}[k];
+  $("#modalTitle").textContent={about:"About",privacy:"Privacy Policy",terms:"Terms",contact:"Contact Us"}[k];
   $("#modalBody").innerHTML=INFO[k];$("#modal").classList.add("open");$("#modalClose").focus();}
 function closeModal(){$("#modal").classList.remove("open");$("#modalClose").textContent="Close";
   if(modalReturnFocus&&modalReturnFocus.focus)modalReturnFocus.focus();}
