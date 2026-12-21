@@ -14,8 +14,8 @@ Live site: **https://send-invite.github.io/**
 - **33 original invitation designs** across birthdays, weddings, baby and
   bridal showers, anniversaries, graduations, housewarmings, holidays, kids'
   parties, and corporate events — with search and category filters. Every
-  design shows a realistic preview with example details and original
-  artwork; tapping one opens a full preview before you commit. Example
+  design shows a realistic preview with example details and a stock
+  photo; tapping one opens a full preview before you commit. Example
   details are never copied into your own event.
 - **Invitation studio** with live preview, accent colors, fonts, and an
   optional event photo. The photo becomes the invite thumbnail (dashboard,
@@ -172,3 +172,21 @@ site cannot read `.env` files, so the real values live in `CONFIG`.
 | `SETUP-CHECKLIST.md` | Owner checklist: what's live and what remains. |
 | `.env.example` | Reference for the two config values (not read by the site). |
 | `README.md` | This file. |
+
+
+## Design photos
+
+Design preview photos are free stock photos from
+[Pexels](https://www.pexels.com) (Pexels License — free to use, attribution
+not required), downloaded once and stored in our own Supabase public bucket
+`design-photos` (`tpl1.jpg` … `tpl33.jpg`, 800×500 JPEG). The site never
+hotlinks external image hosts; previews, published invites without a host
+photo, and shared-link preview images all load from our bucket, with the
+original SVG motif artwork as fallback if an image fails to load.
+
+Provenance for every photo (source page, photographer, size) is in
+`design-photos/MANIFEST.md` / `manifest.json`. To replace a design's photo:
+Supabase Dashboard → Storage → `design-photos` → upload a new `tpl<N>.jpg`
+with the same filename. The bucket is public-read only; there are no
+write policies for site users — uploads happen via the dashboard or
+service role only (see `migrations/2026-12-21-design-photos.sql`).

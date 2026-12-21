@@ -1,0 +1,633 @@
+{
+ "bucket": "design-photos",
+ "base_url": "https://nlqqukqwdgshzxorsrfh.supabase.co/storage/v1/object/public/design-photos/",
+ "photos": [
+  {
+   "template": "tpl1",
+   "category": "Birthday",
+   "design": "Confetti Pop",
+   "file": "tpl1.jpg",
+   "source_page": "https://www.pexels.com/photo/birthday-party-in-apartment-7328586/",
+   "photographer": "PNW Production",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 7328586,
+   "original_size": [
+    1200,
+    1800
+   ],
+   "size_bytes": 37853,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl2",
+   "category": "Birthday",
+   "design": "Midnight Sparkle",
+   "file": "tpl2.jpg",
+   "source_page": "https://www.pexels.com/photo/a-group-of-friends-celebrating-5804898/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 5804898,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 67990,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl3",
+   "category": "Birthday",
+   "design": "Pastel Balloons",
+   "file": "tpl3.jpg",
+   "source_page": "https://www.pexels.com/photo/close-up-photo-of-colorful-pastel-balloons-3905853/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 3905853,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 27397,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl4",
+   "category": "Birthday",
+   "design": "Golden Years",
+   "file": "tpl4.jpg",
+   "source_page": "https://www.pexels.com/photo/white-cake-on-the-table-7561038/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 7561038,
+   "original_size": [
+    1200,
+    1800
+   ],
+   "size_bytes": 34690,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl5",
+   "category": "Birthday",
+   "design": "Garden Party",
+   "file": "tpl5.jpg",
+   "source_page": "https://www.pexels.com/photo/joyful-outdoor-birthday-picnic-with-cake-and-balloons-33008514/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 33008514,
+   "original_size": [
+    1200,
+    1800
+   ],
+   "size_bytes": 69866,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl6",
+   "category": "Wedding",
+   "design": "Ivory Elegance",
+   "file": "tpl6.jpg",
+   "source_page": "https://www.pexels.com/photo/white-and-pink-flower-bouquet-on-white-table-1067560/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 1067560,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 55714,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl7",
+   "category": "Wedding",
+   "design": "Blush Romance",
+   "file": "tpl7.jpg",
+   "source_page": "https://www.pexels.com/photo/dessert-table-decorated-with-pink-flowers-16120231/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 16120231,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 115869,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl8",
+   "category": "Wedding",
+   "design": "Royal Navy",
+   "file": "tpl8.jpg",
+   "source_page": "https://www.pexels.com/photo/arrangement-of-flowers-and-candles-for-wedding-celebration-4637543/",
+   "photographer": "Milan",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 4637543,
+   "original_size": [
+    1200,
+    1798
+   ],
+   "size_bytes": 101478,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl9",
+   "category": "Wedding",
+   "design": "Sage & Cream",
+   "file": "tpl9.jpg",
+   "source_page": "https://www.pexels.com/photo/elegant-wedding-invitations-and-floral-decorations-35005577/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 35005577,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 46924,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl10",
+   "category": "Baby Shower",
+   "design": "Soft Clouds",
+   "file": "tpl10.jpg",
+   "source_page": "https://www.pexels.com/photo/blue-figurines-1682462/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 1682462,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 53715,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl11",
+   "category": "Baby Shower",
+   "design": "Little Bloom",
+   "file": "tpl11.jpg",
+   "source_page": "https://www.pexels.com/photo/elegant-baby-shower-dessert-table-with-decorations-29964260/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 29964260,
+   "original_size": [
+    1200,
+    1800
+   ],
+   "size_bytes": 70486,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl12",
+   "category": "Baby Shower",
+   "design": "Mint Welcome",
+   "file": "tpl12.jpg",
+   "source_page": "https://www.pexels.com/photo/cookies-in-the-shape-of-baby-clothes-and-strollers-9215432/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 9215432,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 38455,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl13",
+   "category": "Bridal Shower",
+   "design": "Tea & Roses",
+   "file": "tpl13.jpg",
+   "source_page": "https://www.pexels.com/photo/elegant-bridal-shower-celebration-setup-40405459/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 40405459,
+   "original_size": [
+    1200,
+    1600
+   ],
+   "size_bytes": 104010,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl14",
+   "category": "Bridal Shower",
+   "design": "Lavender Brunch",
+   "file": "tpl14.jpg",
+   "source_page": "https://www.pexels.com/photo/elegant-brunch-spread-with-flowers-31438474/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 31438474,
+   "original_size": [
+    1200,
+    801
+   ],
+   "size_bytes": 86734,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl15",
+   "category": "Anniversary",
+   "design": "Silver Milestone",
+   "file": "tpl15.jpg",
+   "source_page": "https://www.pexels.com/photo/close-up-photo-of-cake-and-champagne-glass-held-by-a-person-8015279/",
+   "photographer": "Cup of Couple",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 8015279,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 45476,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl16",
+   "category": "Anniversary",
+   "design": "Ruby Love",
+   "file": "tpl16.jpg",
+   "source_page": "https://www.pexels.com/photo/scattered-dried-petals-near-red-roses-6822852/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 6822852,
+   "original_size": [
+    1200,
+    1500
+   ],
+   "size_bytes": 52235,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl17",
+   "category": "Anniversary",
+   "design": "Golden Anniversary",
+   "file": "tpl17.jpg",
+   "source_page": "https://www.pexels.com/photo/romantic-dinner-setup-with-candles-and-flowers-29110845/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 29110845,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 73513,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl18",
+   "category": "Graduation",
+   "design": "Cap & Gown",
+   "file": "tpl18.jpg",
+   "source_page": "https://www.pexels.com/photo/newly-graduated-people-wearing-black-academy-gowns-throwing-hats-up-in-the-air-267885/",
+   "photographer": "Pixabay (via Pexels)",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 267885,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 62655,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl19",
+   "category": "Graduation",
+   "design": "Bright Future",
+   "file": "tpl19.jpg",
+   "source_page": "https://www.pexels.com/photo/photo-of-graduation-caps-on-wooden-floor-7944132/",
+   "photographer": "Pavel Danilyuk",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 7944132,
+   "original_size": [
+    1200,
+    1798
+   ],
+   "size_bytes": 91781,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl20",
+   "category": "Housewarming",
+   "design": "Warm Welcome",
+   "file": "tpl20.jpg",
+   "source_page": "https://www.pexels.com/photo/spacious-living-room-interior-with-cozy-couch-and-pouf-6510428/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 6510428,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 68655,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl21",
+   "category": "Housewarming",
+   "design": "New Beginnings",
+   "file": "tpl21.jpg",
+   "source_page": "https://www.pexels.com/photo/interior-of-a-living-room-7836571/",
+   "photographer": "Stanislav Kondratiev",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 7836571,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 76935,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl22",
+   "category": "Housewarming",
+   "design": "Cozy Nest",
+   "file": "tpl22.jpg",
+   "source_page": "https://www.pexels.com/photo/cozy-apartment-with-burning-candles-and-potted-plants-6044302/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 6044302,
+   "original_size": [
+    1200,
+    1812
+   ],
+   "size_bytes": 69555,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl23",
+   "category": "Holiday",
+   "design": "Winter Lights",
+   "file": "tpl23.jpg",
+   "source_page": "https://www.pexels.com/photo/selective-focus-photo-of-baubles-and-christmas-lights-1764091/",
+   "photographer": "Peter Fazekas",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 1764091,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 75445,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl24",
+   "category": "Holiday",
+   "design": "Festive Gold",
+   "file": "tpl24.jpg",
+   "source_page": "https://www.pexels.com/photo/bright-glowing-fairy-lights-and-gift-boxes-6102421/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 6102421,
+   "original_size": [
+    1200,
+    1800
+   ],
+   "size_bytes": 38213,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl25",
+   "category": "Holiday",
+   "design": "Spring Celebration",
+   "file": "tpl25.jpg",
+   "source_page": "https://www.pexels.com/photo/rustic-outdoor-garden-buffet-with-floral-decor-35369706/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 35369706,
+   "original_size": [
+    1200,
+    1799
+   ],
+   "size_bytes": 125928,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl26",
+   "category": "Kids",
+   "design": "Dino Adventure",
+   "file": "tpl26.jpg",
+   "source_page": "https://www.pexels.com/photo/balloons-and-birthday-cake-20448691/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 20448691,
+   "original_size": [
+    1200,
+    1600
+   ],
+   "size_bytes": 57536,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl27",
+   "category": "Kids",
+   "design": "Rainbow Fun",
+   "file": "tpl27.jpg",
+   "source_page": "https://www.pexels.com/photo/white-wooden-chair-beside-table-7180579/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 7180579,
+   "original_size": [
+    1200,
+    1798
+   ],
+   "size_bytes": 62761,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl28",
+   "category": "Kids",
+   "design": "Space Explorer",
+   "file": "tpl28.jpg",
+   "source_page": "https://www.pexels.com/photo/white-cake-with-blue-and-yellow-star-cake-topper-12018097/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 12018097,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 54650,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl29",
+   "category": "Kids",
+   "design": "Princess Sparkle",
+   "file": "tpl29.jpg",
+   "source_page": "https://www.pexels.com/photo/third-birthday-cake-27113313/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 27113313,
+   "original_size": [
+    1200,
+    1800
+   ],
+   "size_bytes": 43685,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl30",
+   "category": "Kids",
+   "design": "Super Hero",
+   "file": "tpl30.jpg",
+   "source_page": "https://www.pexels.com/photo/colorful-birthday-balloons-on-the-floor-10336810/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 10336810,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 65009,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl31",
+   "category": "Corporate",
+   "design": "Modern Summit",
+   "file": "tpl31.jpg",
+   "source_page": "https://www.pexels.com/photo/man-presenting-with-microphone-on-stage-29708265/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 29708265,
+   "original_size": [
+    1200,
+    1800
+   ],
+   "size_bytes": 38505,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl32",
+   "category": "Corporate",
+   "design": "Clean Launch",
+   "file": "tpl32.jpg",
+   "source_page": "https://www.pexels.com/photo/a-group-of-people-inside-the-conference-room-8761324/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 8761324,
+   "original_size": [
+    1200,
+    801
+   ],
+   "size_bytes": 61716,
+   "dimensions": [
+    800,
+    500
+   ]
+  },
+  {
+   "template": "tpl33",
+   "category": "Corporate",
+   "design": "Annual Gala",
+   "file": "tpl33.jpg",
+   "source_page": "https://www.pexels.com/photo/elegant-banquet-hall-with-lavish-decor-and-seating-35017879/",
+   "photographer": "",
+   "license": "Pexels License (free to use)",
+   "pexels_id": 35017879,
+   "original_size": [
+    1200,
+    800
+   ],
+   "size_bytes": 82860,
+   "dimensions": [
+    800,
+    500
+   ]
+  }
+ ]
+}

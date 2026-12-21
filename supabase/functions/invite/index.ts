@@ -18,6 +18,16 @@
 
 const SITE = "https://send-invite.github.io";
 const DEFAULT_IMAGE = SITE + "/og-default.png";
+// Design stock photos in our own public bucket, used as the preview image
+// when the host has not uploaded their own photo. File per template id
+// (tpl1.jpg … tpl33.jpg); keep in sync with design-photos/manifest.json.
+const DESIGN_PHOTO_BASE =
+  "https://nlqqukqwdgshzxorsrfh.supabase.co/storage/v1/object/public/design-photos/";
+export function designPhotoUrl(templateId) {
+  return /^tpl([1-9]|[12][0-9]|3[0-3])$/.test(templateId || "")
+    ? DESIGN_PHOTO_BASE + templateId + ".jpg"
+    : DEFAULT_IMAGE;
+}
 const GENERIC = {
   title: "Send Invite — Celebrate Every Moment. Invite Everyone.",
   description:
@@ -105,7 +115,7 @@ async function fetchEvent(slug) {
   const q = new URLSearchParams({
     slug: "eq." + slug,
     status: "in.(published,cancelled)",
-    select: "slug,title,host_name,event_date,venue,address,photo_url,status",
+    select: "slug,title,host_name,event_date,venue,address,photo_url,status,template_id",
     limit: "1",
   });
   const res = await fetch(base + "/rest/v1/events?" + q, {
@@ -126,7 +136,7 @@ export async function handle(req) {
       const photo = typeof ev.photo_url === "string" &&
           ev.photo_url.startsWith("https://")
         ? ev.photo_url
-        : DEFAULT_IMAGE;
+        : designPhotoUrl(ev.template_id);
       page = {
         title: ev.title + " — Send Invite",
         description: ogDescription(ev),

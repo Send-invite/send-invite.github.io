@@ -175,6 +175,9 @@ const CONFIG = {
   // iMessage show the event photo + title. Set to "" to share the direct
   // invite link instead (e.g. if the preview function is not deployed).
   SHARE_PREVIEW_BASE: "https://nlqqukqwdgshzxorsrfh.supabase.co/functions/v1/invite",
+  // Design preview photos live in our own public storage bucket
+  // (downloaded stock photos — never hotlinked to external sites).
+  DESIGN_PHOTO_BASE: "https://nlqqukqwdgshzxorsrfh.supabase.co/storage/v1/object/public/design-photos/",
   SUPABASE_URL: "https://nlqqukqwdgshzxorsrfh.supabase.co",
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5scXF1a3F3ZGdzaHp4b3JzcmZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NzM4NDcsImV4cCI6MjExMzQ0OTg0N30.0Tiy7_1ipVyZ8_uiSUiKLwLbMjkqy0I0SFNhJDnJAJY" // anon/public key only — NEVER the service_role key
 };
@@ -215,8 +218,8 @@ function ogDescription(ev){
   if(where)parts.push(where);
   return parts.join(" · ")||"You're invited — tap to view and RSVP.";}
 function linkPreviewHTML(ev){
-  const photo=validPhoto(ev.photo),t=tplById(ev.templateId);
-  const img=photo?`<img src="${esc(photo)}" alt="">`
+  const photo=validPhoto(ev.photo)||designPhotoUrl(tplById(ev.templateId)),t=tplById(ev.templateId);
+  const img=photo?`<img src="${esc(photo)}" alt="" onerror="this.remove()">`
     :`<div style="aspect-ratio:1200/630;background:linear-gradient(135deg,${esc(t.c1)},${esc(t.c2)});display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem;padding:16px;text-align:center">${esc(ev.title||"Your Celebration")}</div>`;
   return `<div class="link-preview" aria-label="Link preview">${img}
     <div class="lp-body"><div class="lp-host">send-invite.github.io</div>
@@ -251,6 +254,7 @@ const TPL_DEFS=[
 const TEMPLATES=TPL_DEFS.map((t,i)=>({id:"tpl"+(i+1),name:t[0],category:t[1],c1:t[2],c2:t[3],
   font:["font-serif","font-modern","font-script","font-display"][i%4]}));
 const tplById=id=>TEMPLATES.find(t=>t.id===id)||TEMPLATES[0];
+const designPhotoUrl=t=>CONFIG.DESIGN_PHOTO_BASE?CONFIG.DESIGN_PHOTO_BASE+t.id+".jpg":"";
 
 /* Mock details shown only in design previews, so customers can see how a
    finished invitation looks. Never copied into a customer's own event. */
@@ -345,9 +349,9 @@ function motifSVG(t){
 function artHTML(ev,cls){
   const t=tplById(ev.templateId), accent=/^#[0-9a-fA-F]{6}$/.test(ev.accent||"")?ev.accent:t.c1;
   const font=["font-serif","font-script","font-modern","font-display"].includes(ev.font)?ev.font:t.font;
-  const photo=validPhoto(ev.photo);
+  const photo=validPhoto(ev.photo)||designPhotoUrl(t);
   return `<div class="art ${cls||""}" style="background:linear-gradient(135deg,${esc(accent)},${esc(t.c2)})" aria-hidden="true">
-    ${photo?`<img class="photo" src="${esc(photo)}" alt=""><div class="photo-shade"></div>`:motifSVG(t)}
+    ${motifSVG(t)}${photo?`<img class="photo" src="${esc(photo)}" alt="" loading="lazy" onerror="this.remove()"><div class="photo-shade"></div>`:""}
     <div class="art-inner ${font}">
       <div class="kicker">You're Invited</div>
       <div class="art-title">${esc(ev.title||"Your Celebration")}</div>
