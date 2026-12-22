@@ -19,8 +19,10 @@ Live site: **https://send-invite.github.io/**
   details are never copied into your own event.
 - **Invitation studio** with live preview, accent colors, fonts, and an
   optional event photo with a built-in crop tool (drag, pinch, or zoom
-  slider in the exact 1200×630 invite frame; "Adjust crop" re-frames it
-  later). The photo becomes the invite thumbnail (dashboard,
+  slider; Landscape 1200×630 or Portrait 1080×1350 frame, auto-detected
+  from the photo and switchable in the dialog; "Adjust crop" re-frames it
+  later). The invite page, thumbnails, and link preview adapt to the
+  chosen orientation. The photo becomes the invite thumbnail (dashboard,
   studio, invite page) and the **shared-link preview image** on WhatsApp,
   Facebook, iMessage, and X. A "Link preview" card in the studio and on the
   event page shows exactly how the shared link will look.
@@ -145,7 +147,9 @@ fall back to the direct invite URL (previews then show the generic
 > Until then, shared-link previews will not show the event photo.
 
 Event photos are uploaded to the public `invite-photos` storage bucket
-(`<user-id>/<event-slug>.jpg`) so preview crawlers can fetch them; hosts
+(`<user-id>/<event-slug>.jpg` landscape, `<event-slug>-p.jpg` portrait —
+the suffix tells the preview worker the og:image dimensions) so preview
+crawlers can fetch them; hosts
 can only write inside their own folder. Anyone with the invite link can
 see the photo — that's the point of a link preview — but guest lists,
 RSVPs, and counts stay host-only, and preview text never includes guest

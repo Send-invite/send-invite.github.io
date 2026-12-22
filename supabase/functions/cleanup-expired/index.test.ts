@@ -2,7 +2,7 @@
 // Run: deno test supabase/functions/cleanup-expired/index.test.ts
 // (All Supabase calls are mocked via injected deps; no env vars needed.)
 
-import { cutoffDate, handle, photoPathOf } from "./index.ts";
+import { cutoffDate, handle, photoPathOf, photoPathsOf } from "./index.ts";
 
 function assert(cond, msg) {
   if (!cond) throw new Error("assert failed: " + msg);
@@ -112,9 +112,11 @@ Deno.test("deletes expired events and their photos, counts only", async () => {
 
   const photoDel = calls.find((c) => c.url.includes("/storage/v1/object/"));
   assert(photoDel.method === "DELETE", "photo delete method");
+  const prefixes = JSON.parse(photoDel.body).prefixes;
   assert(
-    JSON.parse(photoDel.body).prefixes[0] === `${UID}/old-party-abc123.jpg`,
-    "photo path",
+    prefixes.includes(`${UID}/old-party-abc123.jpg`) &&
+      prefixes.includes(`${UID}/old-party-abc123-p.jpg`),
+    "both orientation variants removed: " + prefixes,
   );
 
   const evDel = calls.find(
@@ -150,4 +152,16 @@ Deno.test("select failure deletes nothing", async () => {
   const res = await handle(req(), deps(calls, { selectFails: true }));
   assert(res.status === 502, "status");
   assert(calls.length === 1, "only the failed select");
+});
+
+Deno.test("photoPathsOf returns both orientation variants", () => {
+  const land = photoPathsOf(PHOTO);
+  assert(land.length === 2 && land[1].endsWith("-p.jpg"), "landscape -> both");
+  const port = photoPathsOf(PHOTO.replace(".jpg", "-p.jpg"));
+  assert(
+    port.includes(`${UID}/old-party-abc123.jpg`) &&
+      port.includes(`${UID}/old-party-abc123-p.jpg`),
+    "portrait -> both",
+  );
+  assert(photoPathsOf("data:image/jpeg;base64,AAAA").length === 0, "data url");
 });

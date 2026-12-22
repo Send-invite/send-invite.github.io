@@ -97,7 +97,17 @@ export function ogDescription(ev) {
   return parts.join(" · ");
 }
 
-export function buildOgHtml({ title, description, image, url }) {
+// Portrait uploads are stored as <slug>-p.jpg (1080x1350); landscape
+// as <slug>.jpg (1200x630). The suffix is the dimension signal.
+export function imageDimensions(image) {
+  return /-p\.jpg($|[?#])/i.test(String(image || ""))
+    ? { width: 1080, height: 1350 }
+    : { width: 1200, height: 630 };
+}
+
+export function buildOgHtml({ title, description, image, url, imageWidth, imageHeight }) {
+  const dims = imageDimensions(image);
+  const iw = imageWidth || dims.width, ih = imageHeight || dims.height;
   const t = esc(title), d = esc(description), i = esc(image), u = esc(url);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -111,8 +121,8 @@ export function buildOgHtml({ title, description, image, url }) {
 <meta property="og:title" content="${t}">
 <meta property="og:description" content="${d}">
 <meta property="og:image" content="${i}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="${iw}">
+<meta property="og:image:height" content="${ih}">
 <meta property="og:url" content="${u}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${t}">

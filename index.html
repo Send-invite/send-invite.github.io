@@ -122,13 +122,18 @@ footer.site a{color:var(--brand);font-weight:600}
 .photo-upload{border:2px dashed #d8c9ea;border-radius:16px;padding:18px;text-align:center;background:#faf5ff;cursor:pointer;display:block}
 .photo-upload:hover{border-color:var(--brand)}
 .photo-upload img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;display:block}
+.photo-upload img.photo-portrait{aspect-ratio:1080/1350;width:min(100%,300px);margin-inline:auto}
 .photo-upload .ph-cta{font-weight:800;color:var(--brand);font-size:1.05rem}
 .photo-upload .ph-hint{color:var(--muted);font-size:.88rem;margin-top:4px}
 .photo-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .photo-actions .btn{min-height:44px}
 .crop-modal{z-index:85}.crop-box{max-width:680px}
 .crop-box h2{margin:0 0 4px}.crop-box .sub{margin-bottom:14px}
+.crop-orient{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
+.crop-orient button{flex:1;max-width:220px;min-height:44px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.crop-orient button[aria-checked="true"]{border-color:var(--brand);background:#faf5ff;color:var(--brand)}
 .crop-frame{position:relative;width:100%;aspect-ratio:1200/630;border-radius:14px;overflow:hidden;background:#1d1430;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.crop-frame.portrait{aspect-ratio:1080/1350;width:min(100%,400px);margin-inline:auto}
 .crop-frame:active{cursor:grabbing}.crop-frame:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .crop-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .crop-grid{position:absolute;inset:0;pointer-events:none;background:
@@ -143,11 +148,15 @@ footer.site a{color:var(--brand);font-weight:600}
 .crop-btns .btn{min-height:44px}
 .link-preview{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;max-width:420px;text-align:left}
 .link-preview img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.link-preview img.photo-portrait{aspect-ratio:1080/1350;width:min(100%,320px);margin-inline:auto}
 .link-preview .lp-body{padding:10px 14px;background:#f0f2f5}
 .link-preview .lp-title{font-weight:700;overflow-wrap:anywhere}
 .link-preview .lp-desc{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
 .link-preview .lp-host{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
-.event-thumb{aspect-ratio:1200/630}.art.event-thumb .art-title{font-size:clamp(.9rem,7cqw,1.55rem)}.art.event-thumb .art-sub{font-size:clamp(.66rem,4.6cqw,.9rem)}
+.event-thumb{aspect-ratio:1200/630}
+.art.photo-landscape{aspect-ratio:1200/630}
+.art.photo-portrait{aspect-ratio:1080/1350;width:min(100%,576px,62.4vh);margin-inline:auto}
+.art.event-thumb.photo-portrait{width:min(100%,340px,50vh)}.art.event-thumb .art-title{font-size:clamp(.9rem,7cqw,1.55rem)}.art.event-thumb .art-sub{font-size:clamp(.66rem,4.6cqw,.9rem)}
 .art svg.motif{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dash-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .dash-head .account{margin-left:auto;text-align:right;color:var(--muted);font-size:.92rem}
@@ -198,6 +207,10 @@ footer.site a{color:var(--brand);font-weight:600}
   <div class="modal-box crop-box">
     <h2 id="cropTitle">Adjust photo</h2>
     <p class="sub" id="cropHint">Drag the photo to position it, and use the zoom slider (or pinch) to frame it. This is exactly how it will look on your invite and in the shared-link preview.</p>
+    <div class="crop-orient" role="radiogroup" aria-label="Photo orientation">
+      <button type="button" role="radio" aria-checked="true" data-crop-orientation="landscape">Landscape</button>
+      <button type="button" role="radio" aria-checked="false" data-crop-orientation="portrait">Portrait</button>
+    </div>
     <div class="crop-frame" id="cropFrame" tabindex="0" role="application"
       aria-label="Photo crop area. Drag to reposition. Arrow keys nudge, plus and minus zoom.">
       <canvas id="cropCanvas" aria-hidden="true"></canvas>
@@ -274,11 +287,33 @@ function ogDescription(ev){
   const where=[ev.venue,cityOf(ev.address)].filter(Boolean).join(", ");
   if(where)parts.push(where);
   return parts.join(" · ")||"You're invited — tap to view and RSVP.";}
+/* Photo orientation: landscape 1200x630 (<slug>.jpg) or portrait
+   1080x1350 (<slug>-p.jpg). The filename suffix is how the preview
+   worker knows the og:image dimensions; data-URL drafts carry the
+   orientation on the event object, and natural aspect is the fallback
+   for anything else. */
+const PHOTO_DIMS={landscape:{width:1200,height:630},portrait:{width:1080,height:1350}};
+const validOrientation=o=>o==="portrait"||o==="landscape"?o:"";
+function photoOrientationOf(photo,explicit){
+  const e=validOrientation(explicit);if(e)return e;
+  const path=String(photo||"").split(/[?#]/)[0];
+  if(/-p\.jpg$/i.test(path))return "portrait";
+  if(path.includes("/invite-photos/")&&/\.jpg$/i.test(path))return "landscape";
+  return "";}
+function photoOrientationLoaded(img){
+  /* Natural-aspect fallback when the URL doesn't encode orientation. */
+  const holder=img.closest(".art,.link-preview,.photo-upload");
+  if(!holder||holder.dataset.photoOrientation)return;
+  const o=img.naturalHeight>img.naturalWidth?"portrait":"landscape";
+  holder.dataset.photoOrientation=o;
+  (holder.classList.contains("art")?holder:img).classList.add("photo-"+o);}
 function linkPreviewHTML(ev){
-  const photo=validPhoto(ev.photo)||designPhotoUrl(tplById(ev.templateId)),t=tplById(ev.templateId);
-  const img=photo?`<img src="${esc(photo)}" alt="" onerror="this.remove()">`
+  const ownPhoto=validPhoto(ev.photo);
+  const photo=ownPhoto||designPhotoUrl(tplById(ev.templateId)),t=tplById(ev.templateId);
+  const orient=ownPhoto?photoOrientationOf(ownPhoto,ev.photoOrientation):"";
+  const img=photo?`<img src="${esc(photo)}" alt=""${orient?` class="photo-${orient}"`:""} onload="photoOrientationLoaded(this)" onerror="this.remove()">`
     :`<div style="aspect-ratio:1200/630;background:linear-gradient(135deg,${esc(t.c1)},${esc(t.c2)});display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem;padding:16px;text-align:center">${esc(ev.title||"Your Celebration")}</div>`;
-  return `<div class="link-preview" aria-label="Link preview">${img}
+  return `<div class="link-preview" aria-label="Link preview" data-photo-orientation="${orient||"design"}">${img}
     <div class="lp-body"><div class="lp-host">send-invite.github.io</div>
     <div class="lp-title">${esc(ev.title||"Your Celebration")}</div>
     <div class="lp-desc">${esc(ogDescription(ev))}</div></div></div>`;}
@@ -406,9 +441,13 @@ function motifSVG(t){
 function artHTML(ev,cls){
   const t=tplById(ev.templateId), accent=/^#[0-9a-fA-F]{6}$/.test(ev.accent||"")?ev.accent:t.c1;
   const font=["font-serif","font-script","font-modern","font-display"].includes(ev.font)?ev.font:t.font;
-  const photo=validPhoto(ev.photo)||designPhotoUrl(t);
-  return `<div class="art ${cls||""}" style="background:linear-gradient(135deg,${esc(accent)},${esc(t.c2)})" aria-hidden="true">
-    ${motifSVG(t)}${photo?`<img class="photo" src="${esc(photo)}" alt="" loading="lazy" onerror="this.remove()"><div class="photo-shade"></div>`:""}
+  const ownPhoto=validPhoto(ev.photo);
+  const photo=ownPhoto||designPhotoUrl(t);
+  /* Only a host-uploaded photo reshapes the artwork; design previews
+     (stock photo, no own photo) keep their existing shape. */
+  const orient=ownPhoto?photoOrientationOf(ownPhoto,ev.photoOrientation):"";
+  return `<div class="art ${cls||""}${orient?" photo-"+orient:""}" data-photo-orientation="${orient||"design"}" style="background:linear-gradient(135deg,${esc(accent)},${esc(t.c2)})" aria-hidden="true">
+    ${motifSVG(t)}${photo?`<img class="photo" src="${esc(photo)}" alt="" loading="lazy" onload="photoOrientationLoaded(this)" onerror="this.remove()"><div class="photo-shade"></div>`:""}
     <div class="art-inner ${font}">
       <div class="kicker">You're Invited</div>
       <div class="art-title">${esc(ev.title||"Your Celebration")}</div>
@@ -485,7 +524,7 @@ const mapEvent=r=>({id:r.id,slug:r.slug,title:r.title,host:r.host_name||"",categ
   venue:r.venue||"",address:r.address||"",maps:r.maps_url||"",virtual:r.virtual_url||"",
   desc:r.description||"",dress:r.dress_code||"",rsvpDeadline:r.rsvp_deadline||"",contact:r.contact||"",
   templateId:r.template_id||"tpl1",accent:r.accent_color||"",font:r.font_choice||"",
-  photo:r.photo_url||"",status:r.status,created:Date.parse(r.created_at)||Date.now(),_sb:true});
+  photo:r.photo_url||"",photoOrientation:photoOrientationOf(r.photo_url||""),status:r.status,created:Date.parse(r.created_at)||Date.now(),_sb:true});
 const eventRow=(ev,owner)=>({owner_id:owner,slug:ev.slug,title:ev.title,host_name:ev.host||null,
   category:ev.category,event_date:ev.date||null,start_time:ev.start||null,end_time:ev.end||null,
   venue:ev.venue||null,address:ev.address||null,maps_url:ev.maps||null,virtual_url:ev.virtual||null,
@@ -520,11 +559,18 @@ function storagePathOf(url){
   const marker="/storage/v1/object/public/"+PHOTO_BUCKET+"/";
   const i=String(url||"").indexOf(marker);
   return i<0?"":decodeURIComponent(String(url).slice(i+marker.length).split("?")[0]);}
-async function uploadEventPhoto(ev,blob){
+function photoStoragePath(slug,orientation){
+  return slug+(orientation==="portrait"?"-p":"")+".jpg";}
+function photoPathVariants(path){
+  if(!/\.jpg$/i.test(path||""))return path?[path]:[];
+  const base=path.replace(/-p\.jpg$/i,"").replace(/\.jpg$/i,"");
+  return[base+".jpg",base+"-p.jpg"];}
+async function uploadEventPhoto(ev,blob,orientation){
   /* Returns the public URL, or "" on failure (caller keeps the data URL
      fallback so the invite itself still works). */
   if(!sb||!DB.user||!blob)return "";
-  const path=DB.user.id+"/"+ev.slug+".jpg";
+  const orient=validOrientation(orientation)||photoOrientationOf(ev.photo,ev.photoOrientation)||"landscape";
+  const path=DB.user.id+"/"+photoStoragePath(ev.slug,orient);
   try{
     const upload=sb.storage.from(PHOTO_BUCKET)
       .upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
@@ -532,12 +578,17 @@ async function uploadEventPhoto(ev,blob){
     const{error}=await Promise.race([upload,timeout]);
     if(error){console.error(error);return "";}
   }catch(e){console.error(e);return "";}
+  /* Replacing a photo in the other orientation must not orphan the
+     old variant file for this slug. Best effort. */
+  try{await sb.storage.from(PHOTO_BUCKET)
+    .remove(photoPathVariants(path).filter(x=>x!==path));}catch(e){}
   const{data}=sb.storage.from(PHOTO_BUCKET).getPublicUrl(path);
   return data&&data.publicUrl?data.publicUrl:"";}
 async function deleteEventPhoto(url){
   const path=storagePathOf(url);
   if(!sb||!path)return;
-  try{await sb.storage.from(PHOTO_BUCKET).remove([path]);}catch(e){/* best effort */}
+  /* Remove both orientation variants, whichever one is stored. */
+  try{await sb.storage.from(PHOTO_BUCKET).remove(photoPathVariants(path));}catch(e){/* best effort */}
 }
 /* ---- Robust photo decoding ----
    Some browsers/automation hand us a valid JPEG with an empty or generic
@@ -588,40 +639,47 @@ function canvasToBlob(canvas,quality){return new Promise(resolve=>{
   try{canvas.toBlob(b=>resolve(b||null),"image/jpeg",quality||0.82);}
   catch(e){resolve(null);}});}
 /* ---- Photo cropping ----
-   The crop frame is fixed to the 1200x630 invite-hero / link-preview
-   shape. State is {zoom,cx,cy}: zoom 1 = largest frame-shaped region
-   that fits the photo, cx/cy = that region's centre as a fraction of
-   the photo. Pure math first (unit-tested), dialog below. */
-const CROP_RATIO=1200/630,CROP_MAX_ZOOM=3;
-function cropBaseSize(iw,ih){
-  return iw/ih>CROP_RATIO?{sw:ih*CROP_RATIO,sh:ih}:{sw:iw,sh:iw/CROP_RATIO};}
+   Two invite shapes: landscape 1200x630 and portrait 1080x1350 (4:5).
+   State is {zoom,cx,cy,orientation}: zoom 1 = largest frame-shaped
+   region that fits the photo, cx/cy = that region's centre as a
+   fraction of the photo. Pure math first (unit-tested), dialog below. */
+const CROP_MAX_ZOOM=3;
+const cropRatio=o=>{const d=PHOTO_DIMS[validOrientation(o)||"landscape"];
+  return d.width/d.height;};
+function defaultCropOrientation(iw,ih){return ih>iw?"portrait":"landscape";}
+function cropBaseSize(iw,ih,orientation){
+  const ratio=cropRatio(orientation);
+  return iw/ih>ratio?{sw:ih*ratio,sh:ih}:{sw:iw,sh:iw/ratio};}
 function clampCropState(iw,ih,s){
+  const orientation=validOrientation(s&&s.orientation)||defaultCropOrientation(iw,ih);
   const zoom=Math.min(CROP_MAX_ZOOM,Math.max(1,Number(s&&s.zoom)||1));
-  const base=cropBaseSize(iw,ih),sw=base.sw/zoom,sh=base.sh/zoom;
+  const base=cropBaseSize(iw,ih,orientation),sw=base.sw/zoom,sh=base.sh/zoom;
   const clampC=(v,half)=>Math.min(1-half,Math.max(half,
     Number.isFinite(Number(v))?Number(v):0.5));
-  return{zoom,cx:clampC(s&&s.cx,sw/2/iw),cy:clampC(s&&s.cy,sh/2/ih)};}
+  return{zoom,cx:clampC(s&&s.cx,sw/2/iw),cy:clampC(s&&s.cy,sh/2/ih),orientation};}
 function cropRect(iw,ih,s){
-  const st=clampCropState(iw,ih,s),base=cropBaseSize(iw,ih);
+  const st=clampCropState(iw,ih,s),base=cropBaseSize(iw,ih,st.orientation);
   const sw=base.sw/st.zoom,sh=base.sh/st.zoom;
   return{sx:st.cx*iw-sw/2,sy:st.cy*ih-sh/2,sw,sh,state:st};}
-function cropOutputSize(rect){
-  /* 1200x630 when the source allows; never upscale a small photo. */
-  const w=Math.max(1,Math.min(1200,Math.round(rect.sw)));
-  return{width:w,height:Math.max(1,Math.round(w/CROP_RATIO))};}
+function cropOutputSize(rect,orientation){
+  /* Full target size when the source allows; never upscale. */
+  const dims=PHOTO_DIMS[validOrientation(orientation)||"landscape"];
+  const w=Math.max(1,Math.min(dims.width,Math.round(rect.sw)));
+  return{width:w,height:Math.max(1,Math.round(w/cropRatio(orientation)))};}
 function panCropBy(iw,ih,s,dxPx,dyPx,frameW,frameH){
   /* Dragging the photo right/down moves the crop window left/up. */
   const r=cropRect(iw,ih,s);
-  return clampCropState(iw,ih,{zoom:r.state.zoom,
+  return clampCropState(iw,ih,{zoom:r.state.zoom,orientation:r.state.orientation,
     cx:r.state.cx-(frameW?dxPx*r.sw/frameW/iw:0),
     cy:r.state.cy-(frameH?dyPx*r.sh/frameH/ih:0)});}
 async function encodeCroppedPhoto(decoded,state){
-  const r=cropRect(decoded.width,decoded.height,state),out=cropOutputSize(r);
+  const r=cropRect(decoded.width,decoded.height,state),
+    out=cropOutputSize(r,r.state.orientation);
   const c=document.createElement("canvas");c.width=out.width;c.height=out.height;
   c.getContext("2d").drawImage(decoded.source,r.sx,r.sy,r.sw,r.sh,0,0,out.width,out.height);
   const dataUrl=c.toDataURL("image/jpeg",0.85);
   const blob=await canvasToBlob(c,0.85);
-  return{dataUrl,blob,state:r.state};}
+  return{dataUrl,blob,state:r.state,orientation:r.state.orientation,width:out.width,height:out.height};}
 /* Load an already-saved photo (remote URL or data URL) for re-cropping.
    The public storage bucket sends CORS *, so the canvas stays clean;
    if a photo can't be loaded that way we say so instead of failing. */
@@ -642,13 +700,20 @@ let cropSession=null;
 function renderCrop(){
   if(!cropSession)return;
   const{frame,canvas,decoded,state}=cropSession;
-  const w=frame.clientWidth||600,h=frame.clientHeight||Math.round(w/CROP_RATIO);
+  const w=frame.clientWidth||600,
+    h=frame.clientHeight||Math.round(w/cropRatio(state.orientation));
   const dpr=Math.min(2,window.devicePixelRatio||1);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   const r=cropRect(decoded.width,decoded.height,state);
   canvas.getContext("2d").drawImage(decoded.source,r.sx,r.sy,r.sw,r.sh,
     0,0,canvas.width,canvas.height);
   const z=$("#cropZoom");if(z&&document.activeElement!==z)z.value=state.zoom;}
+function syncCropOrientationUI(){
+  if(!cropSession)return;
+  const o=cropSession.state.orientation;
+  cropSession.frame.classList.toggle("portrait",o==="portrait");
+  $$("[data-crop-orientation]").forEach(b=>
+    b.setAttribute("aria-checked",String(b.dataset.cropOrientation===o)));}
 function closeCropDialog(result){
   if(!cropSession)return;
   const s=cropSession;cropSession=null;
@@ -662,8 +727,13 @@ function openCropDialog(decoded,initialState){
   return new Promise(resolve=>{
     cropSession={decoded,resolve,returnFocus:document.activeElement,
       frame:$("#cropFrame"),canvas:$("#cropCanvas"),
+      /* No initial state (new upload): orientation auto-detects from
+         the photo's aspect. Re-crop passes the saved state, so the
+         current orientation is preserved. Either way the toggle in
+         the dialog can switch it before cropping. */
       state:clampCropState(decoded.width,decoded.height,
         initialState||{zoom:1,cx:0.5,cy:0.5}),pointers:new Map(),pinchDist:0};
+    syncCropOrientationUI();
     $("#cropModal").classList.add("open");
     window.addEventListener("resize",renderCrop);
     renderCrop();
@@ -674,8 +744,17 @@ function cropSetState(next){
   cropSession.state=clampCropState(cropSession.decoded.width,
     cropSession.decoded.height,next);
   renderCrop();}
+function cropSetOrientation(orientation){
+  if(!cropSession||!validOrientation(orientation))return;
+  cropSession.state=clampCropState(cropSession.decoded.width,
+    cropSession.decoded.height,{...cropSession.state,orientation});
+  syncCropOrientationUI();
+  renderCrop();
+  requestAnimationFrame(renderCrop);}
 function initCropDialog(){
   const frame=$("#cropFrame"),zoom=$("#cropZoom");
+  $$("[data-crop-orientation]").forEach(b=>b.addEventListener("click",()=>
+    cropSetOrientation(b.dataset.cropOrientation)));
   zoom.addEventListener("input",()=>{
     if(cropSession)cropSetState({...cropSession.state,zoom:Number(zoom.value)});});
   $("#cropUse").addEventListener("click",()=>
@@ -732,7 +811,7 @@ function initCropDialog(){
   $("#cropModal").addEventListener("keydown",e=>{
     if(e.key==="Escape"){e.preventDefault();closeCropDialog(null);return;}
     if(e.key!=="Tab")return;
-    const items=[frame,zoom,$("#cropCancel"),$("#cropUse")];
+    const items=[...$$("[data-crop-orientation]"),frame,zoom,$("#cropCancel"),$("#cropUse")];
     const i=items.indexOf(document.activeElement);
     e.preventDefault();
     items[(i+(e.shiftKey?-1:1)+items.length)%items.length].focus();});}
@@ -814,7 +893,7 @@ async function sbInsertRsvp(r){if(!sb)return false;
   if(error){toast("We couldn’t send your RSVP — please try again.");return false;}return true;}
 
 /* ================= Navigation ================= */
-let currentEventId=null, editingId=null, draftPhoto="", draftPhotoBlob=null, draftPhotoRemoved=false;
+let currentEventId=null, editingId=null, draftPhoto="", draftPhotoBlob=null, draftPhotoRemoved=false, draftPhotoOrientation="";
 let draftPhotoProcessing=null, draftPhotoToken=0;
 /* Original decoded photo kept for the studio session so "Adjust crop"
    can re-frame from full resolution; {decoded,state} or null. */
@@ -958,7 +1037,7 @@ function openStudio(ev){
   if(!DB.user){pendingAfterAuth="studio";pendingStudioEv=ev||null;
     toast("Sign in to create your invitation.");showView("auth");return;}
   editingId=ev&&ev.id;const e=ev||blankEvent();
-  draftPhoto=e.photo||"";draftPhotoBlob=null;draftPhotoRemoved=false;draftPhotoProcessing=null;draftPhotoToken++;
+  draftPhoto=e.photo||"";draftPhotoOrientation=photoOrientationOf(draftPhoto,e.photoOrientation);draftPhotoBlob=null;draftPhotoRemoved=false;draftPhotoProcessing=null;draftPhotoToken++;
   clearDraftPhotoSource();
   const f=(id,label,val,type,extra)=>`<div class="field"><label for="f_${id}">${label}</label>
     <input id="f_${id}" type="${type||"text"}" value="${esc(val||"")}" ${extra||""}></div>`;
@@ -1013,18 +1092,18 @@ function openStudio(ev){
     virtual:$("#f_virtual").value.trim(),desc:$("#f_desc").value.trim(),dress:$("#f_dress").value.trim(),
     rsvpDeadline:$("#f_rsvpDeadline").value,contact:$("#f_contact").value.trim(),
     templateId:$("#f_template").value,font:$("#f_font").value,accent:$("#f_accent").value,
-    photo:draftPhoto,status:e.status,created:e.created,_sb:e._sb});
+    photo:draftPhoto,photoOrientation:draftPhotoOrientation,status:e.status,created:e.created,_sb:e._sb});
   let accentDirty=Boolean(e.accent);
   $("#f_accent").addEventListener("input",()=>accentDirty=true);
   $("#f_template").addEventListener("change",()=>{if(!accentDirty)$("#f_accent").value=tplById($("#f_template").value).c1;});
   /* Encode a chosen crop and make it the draft photo. Returns false if
      a newer pick superseded this one while cropping/encoding. */
   const applyCroppedPhoto=async(decoded,state,token)=>{
-    const{dataUrl,blob,state:used}=await encodeCroppedPhoto(decoded,state);
+    const{dataUrl,blob,state:used,orientation}=await encodeCroppedPhoto(decoded,state);
     if(token!==draftPhotoToken)return false;
     if(!draftPhotoSource||draftPhotoSource.decoded!==decoded)clearDraftPhotoSource();
     draftPhotoSource={decoded,state:used};
-    draftPhoto=dataUrl;draftPhotoBlob=blob;draftPhotoRemoved=false;
+    draftPhoto=dataUrl;draftPhotoOrientation=orientation;draftPhotoBlob=blob;draftPhotoRemoved=false;
     renderPhotoBox();preview();
     return true;};
   const adjustCrop=()=>{
@@ -1038,7 +1117,8 @@ function openStudio(ev){
           decoded=await loadPhotoForCrop(draftPhoto);}
         if(token!==draftPhotoToken){if(!fromSession)decoded.close();return;}
         const state=await openCropDialog(decoded,
-          fromSession?draftPhotoSource.state:null);
+          fromSession?draftPhotoSource.state
+            :{zoom:1,cx:0.5,cy:0.5,orientation:draftPhotoOrientation||undefined});
         if(!state){/* Cancel: keep the photo exactly as it was. */
           if(!fromSession)decoded.close();return;}
         if(await applyCroppedPhoto(decoded,state,token))
@@ -1052,8 +1132,10 @@ function openStudio(ev){
     })();};
   const renderPhotoBox=()=>{
     const box=$("#photoBox"),acts=$("#photoActions"),photo=validPhoto(draftPhoto);
+    const orient=photo?photoOrientationOf(photo,draftPhotoOrientation):"";
+    box.dataset.photoOrientation=orient;
     box.innerHTML=photo
-      ?`<img src="${esc(photo)}" alt="Event photo preview"><div class="ph-hint">Tap to replace photo</div>`
+      ?`<img src="${esc(photo)}" alt="Event photo preview"${orient?` class="photo-${orient}"`:""} onload="photoOrientationLoaded(this)"><div class="ph-hint">Tap to replace photo</div>`
       :`<div class="ph-cta">+ Add a photo</div>
         <div class="ph-hint">It becomes your invite thumbnail and shared-link preview.<br>You'll be able to crop it to fit perfectly.</div>`;
     acts.innerHTML=photo
@@ -1061,7 +1143,7 @@ function openStudio(ev){
         <button class="btn small ghost" type="button" id="photoReplace">Replace photo</button>
         <button class="btn small danger" type="button" id="photoRemove">Remove photo</button>`:"";
     const rm=$("#photoRemove");
-    if(rm)rm.addEventListener("click",()=>{draftPhoto="";draftPhotoBlob=null;
+    if(rm)rm.addEventListener("click",()=>{draftPhoto="";draftPhotoOrientation="";draftPhotoBlob=null;
       draftPhotoRemoved=true;draftPhotoToken++;draftPhotoProcessing=null;
       clearDraftPhotoSource();
       $("#f_photo").value="";renderPhotoBox();preview();});
@@ -1088,7 +1170,7 @@ function openStudio(ev){
       try{
         decoded=await decodePhotoFile(file);
         if(token!==draftPhotoToken)return; /* a newer photo superseded this one */
-        /* Let the host frame it in the 1200x630 invite shape. Cancel
+        /* Let the host frame it (landscape or portrait). Cancel
            keeps any previous photo exactly as it was. Submit awaits
            draftPhotoProcessing, so Publish can't race the dialog. */
         const state=await openCropDialog(decoded,null);
@@ -1129,11 +1211,11 @@ function openStudio(ev){
     try{
       /* Never publish ahead of a photo that is still decoding/encoding. */
       if(draftPhotoProcessing)await draftPhotoProcessing.catch(()=>{});
-      data.photo=draftPhoto;
+      data.photo=draftPhoto;data.photoOrientation=draftPhotoOrientation;
       const blob=draftPhotoBlob||
         (draftPhoto&&draftPhoto.startsWith("data:")?dataUrlToBlob(draftPhoto):null);
       if(blob&&draftPhoto){
-        const publicUrl=await uploadEventPhoto(data,blob);
+        const publicUrl=await uploadEventPhoto(data,blob,draftPhotoOrientation);
         if(publicUrl){data.photo=publicUrl;draftPhoto=publicUrl;draftPhotoBlob=null;}
         else photoWarning="Your photo couldn't be uploaded for link previews, so shared links may not show it — you can replace the photo later from Edit.";
       }
@@ -1148,7 +1230,7 @@ function openStudio(ev){
            that retry actually succeeds. */
         const photoBackup=data.photo;data.photo="";
         savedOk=await sbSaveEvent(data);
-        if(savedOk){draftPhoto="";draftPhotoBlob=null;
+        if(savedOk){draftPhoto="";draftPhotoOrientation="";draftPhotoBlob=null;
           photoWarning="We saved your invitation without the photo because it couldn't be saved — you can add it again from Edit.";}
         else data.photo=photoBackup;
       }
@@ -1272,6 +1354,7 @@ async function duplicateEvent(id){const ev=evById(id);if(!ev)return;
 async function deleteEvent(id){const ev=evById(id);if(!ev)return;
   if(!confirm(`Delete "${ev.title}" and its guests/RSVPs? This can't be undone.`))return;
   if(!(await sbDeleteEvent(ev)))return;
+  await deleteEventPhoto(ev.photo);
   DB.events=DB.events.filter(e=>e.id!==id);
   DB.guests=DB.guests.filter(g=>g.eventId!==id);
   DB.rsvps=DB.rsvps.filter(r=>r.eventId!==id);
@@ -1443,6 +1526,9 @@ function setPageMeta(ev){
   const photo=safeUrl(ev.photo)||"https://send-invite.github.io/og-default.png";
   set("og:title",true,title);set("og:description",true,desc);
   set("og:image",true,photo);set("og:url",true,inviteUrl(ev));
+  const dims=PHOTO_DIMS[photoOrientationOf(ev.photo,ev.photoOrientation)||"landscape"];
+  set("og:image:width",true,String(dims.width));
+  set("og:image:height",true,String(dims.height));
   set("twitter:title",false,title);set("twitter:description",false,desc);
   set("twitter:image",false,photo);set("description",false,desc);}
 async function renderPublic(slug){

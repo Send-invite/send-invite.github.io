@@ -2,7 +2,7 @@
 // Run: deno test supabase/functions/invite/index.test.ts
 // (No Supabase env vars needed: unknown slugs use the generic preview.)
 
-import { handle, isBrowser, isCrawler } from "./index.ts";
+import { buildOgHtml, handle, imageDimensions, isBrowser, isCrawler } from "./index.ts";
 
 function assert(cond, msg) {
   if (!cond) throw new Error("assert failed: " + msg);
@@ -91,4 +91,17 @@ Deno.test("HEAD: crawler gets headers only, browser gets 302", async () => {
   assert(c.status === 200 && (await c.text()) === "", "crawler HEAD");
   const b = await handle(req(BROWSERS[1], "HEAD"));
   assert(b.status === 302, "browser HEAD status " + b.status);
+});
+
+Deno.test("og:image dimensions follow photo orientation suffix", () => {
+  const base = "https://example.supabase.co/storage/v1/object/public/invite-photos/u1/party";
+  assert(imageDimensions(base + ".jpg").width === 1200, "landscape w");
+  assert(imageDimensions(base + ".jpg").height === 630, "landscape h");
+  assert(imageDimensions(base + "-p.jpg").width === 1080, "portrait w");
+  assert(imageDimensions(base + "-p.jpg").height === 1350, "portrait h");
+  const html = buildOgHtml({
+    title: "T", description: "D", image: base + "-p.jpg", url: "https://x/",
+  });
+  assert(html.includes('property="og:image:width" content="1080"'), "og w");
+  assert(html.includes('property="og:image:height" content="1350"'), "og h");
 });

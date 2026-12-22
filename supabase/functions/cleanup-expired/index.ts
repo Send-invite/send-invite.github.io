@@ -56,6 +56,15 @@ export function photoPathOf(photoUrl) {
   return PHOTO_PATH_RE.test(path) ? path : null;
 }
 
+// Both orientation variants (<slug>.jpg and <slug>-p.jpg), so replacing
+// a photo in the other orientation never leaves an orphan behind.
+export function photoPathsOf(photoUrl) {
+  const path = photoPathOf(photoUrl);
+  if (!path) return [];
+  const base = path.replace(/-p\.jpg$/i, "").replace(/\.jpg$/i, "");
+  return [base + ".jpg", base + "-p.jpg"];
+}
+
 export function cutoffDate(now, days) {
   const d = new Date(now);
   d.setUTCDate(d.getUTCDate() - days);
@@ -117,8 +126,11 @@ export async function handle(req, deps) {
   // Photos first, via the Storage API (real S3 deletion). Abort the run
   // on failure so rows and photos never disagree; tomorrow retries.
   const photoPaths = [...new Set(
-    events.map((ev) => photoPathOf(ev.photo_url)).filter(Boolean),
+    events.flatMap((ev) => photoPathsOf(ev.photo_url)),
   )];
+  // deleted_photos counts events whose photo was removed (both
+  // orientation variants are attempted per event).
+  const photoCount = events.filter((ev) => photoPathOf(ev.photo_url)).length;
   try {
     for (let i = 0; i < photoPaths.length; i += 100) {
       const r = await fetchFn(
@@ -161,11 +173,11 @@ export async function handle(req, deps) {
   }
 
   console.log(
-    `cleanup-expired: deleted ${deleted} events, ${photoPaths.length} photos (cutoff ${cutoff})`,
+    `cleanup-expired: deleted ${deleted} events, ${photoCount} photos (cutoff ${cutoff})`,
   );
   return json(200, {
     deleted_events: deleted,
-    deleted_photos: photoPaths.length,
+    deleted_photos: photoCount,
     cutoff,
   });
 }

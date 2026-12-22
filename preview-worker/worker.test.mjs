@@ -68,6 +68,9 @@ check(
 check("privacy: no street address", !body.includes("123 Secret Street"));
 check("privacy: no ZIP", !body.includes("76227"));
 check("og:image host photo", body.includes('property="og:image" content="' + EVENT.photo_url + '"'));
+check("og:image landscape dims 1200x630",
+  body.includes('property="og:image:width" content="1200"') &&
+  body.includes('property="og:image:height" content="630"'));
 check(
   "og:url canonical invite",
   body.includes('property="og:url" content="https://send-invite.github.io/?e=' + EVENT.slug + '"'),
@@ -146,6 +149,22 @@ check("HEAD 200 empty html headers", res.status === 200 &&
 
 // 10. Default export shape (Workers module syntax).
 check("default export fetch", typeof worker.fetch === "function");
+
+// 11. Portrait photo (-p.jpg) -> og:image portrait file + 1080x1350 dims.
+globalThis.fetch = async () => ({
+  ok: true,
+  json: async () => [{
+    ...EVENT,
+    photo_url: EVENT.photo_url.replace("mayu.jpg", "mayu-p.jpg"),
+  }],
+});
+res = await handle(req("/invite?e=" + EVENT.slug, WHATSAPP));
+body = await res.text();
+check("og:image portrait file", body.includes("mayu-p.jpg"));
+check("og:image portrait dims 1080x1350",
+  body.includes('property="og:image:width" content="1080"') &&
+  body.includes('property="og:image:height" content="1350"'), body);
+globalThis.fetch = origFetch;
 
 console.log(failures ? `\n${failures} FAILURE(S)` : "\nALL PASS");
 process.exit(failures ? 1 : 0);
